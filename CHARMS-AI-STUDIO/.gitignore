@@ -1,0 +1,23 @@
+# Private founder footage & renders never go into git
+raw-footage/*
+!raw-footage/.gitkeep
+!raw-footage/README.md
+exports/*
+!exports/.gitkeep
+!exports/README.md
+reference-videos/*
+!reference-videos/.gitkeep
+!reference-videos/README.md
+audio-library/*
+!audio-library/.gitkeep
+!audio-library/README.md
+projects/*/footage/
+projects/*/.hyperframes/
+projects/*/renders/
+*.mp4
+*.mov
+*.m4v
+*.wav
+*.mp3
+node_modules/
+.DS_Store

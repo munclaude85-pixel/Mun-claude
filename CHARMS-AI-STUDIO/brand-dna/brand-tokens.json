@@ -1,0 +1,18 @@
+{
+  "_note": "ALL VALUES PENDING. Founder must supply official values. Do not guess. Placeholders are flagged and must be replaced.",
+  "status": "PLACEHOLDER",
+  "colours": {
+    "primary":    { "hex": "#111111", "official": false, "label": "PLACEHOLDER-COLOUR" },
+    "secondary":  { "hex": "#FFFFFF", "official": false, "label": "PLACEHOLDER-COLOUR" },
+    "accent":     { "hex": null, "official": false, "label": "PENDING - founder to supply" },
+    "highlight":  { "hex": null, "official": false, "label": "PENDING - founder to supply" },
+    "caption_text": { "hex": "#FFFFFF", "official": false, "label": "PLACEHOLDER-COLOUR" }
+  },
+  "fonts": {
+    "heading": { "family": "system-ui, sans-serif", "official": false, "label": "PLACEHOLDER-FONT" },
+    "body":    { "family": "system-ui, sans-serif", "official": false, "label": "PLACEHOLDER-FONT" },
+    "caption": { "family": "system-ui, sans-serif", "official": false, "label": "PLACEHOLDER-FONT" }
+  },
+  "logos": { "primary": null, "light_bg": null, "dark_bg": null, "icon": null },
+  "video": { "width": 1080, "height": 1920, "fps": 30, "container": "mp4", "vcodec": "h264", "acodec": "aac" }
+}

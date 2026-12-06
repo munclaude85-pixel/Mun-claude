@@ -1,0 +1,11 @@
+# Missing brand assets — please supply (tick when added)
+- [ ] **CHARMS MASTER VIDEO EDITING SYSTEM** document → save as `brand-dna/CHARMS-MASTER-VIDEO-EDITING-SYSTEM.md` (was referenced, not yet received)
+- [ ] Official logo files (PNG with transparency + SVG if available; light-bg and dark-bg versions) → `brand-dna/logos/`
+- [ ] Official colour palette (hex) → `brand-tokens.json`
+- [ ] Official fonts (files + licence) → `brand-dna/fonts/`
+- [ ] Brand voice: tone, languages, words to use / avoid → `brand-dna/brand-voice.md`
+- [ ] Halal certification wording you are allowed to state (and badge file, if allowed on-screen)
+- [ ] Product list with packshots + approved claims → `product-library/<product>/`
+- [ ] Licensed music / SFX with licence notes → `audio-library/`
+- [ ] Standard CTA lines (e.g. where to buy, LIVE schedule) and legal/disclaimer text
+- [ ] 2–3 reference videos you love → `reference-videos/`
