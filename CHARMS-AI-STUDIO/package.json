@@ -1,0 +1,17 @@
+{
+  "name": "charms-ai-studio",
+  "version": "1.0.0",
+  "description": "Open Claude Code **inside this folder**, then type `/charms-edit`. See `brand-dna/MISSING-ASSETS.md` for what still needs to be supplied. Rules live in `CLAUDE.md`. Status helper: `node scripts/charms-status.mjs show`",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "private": "true",
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.10.15"
+  }
+}
