@@ -46,7 +46,7 @@ S=[
 <div id="bukti-c2" class="card" style="left:430px;top:640px;width:330px"><img src="assets/img/halal.jpg" alt="Sijil Halal"></div>
 <div id="bukti-t1" class="tag" style="left:150px;top:960px">Laporan ujian SPF</div><div id="bukti-t2" class="tag" style="left:500px;top:960px">Sijil Halal</div>''',
  up("#bukti-p",0.05)+'tl.fromTo("#bukti-c1",{x:-220,opacity:0,rotation:-12},{x:0,opacity:1,rotation:-4,duration:0.45,ease:"power3.out"},0.25);tl.fromTo("#bukti-c2",{x:220,opacity:0,rotation:10},{x:0,opacity:1,rotation:3,duration:0.45,ease:"power3.out"},0.45);'+pop("#bukti-t1",0.75)+pop("#bukti-t2",0.85)),
-("cta",2.6,f'''<div id="cta-p" class="p" style="top:288px;width:768px;text-align:center;padding:22px 30px"><div class="h" style="font-size:38px">Lembap. Terlindung.<br><span class="g">Tona nampak sekata.</span></div><div id="cta-b" class="pill">Dapatkan sekarang</div><div id="cta-l" class="ln">{BAG}Tekan beg kuning</div><div class="ln2">Saiz 5g · 15g · 30g</div></div>''',
+("cta",2.6,f'''<div id="cta-p" class="p" style="top:288px;width:768px;text-align:center;padding:22px 30px"><div class="h" style="font-size:38px">Lembap. Terlindung.<br><span class="g">Tona nampak sekata.</span></div><div id="cta-b" class="pill">Dapatkan sekarang</div><div id="cta-l" class="ln">{BAG}Tekan beg kuning</div></div>''',
  up("#cta-p",0.0)+pop("#cta-b",0.2)+'tl.fromTo("#cta-l",{opacity:0,y:12},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0.35);tl.to("#cta-b",{scale:1.06,duration:0.3,yoyo:true,repeat:1,ease:"sine.inOut"},1.4);'),
 ]
 hosts=[];vids=[];t=0.0
