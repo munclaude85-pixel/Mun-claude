@@ -27,7 +27,7 @@ BAG='<svg viewBox="0 0 64 64" style="width:42px;height:42px;vertical-align:-9px;
 up=lambda sel,t,d=0.35:f'tl.fromTo("{sel}",{{y:40,opacity:0}},{{y:0,opacity:1,duration:{d},ease:"power3.out"}},{t});'
 pop=lambda sel,t:f'tl.fromTo("{sel}",{{scale:0.6,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)"}},{t});'
 S=[
-("hook",2.0,f'''<div id="hook-p" class="p" style="top:930px;width:660px"><div class="bar"></div><div class="h" style="font-size:76px">Pagi sibuk?</div><div class="s">Cuba 3 langkah ini.</div></div>''',
+("hook",2.0,f'''<div id="hook-p" class="p" style="top:1040px;width:660px"><div class="bar"></div><div class="h" style="font-size:76px">Pagi sibuk?</div><div class="s">Cuba 3 langkah ini.</div></div>''',
  'tl.fromTo("#hook-p",{y:18},{y:0,duration:0.5,ease:"power3.out"},0);'),
 ("need",2.0,f'''<div id="need-p" class="p" style="top:860px;width:660px"><div class="h" style="font-size:46px">Kulit perlu <span class="g">2 perkara</span> setiap pagi</div><div class="ico"><div id="need-a" class="ib">{DROP}Lembapan</div><div id="need-b" class="ib">{SUN}Lindung UV</div></div></div>''',
  up("#need-p",0.05)+pop("#need-a",0.35)+pop("#need-b",0.6)),
