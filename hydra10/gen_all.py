@@ -17,35 +17,36 @@ CROP = {'D': 'crop=316:562:43:39'}         # D has a black bar on the left
 #   small 5g (clear glass): H 11.2-15, L, M     J: lineup of all 3 sizes
 CUTS = {'B': [12.86], 'D': [5.48, 8.49, 9.06], 'E': [8.58], 'H': [5.58, 11.2], 'I': [6.2], 'L': [8.7], 'M': [17.43]}
 
-# ---------- style ----------
+# ---------- style: "Kaca emas" (warm gold glass) ----------
 CSS = """@font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel.ttf');font-weight:400 900}
-@font-face{font-family:'PlayfairI';src:url('assets/fonts/PlayfairDisplay-Italic.ttf');font-style:italic;font-weight:400 900}
+@font-face{font-family:'PF';src:url('assets/fonts/Playfair.ttf');font-weight:400 900}
+@font-face{font-family:'PFI';src:url('assets/fonts/PlayfairDisplay-Italic.ttf');font-style:italic;font-weight:400 900}
 @font-face{font-family:'InterV';src:url('assets/fonts/Inter.ttf');font-weight:100 900}
-#root{position:absolute;inset:0;font-family:'InterV',sans-serif;color:#3F2A1A}
-.p{position:absolute;left:120px;width:768px;text-align:center;background:linear-gradient(160deg,rgba(255,253,248,.97),rgba(247,236,214,.97));border:2px solid rgba(184,134,43,.6);border-radius:30px;padding:24px 36px 28px;box-shadow:0 18px 44px rgba(40,25,10,.30),inset 0 0 0 7px rgba(255,255,255,.55)}
-.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px}
-.orn i{display:block;height:2px;width:74px;background:linear-gradient(90deg,rgba(184,134,43,0),#B8862B)}
-.orn i.r{background:linear-gradient(90deg,#B8862B,rgba(184,134,43,0))}
-.orn b{display:block;width:12px;height:12px;background:#B8862B;transform:rotate(45deg)}
-.lab{font-weight:800;font-size:28px;letter-spacing:.18em;color:#7A5410;margin-bottom:4px}
-.h{font-family:'Cinzel',serif;font-weight:700;line-height:1.12;color:#3F2A1A;letter-spacing:.01em}
-.g{font-family:'PlayfairI',serif;font-style:italic;font-weight:700;color:#7A5410;letter-spacing:0}
-.s{font-size:31px;font-weight:500;line-height:1.35;margin-top:10px;color:#4A3220}
-.chips{display:flex;gap:14px;margin-top:16px;justify-content:center;flex-wrap:wrap}
-.chip{padding:10px 26px;border-radius:40px;background:linear-gradient(180deg,#9C6E1C,#7A5410);color:#fff;font-weight:700;font-size:28px;letter-spacing:.03em}
-.ib2{display:inline-flex;align-items:center;gap:10px;padding:8px 22px 8px 12px;border-radius:40px;background:#fff;border:2px solid #E8C27A;font-weight:700;font-size:29px}
+#root{position:absolute;inset:0;font-family:'InterV',sans-serif;color:#fff;font-variant-numeric:lining-nums}
+.h,.g,.ln2{font-variant-numeric:lining-nums}
+.p{position:absolute;left:120px;width:768px;text-align:center;color:#fff;padding:30px 36px 34px;border-radius:40px;
+ background:linear-gradient(160deg,rgba(74,48,20,.50),rgba(36,22,8,.40));backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
+ border:2px solid rgba(255,236,190,.55);box-shadow:0 24px 60px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.k{display:inline-block;font-weight:800;font-size:28px;letter-spacing:.22em;padding:8px 22px 8px 26px;border-radius:30px;background:rgba(42,26,12,.6);border:1.5px solid rgba(240,205,130,.7);color:#FFE9B8;margin-bottom:14px}
+.h{font-family:'PF',serif;font-weight:700;line-height:1.06;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.35)}
+.g{font-family:'PFI',serif;font-style:italic;font-weight:700;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 50%,#D9A441 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.s{font-size:33px;font-weight:500;line-height:1.35;margin-top:12px;color:#FFF7E8;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.chips{display:flex;gap:14px;margin-top:18px;justify-content:center;flex-wrap:wrap}
+.chip{padding:10px 26px;border-radius:40px;background:linear-gradient(180deg,#F6DC93,#D9A441);color:#2A1A0C;font-weight:800;font-size:28px}
+.ib2{display:inline-flex;align-items:center;gap:10px;padding:8px 22px 8px 12px;border-radius:40px;background:rgba(255,250,240,.95);color:#2A1A0C;font-weight:800;font-size:29px}
 .ib2 svg{width:40px;height:40px}
-.card{position:absolute;background:#fff;border:6px solid #fff;border-radius:14px;box-shadow:0 22px 56px rgba(0,0,0,.45);overflow:hidden}
+.card{position:absolute;background:#fff;border:6px solid #fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden}
 .card img{width:100%;display:block}
-.tag{position:absolute;background:#3E4A2E;color:#fff;font-weight:700;font-size:28px;padding:10px 24px;border-radius:30px;white-space:nowrap}
-.pill{display:inline-flex;align-items:center;gap:12px;padding:14px 40px 14px 26px;border-radius:60px;background:linear-gradient(180deg,#9C6E1C,#7A5410);color:#fff;font-weight:800;font-size:36px;margin-top:16px;box-shadow:0 8px 20px rgba(122,84,16,.35)}
-.pill svg{width:50px;height:50px}
-.ln2{font-family:'PlayfairI',serif;font-style:italic;font-weight:600;font-size:33px;color:#5A3D12;margin-top:12px}
-.ing{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-.ing div{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #E8C27A;border-radius:18px;padding:12px 16px;font-weight:700;font-size:29px;text-align:left}
+.tag{position:absolute;background:linear-gradient(180deg,#F6DC93,#D9A441);color:#2A1A0C;font-weight:800;font-size:28px;padding:10px 26px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:16px 34px 16px 22px;border-radius:60px;background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);color:#2A1A0C;font-weight:900;font-size:33px;margin-top:20px;box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+.pill svg{width:50px;height:50px;flex:none}
+.ln2{font-family:'PFI',serif;font-style:italic;font-weight:600;font-size:34px;color:#FFF1D0;margin-top:14px}
+.ing{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.ing div{display:flex;align-items:center;gap:12px;background:rgba(255,250,240,.95);color:#2A1A0C;border-radius:18px;padding:12px 16px;font-weight:800;font-size:29px;text-align:left}
 .ing svg{width:52px;height:52px;flex:none}
-.cream{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#FFFDF8 0%,#FBF5EC 45%,#EBD6AE 100%)}
-.ring{position:absolute;border:3px solid rgba(184,134,43,.35);border-radius:50%}"""
+.studio{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#8A6430 0%,#5A3C18 38%,#2A1A0C 100%)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.45) 0%,rgba(255,220,140,0) 70%)}
+.ring{position:absolute;border:3px solid rgba(240,205,130,.45);border-radius:50%}"""
 
 DROP = '<svg viewBox="0 0 64 64"><path d="M32 6C22 22 14 31 14 41a18 18 0 0 0 36 0C50 31 42 22 32 6z" fill="#E8C27A" stroke="#B8862B" stroke-width="3"/></svg>'
 SUN = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="12" fill="#E8C27A" stroke="#B8862B" stroke-width="3"/><g stroke="#B8862B" stroke-width="4" stroke-linecap="round"><path d="M32 4v9M32 51v9M4 32h9M51 32h9M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g></svg>'
@@ -53,57 +54,58 @@ TINT = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#E9C3A0" s
 LEAF = '<svg viewBox="0 0 64 64"><path d="M32 58C20 44 18 24 32 6c14 18 12 38 0 52z" fill="#A9BF7A" stroke="#3E4A2E" stroke-width="3"/><path d="M32 14v40" stroke="#3E4A2E" stroke-width="3"/></svg>'
 OLIVE = '<svg viewBox="0 0 64 64"><ellipse cx="30" cy="38" rx="14" ry="18" fill="#8E9B4A" stroke="#3E4A2E" stroke-width="3"/><path d="M34 20c6-10 16-12 22-10-4 8-12 12-22 10z" fill="#A9BF7A" stroke="#3E4A2E" stroke-width="3"/></svg>'
 CAPS = '<svg viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect x="12" y="22" width="40" height="20" rx="10" fill="#E8C27A" stroke="#B8862B" stroke-width="3"/><path d="M32 22v20" stroke="#B8862B" stroke-width="3"/></g></svg>'
-BAG = '<svg viewBox="0 0 64 64"><path d="M10 22h44l-4 34H14z" fill="#FFD21F" stroke="#3F2A1A" stroke-width="3" stroke-linejoin="round"/><path d="M22 26v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#3F2A1A" stroke-width="4" stroke-linecap="round"/></svg>'
-ORN = '<div class="orn"><i></i><b></b><i class="r"></i></div>'
+BAG = '<svg viewBox="0 0 64 64"><path d="M8 24h48l-6 32H14z" fill="#FFD21F" stroke="#2A1A0C" stroke-width="3" stroke-linejoin="round"/><path d="M20 24l8-14M44 24l-8-14" fill="none" stroke="#2A1A0C" stroke-width="4" stroke-linecap="round"/><path d="M22 34v14M32 34v14M42 34v14" stroke="#2A1A0C" stroke-width="3" stroke-linecap="round"/></svg>'
 
 def pop(sel, t):
     return f'tl.fromTo("{sel}",{{scale:0.6,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)"}},{t});'
 
-def reveal(sid, sub=True):
-    """Panel fades up, ornament draws out, title wipes up, subtitle follows."""
-    tw = (f'tl.fromTo("#{sid}-p",{{opacity:0,y:26}},{{opacity:1,y:0,duration:0.42,ease:"power3.out"}},0);'
-          f'tl.fromTo("#{sid}-p .orn i",{{scaleX:0}},{{scaleX:1,duration:0.5,ease:"power2.out"}},0.08);'
-          f'tl.fromTo("#{sid}-p .orn b",{{scale:0,rotation:-135}},{{scale:1,rotation:45,duration:0.4,ease:"back.out(2)"}},0.12);'
-          f'tl.fromTo("#{sid}-h",{{clipPath:"inset(0% 0% 100% 0%)",y:16}},{{clipPath:"inset(0% 0% 0% 0%)",y:0,duration:0.5,ease:"power3.out"}},0.1);')
-    if sub:
-        tw += f'tl.fromTo("#{sid}-s",{{opacity:0,y:12}},{{opacity:1,y:0,duration:0.35,ease:"power2.out"}},0.22);'
+def reveal(sid, sub=True, kick=True):
+    """Glass panel fades up, kicker drops in, title wipes up, subtitle follows."""
+    tw = (f'tl.fromTo("#{sid}-p",{{opacity:0,y:30,scale:0.97}},{{opacity:1,y:0,scale:1,duration:0.45,ease:"power3.out"}},0);'
+          f'tl.fromTo("#{sid}-h",{{clipPath:"inset(0% 0% 100% 0%)",y:18}},{{clipPath:"inset(0% 0% 0% 0%)",y:0,duration:0.5,ease:"power3.out"}},0.1);')
+    if kick: tw += f'tl.fromTo("#{sid}-k",{{opacity:0,y:-12}},{{opacity:1,y:0,duration:0.35,ease:"power2.out"}},0.05);'
+    if sub: tw += f'tl.fromTo("#{sid}-s",{{opacity:0,y:12}},{{opacity:1,y:0,duration:0.35,ease:"power2.out"}},0.22);'
     return tw
 
 def pstyle(pos, y):
     if pos == 'bot':  # bottom edge at y=1208, narrower right edge below y 840
-        return 'top:auto;bottom:712px;width:660px;padding:20px 28px 24px'
+        return 'top:auto;bottom:712px;width:660px;padding:24px 28px 28px'
     return f'top:{y}px'
 
+def K(sid, text): return f'<div id="{sid}-k" class="k">{text}</div><br>'
+
 # ---------- scene templates: (sid, pos, y, **args) -> (html, tweens, sfx[(name, t, vol)]) ----------
-def T_hook(sid, pos, y, title, sub, fs=62):
-    h = (f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}">{ORN}<div id="{sid}-h" class="h" style="font-size:{fs}px">{title}</div>'
-         f'<div id="{sid}-s" class="s" style="font-size:33px">{sub}</div></div>')
+def T_hook(sid, pos, y, title, sub, fs=72, kick='CHARMS HYDRA FRESH'):
+    fs = int(fs * 1.15)  # Playfair is narrower than Cinzel: same spec sizes read bigger
+    h = (f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}">{K(sid, kick)}<div id="{sid}-h" class="h" style="font-size:{fs}px">{title}</div>'
+         f'<div id="{sid}-s" class="s" style="font-size:34px">{sub}</div></div>')
     return h, reveal(sid), [('whoosh', 0.02, 0.4)]
 
-def T_text(sid, pos, y, title, sub, icons=(), fs=46):
+def T_text(sid, pos, y, title, sub, icons=(), fs=56, kick=None):
+    fs = int(fs * 1.15)  # Playfair is narrower than Cinzel: same spec sizes read bigger
     chips = ''
     if icons:
         chips = '<div class="chips">' + ''.join(f'<span id="{sid}-i{k}" class="ib2">{ic}{lb}</span>' for k, (ic, lb) in enumerate(icons)) + '</div>'
     subh = f'<div id="{sid}-s" class="s">{sub}</div>' if sub else ''
-    h = f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}">{ORN}<div id="{sid}-h" class="h" style="font-size:{fs}px">{title}</div>{subh}{chips}</div>'
-    tw = reveal(sid, bool(sub)); fx = []
+    h = f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}">{K(sid, kick) if kick else ""}<div id="{sid}-h" class="h" style="font-size:{fs}px">{title}</div>{subh}{chips}</div>'
+    tw = reveal(sid, bool(sub), bool(kick)); fx = []
     for k in range(len(icons)):
         tw += pop(f'#{sid}-i{k}', 0.4 + 0.2 * k); fx.append(('pop', 0.4 + 0.2 * k, 0.45))
     return h, tw, fx
 
-def T_step(sid, pos, y, n, title, sub, fs=48, lab=None):
+def T_step(sid, pos, y, n, title, sub, fs=60, lab=None):
+    fs = int(fs * 1.15)  # Playfair is narrower than Cinzel: same spec sizes read bigger
     lab = lab or f'LANGKAH {n}'
-    h = (f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}"><div id="{sid}-l" class="lab">{lab}</div>{ORN}'
-         f'<div id="{sid}-h" class="h" style="font-size:{fs}px">{title}</div><div id="{sid}-s" class="s" style="font-size:30px;margin-top:6px">{sub}</div></div>')
-    tw = reveal(sid) + f'tl.fromTo("#{sid}-l",{{opacity:0,y:-10}},{{opacity:1,y:0,duration:0.35,ease:"power2.out"}},0.05);'
-    return h, tw, [('click-soft', 0.15, 0.6)]
+    h = (f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}">{K(sid, lab)}'
+         f'<div id="{sid}-h" class="h" style="font-size:{fs}px"><span class="g">{title}</span></div><div id="{sid}-s" class="s" style="font-size:32px">{sub}</div></div>')
+    return h, reveal(sid), [('click-soft', 0.15, 0.6)]
 
 def T_prod(sid, pos, y, note=None, chips=('Lembap', 'Lindung', 'Tint')):
     ch = ''.join(f'<span id="{sid}-c{k}" class="chip">{c}</span>' for k, c in enumerate(chips))
     nt = f'<div class="s" style="font-size:28px;margin-top:12px">{note}</div>' if note else ''
-    h = (f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}"><div class="lab">CHARMS</div>{ORN}'
-         f'<div id="{sid}-h" class="h" style="font-size:{66 if pos == "top" else 56}px">Hydra <span class="g">Fresh</span></div>'
-         f'<div id="{sid}-s" class="s" style="margin-top:6px;font-size:{30 if pos == "top" else 28}px">Tinted Moisturiser · <b>SPF50+ PA++++</b></div><div class="chips">{ch}</div>{nt}</div>')
+    h = (f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}">{K(sid, "CHARMS")}'
+         f'<div id="{sid}-h" class="h" style="font-size:{78 if pos == "top" else 64}px">Hydra <span class="g">Fresh</span></div>'
+         f'<div id="{sid}-s" class="s" style="margin-top:8px;font-size:{31 if pos == "top" else 28}px">Tinted Moisturiser · <b>SPF50+ PA++++</b></div><div class="chips">{ch}</div>{nt}</div>')
     tw = reveal(sid) + ''.join(pop(f'#{sid}-c{k}', 0.45 + 0.12 * k) for k in range(len(chips)))
     return h, tw, [('sparkle', 0.12, 0.4), ('pop', 0.45, 0.4)]
 
@@ -112,12 +114,14 @@ def card_dims(img, maxw=480, maxh=440):
     cw = min(maxw, maxh * w / h)
     return int(cw), int(cw * h / w)
 
+STUDIO = '<div class="studio"></div><div class="glow" style="left:90px;top:500px;width:900px;height:900px"></div><div class="ring" style="left:250px;top:640px;width:580px;height:580px"></div>'
+
 def T_bukti(sid, pos, y, title, sub, cards, blur=False):
     """cards: [(img, tag)] - one card centred, or two side by side."""
-    bg = '' if blur else '<div class="cream"></div><div class="ring" style="left:250px;top:610px;width:580px;height:580px"></div>'
-    h = bg + (f'<div id="{sid}-p" class="p" style="top:{y}px">{ORN}<div id="{sid}-h" class="h" style="font-size:48px">{title}</div>'
-              f'<div id="{sid}-s" class="s" style="font-size:30px">{sub}</div></div>')
-    tw = reveal(sid); top0 = y + 260
+    bg = '' if blur else STUDIO
+    h = bg + (f'<div id="{sid}-p" class="p" style="top:{y}px"><div id="{sid}-h" class="h" style="font-size:56px">{title}</div>'
+              f'<div id="{sid}-s" class="s" style="font-size:31px">{sub}</div></div>')
+    tw = reveal(sid, True, False); top0 = y + 250
     if len(cards) == 1:
         img, tag = cards[0]; cw, ch = card_dims(img)
         h += (f'<div id="{sid}-c0" class="card" style="left:{540 - cw // 2}px;top:{top0 + (440 - ch) // 2}px;width:{cw}px"><img src="assets/img/{img}" alt="{tag}"></div>'
@@ -136,16 +140,15 @@ def T_bukti(sid, pos, y, title, sub, cards, blur=False):
 
 def T_ingr(sid, pos, y, title, sub, items):
     cells = ''.join(f'<div id="{sid}-g{k}">{ic}{lb}</div>' for k, (ic, lb) in enumerate(items))
-    h = (f'<div class="cream"></div><div class="ring" style="left:190px;top:760px;width:700px;height:700px"></div>'
-         f'<div id="{sid}-p" class="p" style="top:{y + 60}px">{ORN}<div id="{sid}-h" class="h" style="font-size:52px">{title}</div><div id="{sid}-s" class="s" style="font-size:30px">{sub}</div><div class="ing">{cells}</div></div>')
-    tw = reveal(sid) + ''.join(pop(f'#{sid}-g{k}', 0.4 + 0.16 * k) for k in range(len(items)))
+    h = (STUDIO + f'<div id="{sid}-p" class="p" style="top:{y + 60}px"><div id="{sid}-h" class="h" style="font-size:60px">{title}</div><div id="{sid}-s" class="s" style="font-size:31px">{sub}</div><div class="ing">{cells}</div></div>')
+    tw = reveal(sid, True, False) + ''.join(pop(f'#{sid}-g{k}', 0.4 + 0.16 * k) for k in range(len(items)))
     return h, tw, [('pop', 0.4 + 0.16 * k, 0.4) for k in range(len(items))]
 
-CTA_Y = 380
+CTA_Y = 360
 def T_cta(sid, pos, y, l1, l2, btn, line):
-    h = (f'<div id="{sid}-p" class="p" style="top:{CTA_Y}px;padding:22px 30px 26px">{ORN}<div id="{sid}-h" class="h" style="font-size:40px">{l1}<br><span class="g" style="font-size:44px">{l2}</span></div>'
+    h = (f'<div id="{sid}-p" class="p" style="top:{CTA_Y}px;padding:26px 30px 28px"><div id="{sid}-h" class="h" style="font-size:46px">{l1}<br><span class="g" style="font-size:52px">{l2}</span></div>'
          f'<div id="{sid}-b" class="pill">{BAG}{btn}</div><div id="{sid}-s" class="ln2">{line}</div></div>')
-    tw = (reveal(sid, False) + pop(f'#{sid}-b', 0.3) +
+    tw = (reveal(sid, False, False) + pop(f'#{sid}-b', 0.3) +
           f'tl.fromTo("#{sid}-s",{{opacity:0,y:12}},{{opacity:1,y:0,duration:0.35,ease:"power2.out"}},0.5);'
           f'tl.to("#{sid}-b",{{scale:1.06,duration:0.3,yoyo:true,repeat:1,ease:"sine.inOut"}},1.4);'
           f'tl.fromTo("#{sid}-b svg",{{rotation:0}},{{rotation:-12,duration:0.15,yoyo:true,repeat:3,ease:"sine.inOut"}},1.45);')
@@ -156,23 +159,21 @@ T = dict(hook=T_hook, text=T_text, step=T_step, prod=T_prod, bukti=T_bukti, ingr
 # ---------- specs ----------
 # scene: (kind, out_dur, seg or None, pos, args)  seg = (clip, src_start, src_dur[, 'blur'])
 # per video: (title, panel top y for 'top' panels, scenes)
-# CTA variations (soft, different per video)
+# CTA variations around "Cuba tengok bakul kuning sekarang" (soft, different per video)
 C = {
- 1: ('Jenguk beg kuning dulu', 'Tengok dulu, mana tahu berkenan.'),
- 2: ('Tekan beg kuning', 'Tengok harga dulu.'),
- 3: ('Tengok dekat beg kuning', 'Mungkin ada harga yang sesuai untuk awak.'),
- 4: ('Jenguk beg kuning sekejap', 'Tengok dulu harganya.'),
- 5: ('Tekan beg kuning', 'Tengok dulu, tak rugi.'),
- 6: ('Jenguk beg kuning dulu', 'Mana tahu ada harga yang sesuai.'),
- 7: ('Tengok dekat beg kuning', 'Tengok dulu, baru buat keputusan.'),
- 8: ('Tekan beg kuning', 'Tengok harga setiap saiz.'),
- 9: ('Jenguk beg kuning dulu', 'Tengok harga dulu.'),
- 10: ('Tengok dekat beg kuning', 'Mungkin ada harga yang sesuai untuk awak.'),
+ 1: ('Cuba tengok bakul kuning sekarang', 'Mana tahu ada yang berkenan.'),
+ 2: ('Jenguk bakul kuning sekarang', 'Tengok harga dulu.'),
+ 3: ('Tekan bakul kuning sekarang', 'Mungkin ada harga yang sesuai untuk awak.'),
+ 4: ('Cuba tengok bakul kuning sekarang', 'Tengok dulu harganya.'),
+ 7: ('Tengok bakul kuning sekarang', 'Tengok dulu, baru buat keputusan.'),
+ 8: ('Tekan bakul kuning sekarang', 'Tengok harga setiap saiz.'),
+ 9: ('Cuba jenguk bakul kuning', 'Mana tahu ada harga yang sesuai.'),
+ 10: ('Cuba tengok bakul kuning sekarang', 'Tengok dulu, tak rugi.'),
 }
 def cta(n, l1, l2): return dict(l1=l1, l2=l2, btn=C[n][0], line=C[n][1])
 
 VIDEOS = {
- 'video1': ('3 Langkah Pagi', 340, [
+ 'video1': ('3 Langkah Pagi', 320, [
    ('hook', 2.0, ('D', 0.0, 2.0), 'top', dict(title='Pagi sibuk?', sub='Cuba 3 langkah ini.', fs=70)),
    ('text', 2.0, ('D', 5.55, 2.0), 'top', dict(title='Kulit perlu <span class="g">2 perkara</span>', sub='', icons=[(DROP, 'Lembapan'), (SUN, 'Lindung UV')], fs=46)),
    ('prod', 2.0, ('H', 1.0, 2.0), 'top', dict()),
@@ -180,7 +181,7 @@ VIDEOS = {
    ('step', 2.0, ('B', 4.0, 2.0), 'top', dict(n=2, title='Ratakan', sub='perlahan ke seluruh wajah.')),
    ('step', 2.0, ('B', 9.0, 2.0), 'top', dict(n=3, title='Tepuk lembut', sub='hingga sebati. Siap!')),
    ('bukti', 2.0, ('H', 6.0, 2.0, 'blur'), 'top', dict(title='Bukan sekadar <span class="g">cantik</span>', sub='Ada laporan ujian SPF &amp; sijil halal.', cards=[('spf.jpg', 'Laporan ujian SPF'), ('halal.jpg', 'Sijil Halal')], blur=True)),
-   ('cta', 2.6, ('D', 9.1, 2.6), 'top', cta(1, 'Lembap. Terlindung.', 'Tona nampak sekata.')),
+   ('cta', 2.6, ('G', 8.0, 2.6), 'top', cta(1, 'Lembap. Terlindung.', 'Tona nampak sekata.')),
  ]),
  'video2': ('Tekstur Dari Dekat', 400, [
    ('hook', 2.0, ('F', 0.0, 1.6), 'top', dict(title='Tekstur dari dekat', sub='Lihat sendiri sebelum beli.', fs=58)),
@@ -209,24 +210,6 @@ VIDEOS = {
    ('text', 2.2, ('G', 3.2, 2.2), 'top', dict(title='Pakai <span class="g">setiap pagi</span>', sub='Ulang pakai jika lama di luar.', fs=50)),
    ('bukti', 2.2, None, 'top', dict(title='Diuji di <span class="g">makmal</span>', sub='Graf transmisi UV daripada ujian makmal.', cards=[('uv_graph.jpg', 'Data transmisi UV')])),
    ('cta', 2.6, ('G', 5.4, 2.6), 'top', cta(4, 'Lindung UVA &amp; UVB,', 'setiap pagi.')),
- ]),
- 'video5': ('Touch-up Dalam Kereta', 420, [
-   ('hook', 2.0, ('E', 0.0, 2.0), 'bot', dict(title='Dalam kereta pun <span class="g">sempat</span>', sub='Touch-up dalam 3 langkah.', fs=44)),
-   ('prod', 2.2, ('F', 8.8, 1.6), 'top', dict()),
-   ('step', 2.0, ('E', 2.0, 2.0), 'bot', dict(n=1, title='Ambil sedikit', sub='dengan hujung jari.', fs=44)),
-   ('step', 2.2, ('E', 4.0, 2.2), 'bot', dict(n=2, title='Titik &amp; ratakan', sub='pada pipi, dahi &amp; dagu.', fs=44)),
-   ('step', 2.3, ('E', 6.2, 2.3), 'bot', dict(n=3, title='Tepuk hingga sebati', sub='Wajah nampak segar semula.', fs=38)),
-   ('bukti', 2.2, None, 'top', dict(title='Inovasi <span class="g">tempatan</span>', sub='Pingat di RISE 2023, UTHM.', cards=[('rise_medal.jpg', 'Pingat RISE 2023')])),
-   ('cta', 2.6, ('E', 8.65, 1.7), 'top', cta(5, 'Segar semula,', 'di mana-mana.')),
- ]),
- 'video6': ('Sebelum Keluar Rumah', 340, [
-   ('hook', 2.0, ('D', 2.0, 2.0), 'top', dict(title='Nak keluar rumah?', sub='Ini langkah terakhir rutin pagi.', fs=58)),
-   ('text', 2.0, ('D', 4.0, 1.45), 'top', dict(title='1 langkah, <span class="g">3 fungsi</span>', sub='Lembap, lindung &amp; tint sekali gus.', fs=50)),
-   ('step', 2.0, ('B', 2.0, 2.0), 'top', dict(n=1, title='Mula dari pipi', sub='titikkan sedikit demi sedikit.')),
-   ('step', 2.6, ('B', 6.0, 2.6), 'top', dict(n=2, title='Ratakan ke luar', sub='dari tengah wajah ke tepi.')),
-   ('step', 2.2, ('B', 11.0, 1.8), 'top', dict(n=3, title='Jangan lupa dagu', sub='&amp; bahagian tepi wajah.', fs=46)),
-   ('bukti', 2.2, None, 'top', dict(title='Bukan sekadar <span class="g">tint</span>', sub='SPF50+ PA++++ ada laporan ujian.', cards=[('spf.jpg', 'Laporan ujian SPF')])),
-   ('cta', 2.6, ('B', 12.92, 1.38), 'top', cta(6, 'CHARMS Hydra Fresh.', 'Siap untuk keluar.')),
  ]),
  'video7': ('Halal dan Bukti Sains', 420, [
    ('hook', 2.0, ('M', 0.0, 2.0), 'top', dict(title='Halal ke produk ni?', sub='Ini buktinya.', fs=56)),
@@ -329,8 +312,8 @@ def build(vid, keep_footage=False):
             if seg[0] in FLIP and pos == 'top' and kind != 'cta':
                 log.append(f'  s{i} {seg[:3]} faces(top,bottom)={face_top(fp)} panel y={Y}')
             if kind == 'cta':
-                clips.append(f'<div id="ctabg" class="clip" data-start="{t:.2f}" data-duration="{dur}" data-track-index="6" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 30%,#FFFDF8 0%,#FBF5EC 45%,#EBD6AE 100%);z-index:1"></div>')
-                clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:220px;top:{CTA_Y + 340}px;width:640px;height:1138px;object-fit:cover;border-radius:30px;border:4px solid #E8C27A;box-shadow:0 20px 50px rgba(74,50,32,.35);z-index:2"></video>')
+                clips.append(f'<div id="ctabg" class="clip" data-start="{t:.2f}" data-duration="{dur}" data-track-index="6" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 40%,#8A6430 0%,#5A3C18 40%,#2A1A0C 100%);z-index:1"></div>')
+                clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:230px;top:{CTA_Y + 380}px;width:620px;height:1102px;object-fit:cover;border-radius:30px;border:4px solid #E8C27A;box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:2"></video>')
             else:
                 clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>')
         for img, _ in args.get('cards', []): shutil.copy(f'{SH}/img/{img}', f'{d}/assets/img/')
