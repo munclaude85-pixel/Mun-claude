@@ -159,8 +159,8 @@ def poster_show(theme, kick, hl, img, w, tags, top=560):
             f'<div class="t hl" style="left:60px;width:900px;top:250px;text-align:center;font-size:100px;white-space:nowrap">{hl}</div>'
             f'<div class="t photo kbp" style="left:{540 - w // 2}px;top:{top}px;width:{w}px"><img src="assets/img/{img}"></div>'
             + sparks([(110, top - 40, .8), (920, top + h - 30, .9)]) +
-            tagline(tags, 60, top + h + 60, 'width:900px;text-align:center') +
-            f'<div class="t body" style="left:90px;width:840px;top:{top + h + 120}px;text-align:center">{OFFER}</div>')
+            (tagline(tags, 60, top + h + 60, 'width:900px;text-align:center') +
+             f'<div class="t body" style="left:90px;width:840px;top:{top + h + 120}px;text-align:center">{OFFER}</div>' if tags else ''))
 
 
 def sale_hero():
@@ -197,7 +197,7 @@ V = {
  ],
  3: [
   ('v3f1', None, 'crim', kinetic()),
-  ('v3f2', None, 'crim', poster_show('crim', 'Promo 12.12', 'Beli 2 Serum 15ml,<br><i>percuma Advance<br>Night Spa 5g</i>', 'offer_beli2.jpg', 840, ('2 × Serum 15ml', 'Percuma 1 unit'), top=620)),
+  ('v3f2', None, 'crim', poster_show('crim', 'Promo 12.12', 'Beli 2 Serum 15ml,<br><i>percuma Advance<br>Night Spa 5g</i>', 'offer_beli2.jpg', 840, None, top=620)),
   ('v3f3', None, 'crim', art_scene('crim', 'Perlindungan', 'Penjagaan<br><i>antioksidan</i>', 'Bantu sokong daya tahan kulit.', SHIELD_ART)),
   ('v3f4', 'A', 'esp', footage_text('Glow', 'Kulit nampak<br><i>lebih berseri</i>', '5% Vitamin C + 2.5% Niacinamide', 'Bahan berprestasi tinggi', y=830)),
   ('v3f5', None, 'crim', cta_end()),
