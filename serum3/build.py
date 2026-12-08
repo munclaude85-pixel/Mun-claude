@@ -89,8 +89,8 @@ def sfx_for(kind, first):
     fx = []  # client rule: never use whoosh SFX (too loud)
     # client rules: no whoosh, no sparkle, no loud 'ting'. Max 2 soft sounds per video: a pop when the offer
     # poster lands and a soft click when the yellow-basket button appears.
-    if first:  # soft typing under the opening headline (client request)
-        fx.append(('drop-soft', 0.08, 0.35))
+    if first:  # soft tap under the opening headline (client request)
+        fx.append(('tap-soft', 0.08, 0.4))
     fx += {'offer': [('pop-soft', 0.3, 0.3), ('tap-soft', 0.95, 0.5)],
            'end': [('pop-soft', 0.3, 0.3), ('tap-soft', 0.7, 0.5)]}.get(kind, [])
     return fx
@@ -143,8 +143,8 @@ def build(v):
         hosts.append(f'<div id="h{i}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{st:.3f}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:5"></div>')
         SC = {'chime': 0.3, 'sparkle': 0.55, 'pop': 0.65, 'click-soft': 0.65, 'whoosh': 0.75, 'whoosh-short': 0.75}  # softer SFX under a TikTok music track
         fx += [(n, round(st + o, 3), round(vol * SC.get(n, 1), 3)) for n, o, vol in sfx_for(kind, i == 1)]
-        if i in (2, 3):  # normal soft typing under the scene 2 and 3 headlines (client request)
-            fx.append(('drop-soft', round(st + 0.1, 3), 0.35))
+        if i in (2, 3):  # soft tap under the scene 2 and 3 headlines (client request)
+            fx.append(('tap-soft', round(st + 0.1, 3), 0.4))
     auds.insert(0, f'<audio id="music" class="clip" src="assets/audio/music.wav" data-start="0" data-duration="{total}" data-track-index="2" data-volume="0.55"></audio>')
     lanes = {k: -1 for k in range(4, 14)}
     for j, (n, s, vol) in enumerate(sorted(fx, key=lambda x: x[1]), 1):
