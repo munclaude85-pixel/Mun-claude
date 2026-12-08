@@ -5,3 +5,4 @@ preview/*.log
 preview/work-*/
 preview/.*hf-transaction*/
 video*/.hyperframes/
+preview/raw_nomusic_V*.mp4
