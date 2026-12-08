@@ -1,0 +1,51 @@
+<template>
+<style>
+@font-face{font-family:'CG';src:url('assets/fonts/Cormorant.ttf');font-weight:300 700}
+@font-face{font-family:'CGI';src:url('assets/fonts/Cormorant-Italic.ttf');font-style:italic;font-weight:300 700}
+@font-face{font-family:'MO';src:url('assets/fonts/Montserrat.ttf');font-weight:100 900}
+#root{position:absolute;inset:0;font-family:'MO',sans-serif;overflow:hidden}
+.t{position:absolute}
+.champ{--ink:#33200C;--gold:#A8701C;--body:#5A3C18;--line:#B8862B}
+.esp{--ink:#FFF7E8;--gold:#E8C27A;--body:#F3E3C3;--line:#E8C27A}
+.crim{--ink:#FFFFFF;--gold:#F6D27A;--body:#FFE9D0;--line:#F6D27A}
+.bg-champ{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#FFF9EE 0%,#F6E6C8 55%,#E9CFA0 100%)}
+.bg-esp{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,#7A5426 0%,#3A2410 48%,#140B04 100%)}
+.bg-crim{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#B3203A 0%,#7A0F22 52%,#3E0611 100%)}
+.rays{position:absolute;left:-420px;top:-260px;width:1920px;height:1920px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,225,160,.08) 0 5deg,rgba(255,225,160,0) 5deg 15deg)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.5) 0%,rgba(255,226,150,0) 70%)}
+.kick{font-weight:700;font-size:25px;letter-spacing:.36em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:20px;white-space:nowrap}
+.kick:before{content:"";width:64px;height:2px;background:var(--line);display:block}
+.kick.c{justify-content:center}.kick.c:after{content:"";width:64px;height:2px;background:var(--line);display:block}
+.hl{font-family:'CG';font-weight:600;line-height:.94;color:var(--ink);letter-spacing:-.005em}
+.hl i{font-family:'CGI';font-weight:600;color:var(--gold)}
+.esp .hl i,.crim .hl i{background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.body{font-weight:500;font-size:33px;line-height:1.35;color:var(--body)}
+.body b{font-weight:700;color:var(--ink)}
+.tags{font-weight:700;font-size:24px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.tags span{margin:0 14px}
+.lab{font-weight:600;font-size:27px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;white-space:nowrap}
+.lab:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--line);box-shadow:0 0 0 6px rgba(232,194,122,.25)}
+.rule{height:2px;background:linear-gradient(90deg,var(--line),rgba(0,0,0,0))}
+.num{font-family:'CG';font-weight:700;line-height:.8;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 50%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.photo{border-radius:26px;box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 0 1.5px rgba(240,205,130,.75);overflow:hidden}
+.photo img{width:100%;display:block}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:20px 44px 20px 28px;border-radius:70px;background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);color:#2A1A0C;font-weight:800;font-size:36px;box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8);white-space:nowrap}
+.btn svg{width:56px;height:56px}
+.spk{position:absolute;width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(255,236,190,.9))}
+.sweep{position:absolute;top:-300px;left:-700px;width:420px;height:2600px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,244,214,0),rgba(255,244,214,.38),rgba(255,244,214,0))}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrimT{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(20,12,4,.72) 0%,rgba(20,12,4,.35) 55%,rgba(20,12,4,0) 100%)}
+.big{font-weight:900;line-height:.86;letter-spacing:-.02em;text-align:center}
+.big .a{display:block;font-size:230px;color:#fff;text-shadow:0 10px 30px rgba(0,0,0,.35)}
+.big .b{display:block;font-size:128px;white-space:nowrap;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+
+</style>
+<div id="root" data-composition-id="s1-kinetic" data-width="1080" data-height="1920" data-duration="2.0">
+<div id="Ss1" class="crim" style="position:absolute;inset:0"><div class="bg-crim"></div><div class="rays"></div><div class="glow" style="left:40px;top:300px;width:1000px;height:1000px"></div><div class="t kick c" style="left:60px;width:900px;top:300px">Promo 12.12</div><div class="t big" style="left:60px;width:900px;top:380px"><span class="a">BELI 2</span><span class="b">PERCUMA 1</span></div><div class="t gift" style="left:440px;top:800px;width:200px;height:200px"><svg viewBox="0 0 64 64"><rect x="10" y="26" width="44" height="30" rx="3" fill="#F6DC93" stroke="#B8862B" stroke-width="3"/><rect x="6" y="18" width="52" height="10" rx="3" fill="#FFF1C4" stroke="#B8862B" stroke-width="3"/><path d="M32 18v38" stroke="#B8862B" stroke-width="4"/><path d="M32 18c-6-10-18-10-16-2 1 4 10 3 16 2zM32 18c6-10 18-10 16-2-1 4-10 3-16 2z" fill="#FFF1C4" stroke="#B8862B" stroke-width="3"/></svg></div><div class="t body" style="left:90px;width:840px;top:1050px;text-align:center">Beli 2 <b>Intelligence Serum 15ml</b>,<br>percuma <b>1 unit Advance Night Spa 5g</b>.</div><div class="spk" style="left:140px;top:420px;transform:scale(0.9)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="spk" style="left:880px;top:760px;transform:scale(1.0)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="spk" style="left:170px;top:960px;transform:scale(0.7)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="spk" style="left:860px;top:1240px;transform:scale(0.6)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#Ss1 .rays",{rotation:0},{rotation:14,duration:2.0,ease:"none"},0);tl.fromTo("#Ss1 .glow",{opacity:0.35,scale:0.85},{opacity:1,scale:1.06,duration:2.0,ease:"sine.out"},0);tl.fromTo("#Ss1 .kb",{scale:1.0},{scale:1.09,duration:2.0,ease:"none",transformOrigin:"50% 40%"},0);tl.fromTo("#Ss1 .sweep",{x:0},{x:2300,duration:1.3,ease:"power1.inOut"},0.45);tl.fromTo("#Ss1 .kick",{clipPath:"inset(0% 100% 0% 0%)",opacity:0},{clipPath:"inset(0% 0% 0% 0%)",opacity:1,duration:0.55,ease:"power2.out"},0.04);tl.fromTo("#Ss1 .hl:not(.n1 .hl):not(.n2 .hl)",{opacity:0,y:46,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.65,ease:"power3.out"},0.1);tl.fromTo("#Ss1 > .body, #Ss1 .t.body",{opacity:0,y:18},{opacity:1,y:0,duration:0.45,ease:"power2.out"},0.34);tl.fromTo("#Ss1 .tags:not(.n1 .tags):not(.n2 .tags)",{opacity:0,x:-24},{opacity:1,x:0,duration:0.45,ease:"power2.out"},0.55);tl.fromTo("#Ss1 .lab",{opacity:0,x:-24},{opacity:1,x:0,duration:0.4,ease:"back.out(1.6)"},0.7);tl.fromTo("#Ss1 .rule",{scaleX:0},{scaleX:1,duration:0.6,ease:"power2.inOut",transformOrigin:"0% 50%"},0.55);tl.fromTo("#Ss1 .n1",{opacity:0,y:60},{opacity:1,y:0,duration:0.55,ease:"power3.out"},0.1);tl.fromTo("#Ss1 .n2",{opacity:0,y:60},{opacity:1,y:0,duration:0.55,ease:"power3.out"},0.8);tl.fromTo("#Ss1 .kbp",{opacity:0,y:140,rotation:-3},{opacity:1,y:0,rotation:0,duration:0.65,ease:"power3.out"},0.22);tl.fromTo("#Ss1 .kbp img",{scale:1},{scale:1.06,duration:2.0,ease:"none"},0);tl.fromTo("#Ss1 .art",{opacity:0,scale:0.86},{opacity:1,scale:1,duration:0.55,ease:"power3.out"},0.3);tl.to("#Ss1 .art",{scale:1.03,duration:1.10,ease:"sine.inOut"},0.85);tl.fromTo("#Ss1 .big .a",{opacity:0,scale:1.7},{opacity:1,scale:1,duration:0.45,ease:"back.out(1.4)"},0.05);tl.fromTo("#Ss1 .big .b",{opacity:0,y:60},{opacity:1,y:0,duration:0.45,ease:"back.out(1.6)"},0.35);tl.fromTo("#Ss1 .gift",{scale:0.4,opacity:0,rotation:-18},{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"},0.6);tl.to("#Ss1 .gift",{rotation:8,duration:0.12,yoyo:true,repeat:5,ease:"sine.inOut"},1.1);tl.fromTo("#Ss1 .spk",{opacity:0,rotation:-60},{opacity:1,rotation:30,duration:0.5,ease:"power2.out",stagger:0.18},0.45);tl.to("#Ss1 .spk",{opacity:0.35,duration:0.4,yoyo:true,repeat:3,ease:"sine.inOut",stagger:0.12},1.0);
+window.__timelines["s1-kinetic"] = tl;
+</script>
+</template>

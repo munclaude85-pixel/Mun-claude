@@ -1,10 +1,8 @@
-"""Build the 3 CHARMS Intelligence Serum conversion videos as HyperFrames projects (style = storyboard).
+"""Build the 3 CHARMS Intelligence Serum conversion videos as HyperFrames projects - design v2 "Editorial Luxe".
 Usage: python3 build.py [1 2 3]
-Footage: raw/A_bm.mp4 (serum drip, English labels replaced by Malay) + raw/B_2104.mp4 (bottle in hand, song muted).
-Each scene's footage is pre-framed by FFmpeg (blurred backdrop + gold-framed inset inside the TikTok safe zone);
-graphics are HyperFrames/GSAP compositions; audio = original music bed + drip sound from clip A + SFX."""
+Footage: raw/A_clean.mp4 only (serum drip macro, English labels removed), full-bleed 1080x1920; no bottle-in-hand clip.
+Graphics = storyboard scenes (storyboard/make_frames.py) animated with GSAP; audio = original music + drip sound + SFX."""
 import os, sys, json, shutil, subprocess, importlib.util
-from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SB = f'{ROOT}/storyboard'
@@ -12,101 +10,91 @@ SH = f'{ROOT}/_shared'
 spec = importlib.util.spec_from_file_location('mf', f'{SB}/make_frames.py')
 mf = importlib.util.module_from_spec(spec); spec.loader.exec_module(mf)
 FPS = 30
-SRC = {'A': f'{ROOT}/raw/A_bm.mp4', 'B': f'{ROOT}/raw/B_2104.mp4'}
+SRC_A = f'{ROOT}/raw/A_clean.mp4'
 
-# scene: (storyboard frame id, start, end, footage (clip, source in-point) or None, kind for animation/SFX)
+# scene: (storyboard frame id, start, end, clip A in-point or None, kind)
 PLAN = {
  1: dict(name='KulitKusam', total=10.0, scenes=[
-     ('v1f1', 0.0, 2.2, ('A', 0.0), 'hook'), ('v1f2', 2.2, 4.6, ('B', 0.0), 'prod'), ('v1f3', 4.6, 6.4, None, 'art'),
-     ('v1f4', 6.4, 8.2, None, 'offer'), ('v1f5', 8.2, 10.0, ('B', 2.4), 'cta')]),
+     ('v1f1', 0.0, 2.2, 0.0, 'hook'), ('v1f2', 2.2, 4.6, None, 'prod'), ('v1f3', 4.6, 6.4, None, 'art'), ('v1f4', 6.4, 10.0, None, 'offer')]),
  2: dict(name='DuaBahanAktif', total=10.6, scenes=[
-     ('v2f1', 0.0, 2.0, ('B', 4.3), 'hook'), ('v2f2', 2.0, 4.4, None, 'art'), ('v2f3', 4.4, 6.8, ('A', 2.3), 'text'),
-     ('v2f4', 6.8, 8.4, None, 'offer'), ('v2f5', 8.4, 10.6, ('B', 6.3), 'cta')]),
+     ('v2f1', 0.0, 2.0, None, 'sale'), ('v2f2', 2.0, 4.4, None, 'numbers'), ('v2f3', 4.4, 6.8, 2.3, 'text'), ('v2f4', 6.8, 10.6, None, 'offer')]),
  3: dict(name='Beli2Percuma1', total=10.8, scenes=[
-     ('v3f1', 0.0, 2.0, ('B', 8.6), 'offerpanel'), ('v3f2', 2.0, 4.0, None, 'offer'), ('v3f3', 4.0, 5.8, None, 'art'),
-     ('v3f4', 5.8, 8.8, ('A', 5.0), 'text'), ('v3f5', 8.8, 10.8, ('B', 10.6), 'cta')]),
+     ('v3f1', 0.0, 2.0, None, 'kinetic'), ('v3f2', 2.0, 4.0, None, 'poster'), ('v3f3', 4.0, 5.8, None, 'art'),
+     ('v3f4', 5.8, 8.8, 5.0, 'text'), ('v3f5', 8.8, 10.8, None, 'end')]),
 }
-BODY = {fid: (lay, body) for v in mf.V.values() for fid, lay, body in v}
-
-# inset geometry (same as storyboard CSS)
-GEO = {'tall': (250, 470, 580, 1031, 30), 'small': (305, 790, 420, 747, 28), 'sq': (100, 620, 860, 860, 34)}
+BODY = {fid: (theme, body) for v in mf.V.values() for fid, _, theme, body in v}
 
 
-def masks(kind):
-    x, y, w, h, r = GEO[kind]
-    m, b = f'{SH}/mask_{kind}.png', f'{SH}/border_{kind}.png'
-    if not os.path.exists(m):
-        im = Image.new('L', (w, h), 0); ImageDraw.Draw(im).rounded_rectangle((0, 0, w - 1, h - 1), r, fill=255); im.save(m)
-        bd = Image.new('RGBA', (w, h), (0, 0, 0, 0)); ImageDraw.Draw(bd).rounded_rectangle((2, 2, w - 3, h - 3), r - 2, outline=(232, 194, 122, 255), width=5); bd.save(b)
-    return m, b
-
-
-def seg(clip, ss, dur, out, kind):
-    """Framed footage scene: blurred full-bleed backdrop + gold-framed inset, 1080x1920, 30 fps, no audio."""
-    if kind == 'full':  # sharp full-bleed clip (offer poster is overlaid in the centre by the graphics layer)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss}', '-t', f'{dur + 0.2}', '-i', SRC[clip], '-vf',
-                        'fps=30,scale=1080:1920:flags=lanczos,hqdn3d=1.2:1.2:4:4,unsharp=5:5:0.8:3:3:0.3,format=yuv420p',
-                        '-frames:v', str(round(dur * FPS)), '-an', '-c:v', 'libx264', '-crf', '12', '-preset', 'slow', '-r', '30', out], check=True)
-        return
-    x, y, w, h, _ = GEO[kind]
-    m, b = masks(kind)
-    nf = round(dur * FPS)
-    if kind != 'sq':  # 360x640 phone clip: upscale, light denoise + sharpen
-        base = 'fps=30,scale=1080:1920:flags=lanczos,hqdn3d=1.2:1.2:4:4'
-        fg = f'scale={w}:{h}:flags=lanczos,unsharp=5:5:0.7:3:3:0.3'
-    else:  # 848x848 studio clip
-        base = 'fps=30,scale=1920:1920:flags=lanczos,crop=1080:1920'
-        fg = f'scale={w}:{h}:flags=lanczos,unsharp=5:5:0.4'
-    fc = (f'[0:v]split[a][b];[a]{base},boxblur=40:2,eq=brightness=-0.16:saturation=0.9[bg];'
-          f'[b]fps=30,{fg},format=rgba[f0];[1:v]format=gray[mk];[f0][mk]alphamerge[f1];[f1][2:v]overlay=0:0[fg];'
-          f'[bg][fg]overlay={x}:{y},format=yuv420p[o]')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss}', '-t', f'{dur + 0.2}', '-i', SRC[clip], '-loop', '1', '-i', m, '-loop', '1', '-i', b,
-                    '-filter_complex', fc, '-map', '[o]', '-frames:v', str(nf), '-an', '-c:v', 'libx264', '-crf', '12', '-preset', 'slow', '-r', '30', out], check=True)
+def seg(ss, dur, out):
+    """Clip A full-bleed: 848x848 -> 1920x1920, crop the 9:16 window used in the storyboard, light sharpen."""
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss}', '-t', f'{dur + 0.2}', '-i', SRC_A, '-vf',
+                    f'fps=30,scale=1920:1920:flags=lanczos,crop=1080:1920:{mf.A_CROP_X}:0,unsharp=5:5:0.45:3:3:0.2,format=yuv420p',
+                    '-frames:v', str(round(dur * FPS)), '-an', '-c:v', 'libx264', '-crf', '12', '-preset', 'slow', '-r', '30', out], check=True)
 
 
 def drip_audio(ss, dur, out):
     """Natural drip sound from clip A (quiet in the source): lift it, cut rumble."""
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss}', '-t', f'{dur}', '-i', SRC['A'], '-vn', '-af',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss}', '-t', f'{dur}', '-i', SRC_A, '-vn', '-af',
                     f'highpass=f=120,volume=12dB,afade=t=in:d=0.05,afade=t=out:st={dur - 0.15}:d=0.15', '-ar', '48000', '-ac', '2', out], check=True)
 
 
 # ---------- animation (scoped to each scene wrapper #S<sid>) ----------
-def tweens(sid, kind):
+def tweens(sid, kind, dur):
     P = f'#S{sid}'
     t = []; a = t.append
-    if kind in ('art', 'offer'):
-        a(f'tl.fromTo("{P} .studio",{{opacity:0}},{{opacity:1,duration:0.18,ease:"none"}},0);')
-        a(f'tl.fromTo("{P} .glow",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.8,ease:"power2.out"}},0);')
-        a(f'tl.fromTo("{P} .ring",{{opacity:0,scale:0.85,rotation:-20}},{{opacity:1,scale:1,rotation:0,duration:0.9,ease:"power2.out"}},0.05);')
-    a(f'tl.fromTo("{P} .p",{{opacity:0,y:30,scale:0.97}},{{opacity:1,y:0,scale:1,duration:0.45,ease:"power3.out"}},0.02);')
-    a(f'tl.fromTo("{P} .k",{{opacity:0,y:-12}},{{opacity:1,y:0,duration:0.35,ease:"power2.out"}},0.07);')
-    a(f'tl.fromTo("{P} .h",{{clipPath:"inset(0% 0% 100% 0%)",y:18}},{{clipPath:"inset(0% 0% 0% 0%)",y:0,duration:0.5,ease:"power3.out"}},0.12);')
-    a(f'tl.fromTo("{P} .s",{{opacity:0,y:12}},{{opacity:1,y:0,duration:0.35,ease:"power2.out"}},0.24);')
-    a(f'tl.fromTo("{P} .chip, {P} .ib2",{{scale:0.6,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)",stagger:0.14}},0.42);')
-    a(f'tl.fromTo("{P} .card",{{y:160,opacity:0,rotation:-7}},{{y:0,opacity:1,rotation:-2,duration:0.55,ease:"power3.out"}},0.22);')
-    a(f'tl.to("{P} .card",{{scale:1.04,duration:1.2,ease:"sine.inOut"}},0.8);')
-    a(f'tl.fromTo("{P} .tag",{{opacity:0,y:20,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(1.6)"}},0.7);')
+    late = kind in ('offer', 'end')
+    # ambient motion
+    a(f'tl.fromTo("{P} .rays",{{rotation:0}},{{rotation:14,duration:{dur},ease:"none"}},0);')
+    a(f'tl.fromTo("{P} .glow",{{opacity:0.35,scale:0.85}},{{opacity:1,scale:1.06,duration:{dur},ease:"sine.out"}},0);')
+    a(f'tl.fromTo("{P} .kb",{{scale:1.0}},{{scale:1.09,duration:{dur},ease:"none",transformOrigin:"50% 40%"}},0);')
+    a(f'tl.fromTo("{P} .sweep",{{x:0}},{{x:2300,duration:1.3,ease:"power1.inOut"}},0.45);')
+    # editorial type
+    a(f'tl.fromTo("{P} .kick",{{clipPath:"inset(0% 100% 0% 0%)",opacity:0}},{{clipPath:"inset(0% 0% 0% 0%)",opacity:1,duration:0.55,ease:"power2.out"}},0.04);')
+    a(f'tl.fromTo("{P} .hl:not(.n1 .hl):not(.n2 .hl)",{{opacity:0,y:46,filter:"blur(10px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:0.65,ease:"power3.out"}},0.1);')
+    a(f'tl.fromTo("{P} > .body, {P} .t.body",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.45,ease:"power2.out"}},{0.5 if kind == "numbers" else 0.34});')
+    a(f'tl.fromTo("{P} .tags:not(.n1 .tags):not(.n2 .tags)",{{opacity:0,x:-24}},{{opacity:1,x:0,duration:0.45,ease:"power2.out"}},{1.15 if late else 0.55});')
+    a(f'tl.fromTo("{P} .lab",{{opacity:0,x:-24}},{{opacity:1,x:0,duration:0.4,ease:"back.out(1.6)"}},0.7);')
+    a(f'tl.fromTo("{P} .rule",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"power2.inOut",transformOrigin:"0% 50%"}},0.55);')
+    # numbers
+    a(f'tl.fromTo("{P} .n1",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.55,ease:"power3.out"}},0.1);')
+    a(f'tl.fromTo("{P} .n2",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.55,ease:"power3.out"}},0.8);')
+    # product pictures
+    a(f'tl.fromTo("{P} .kbp",{{opacity:0,y:140,rotation:-3}},{{opacity:1,y:0,rotation:0,duration:0.65,ease:"power3.out"}},0.22);')
+    a(f'tl.fromTo("{P} .kbp img",{{scale:1}},{{scale:1.06,duration:{dur},ease:"none"}},0);')
     a(f'tl.fromTo("{P} .art",{{opacity:0,scale:0.86}},{{opacity:1,scale:1,duration:0.55,ease:"power3.out"}},0.3);')
-    a(f'tl.to("{P} .art",{{scale:1.03,duration:1.2,ease:"sine.inOut"}},0.85);')
-    a(f'tl.fromTo("{P} .gift",{{scale:0.5,opacity:0,rotation:-15}},{{scale:1,opacity:1,rotation:0,duration:0.4,ease:"back.out(2)"}},0.3);')
-    a(f'tl.to("{P} .gift",{{rotation:8,duration:0.12,yoyo:true,repeat:5,ease:"sine.inOut"}},1.0);')
-    a(f'tl.fromTo("{P} .pill",{{scale:0.6,opacity:0}},{{scale:1,opacity:1,duration:0.32,ease:"back.out(1.6)"}},0.32);')
-    a(f'tl.fromTo("{P} .ln2",{{opacity:0,y:12}},{{opacity:1,y:0,duration:0.35,ease:"power2.out"}},0.5);')
-    a(f'tl.to("{P} .pill",{{scale:1.06,duration:0.3,yoyo:true,repeat:3,ease:"sine.inOut"}},1.0);')
-    a(f'tl.fromTo("{P} .pill svg",{{rotation:0}},{{rotation:-12,duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"}},1.05);')
+    a(f'tl.to("{P} .art",{{scale:1.03,duration:{max(dur - 0.9, 0.3):.2f},ease:"sine.inOut"}},0.85);')
+    # kinetic offer
+    a(f'tl.fromTo("{P} .big .a",{{opacity:0,scale:1.7}},{{opacity:1,scale:1,duration:0.45,ease:"back.out(1.4)"}},0.05);')
+    a(f'tl.fromTo("{P} .big .b",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.45,ease:"back.out(1.6)"}},0.35);')
+    a(f'tl.fromTo("{P} .gift",{{scale:0.4,opacity:0,rotation:-18}},{{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"}},{1.1 if late else 0.6});')
+    a(f'tl.to("{P} .gift",{{rotation:8,duration:0.12,yoyo:true,repeat:5,ease:"sine.inOut"}},{1.6 if late else 1.1});')
+    # sparkles twinkle
+    a(f'tl.fromTo("{P} .spk",{{opacity:0,rotation:-60}},{{opacity:1,rotation:30,duration:0.5,ease:"power2.out",stagger:0.18}},0.45);')
+    a(f'tl.to("{P} .spk",{{opacity:0.35,duration:0.4,yoyo:true,repeat:{max(1, int((dur - 1.2) / 0.4)) | 1},ease:"sine.inOut",stagger:0.12}},1.0);')
+    # checkout button
+    if kind in ('offer', 'end'):
+        bt = 0.95 if kind == 'offer' else 0.7
+        a(f'tl.fromTo("{P} .cta",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.4,ease:"back.out(1.8)"}},{bt});')
+        a(f'tl.to("{P} .btn",{{scale:1.07,duration:0.32,yoyo:true,repeat:{max(1, int((dur - bt - 0.7) / 0.32)) | 1},ease:"sine.inOut"}},{bt + 0.5});')
+        a(f'tl.fromTo("{P} .btn svg",{{rotation:0}},{{rotation:-12,duration:0.14,yoyo:true,repeat:5,ease:"sine.inOut"}},{bt + 0.5});')
     return ''.join(t)
 
 
-def sfx_for(kind, first, nchips):
+def sfx_for(kind, first):
     """(name, offset, volume) - a sound on every text/visual entrance, kept tasteful."""
     fx = [('whoosh' if first else 'whoosh-short', 0.0, 0.35)]
-    if kind == 'hook': fx += [('sparkle', 0.12, 0.35), ('pop', 0.45, 0.32)]
-    if kind == 'prod': fx += [('sparkle', 0.12, 0.32)] + [('pop', 0.42 + 0.14 * k, 0.26) for k in range(nchips)]
-    if kind == 'text': fx += [('click-soft', 0.14, 0.5)] + [('pop', 0.42 + 0.14 * k, 0.26) for k in range(nchips)]
-    if kind == 'art': fx += [('sparkle', 0.35, 0.34)]
-    if kind == 'offer': fx += [('pop', 0.3, 0.3), ('chime', 0.72, 0.3)]
-    if kind == 'offerpanel': fx += [('pop', 0.3, 0.34), ('chime', 1.0, 0.28)]
-    if kind == 'cta': fx += [('pop', 0.34, 0.36), ('chime', 1.0, 0.32)]
+    fx += {
+        'hook': [('sparkle', 0.15, 0.34), ('click-soft', 0.7, 0.5)],
+        'prod': [('sparkle', 0.5, 0.34), ('pop', 0.6, 0.24)],
+        'art': [('sparkle', 0.35, 0.34)],
+        'offer': [('pop', 0.3, 0.3), ('chime', 0.95, 0.3)],
+        'sale': [('pop', 0.3, 0.3), ('sparkle', 0.5, 0.32)],
+        'numbers': [('pop', 0.12, 0.32), ('pop', 0.82, 0.32)],
+        'text': [('click-soft', 0.14, 0.5), ('pop', 0.6, 0.24)],
+        'kinetic': [('pop', 0.06, 0.38), ('pop', 0.36, 0.34), ('chime', 0.62, 0.26)],
+        'poster': [('pop', 0.25, 0.3), ('sparkle', 0.5, 0.32)],
+        'end': [('pop', 0.7, 0.36), ('chime', 1.15, 0.32)],
+    }[kind]
     return fx
 
 
@@ -114,10 +102,7 @@ def flen(f):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).decode())
 
 
-COMP_CSS = mf.CSS + """
-.p{box-sizing:border-box;left:96px;width:816px}
-.card img{width:100%;display:block}
-"""
+COMP_CSS = mf.CSS
 
 
 def comp(cid, body, js, dur):
@@ -148,21 +133,17 @@ def build(v):
     # music bed (original, royalty-free), trimmed + faded to the video length
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{SH}/music/bed.wav', '-t', f'{total}', '-af', f'afade=t=in:d=0.3,afade=t=out:st={total - 1.0}:d=1.0', f'{d}/assets/audio/music.wav'], check=True)
     clips, hosts, auds, fx = [], [], [], []
-    for i, (fid, st, en, foot, kind) in enumerate(pl['scenes'], 1):
-        sid = f's{i}'; dur = round(en - st, 3); lay, html = BODY[fid]
-        if foot:
-            clip, ss = foot
-            seg(clip, ss, dur, f'{d}/assets/footage/{sid}.mp4', lay)
+    for i, (fid, st, en, ain, kind) in enumerate(pl['scenes'], 1):
+        sid = f's{i}'; dur = round(en - st, 3); theme, html = BODY[fid]
+        if ain is not None:
+            seg(ain, dur, f'{d}/assets/footage/{sid}.mp4')
             clips.append(f'<video id="v{i}" class="clip" src="assets/footage/{sid}.mp4" data-start="{st:.3f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>')
-            if clip == 'A':
-                drip_audio(ss, dur, f'{d}/assets/audio/drip{i}.wav')
-                auds.append(f'<audio id="drip{i}" class="clip" src="assets/audio/drip{i}.wav" data-start="{st:.3f}" data-duration="{dur}" data-track-index="3" data-volume="1"></audio>')
-        html = html.replace('TAGY', f'{mf.TAGY.get(fid, 1440)}px')
+            drip_audio(ain, dur, f'{d}/assets/audio/drip{i}.wav')
+            auds.append(f'<audio id="drip{i}" class="clip" src="assets/audio/drip{i}.wav" data-start="{st:.3f}" data-duration="{dur}" data-track-index="3" data-volume="1"></audio>')
         cid = f'{sid}-{kind}'
-        open(f'{d}/compositions/{cid}.html', 'w').write(comp(cid, f'<div id="S{sid}" style="position:absolute;inset:0">{html}</div>', tweens(sid, kind), dur))
+        open(f'{d}/compositions/{cid}.html', 'w').write(comp(cid, f'<div id="S{sid}" class="{theme}" style="position:absolute;inset:0">{html}</div>', tweens(sid, kind, dur), dur))
         hosts.append(f'<div id="h{i}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{st:.3f}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:5"></div>')
-        nchips = html.count('class="chip"') + html.count('class="ib2"')
-        fx += [(n, round(st + o, 3), vol) for n, o, vol in sfx_for(kind, i == 1, nchips)]
+        fx += [(n, round(st + o, 3), vol) for n, o, vol in sfx_for(kind, i == 1)]
     auds.insert(0, f'<audio id="music" class="clip" src="assets/audio/music.wav" data-start="0" data-duration="{total}" data-track-index="2" data-volume="0.55"></audio>')
     lanes = {k: -1 for k in range(4, 14)}
     for j, (n, s, vol) in enumerate(sorted(fx, key=lambda x: x[1]), 1):
