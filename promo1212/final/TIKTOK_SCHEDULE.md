@@ -7,3 +7,8 @@
 | V3 Diskaun + Hadiah (Advance Night Spa) | 10 Dis 2026, 7:00 pg | 6b17915f2ee3ac5e7f222beb | covers/cover_V3.jpg | Little Things (Adrián Berenguer) |
 
 Semua: Public, komen/duet/stitch dibenarkan, disclosure kandungan komersial = Your Brand (brand_organic).
+
+## Update 8 Dis 2026, 19:35 MYT
+- Footage dirender semula tanpa flip (arah asal).
+- V1 sudah tersiar pada 16:00 dalam versi flip; dibiarkan atas permintaan pemilik.
+- V2 (9 Dis 08:00) dan V3 (10 Dis 07:00): video dan cover ditukar kepada versi tanpa flip. Masa, caption, muzik dan tetapan kekal.
