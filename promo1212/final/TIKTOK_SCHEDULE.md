@@ -15,3 +15,6 @@ Semua: Public, komen/duet/stitch dibenarkan, disclosure kandungan komersial = Yo
 
 ## Update 9 Dis 2026, 00:24 MYT
 - V2 (9 Dis 08:00): lagu ditukar kepada "Everything Is Perfect" (Juliette Emily), clip 7612591830308800513, volume 10. Tetapan lain kekal.
+
+## Update 9 Dis 2026, 00:26 MYT
+- V2 dan V3: video ditukar kepada versi bunyi tap lembut (tiada sparkle, tiada whoosh). Lagu, cover, caption dan masa kekal.
