@@ -1,0 +1,67 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><style>
+@font-face{font-family:'CG';src:url('assets/fonts/Cormorant.ttf');font-weight:300 700}
+@font-face{font-family:'CGI';src:url('assets/fonts/Cormorant-Italic.ttf');font-style:italic;font-weight:300 700}
+@font-face{font-family:'MO';src:url('assets/fonts/Montserrat.ttf');font-weight:100 900}
+body{margin:0;background:#222}
+.c{position:relative;width:1080px;height:1920px;overflow:hidden;margin-bottom:20px;font-family:'MO',sans-serif}
+.t{position:absolute}
+.gold{background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 50%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand{font-family:'MO';font-weight:700;letter-spacing:.42em;font-size:30px}
+/* ---------- Cover 1: light, editorial (cream drip close-up) ---------- */
+#c1{background:#F8E6C2}
+#c1 .bg{position:absolute;left:0;top:760px;width:1080px;height:1160px;object-fit:cover;object-position:40% 50%}
+#c1 .fade{position:absolute;left:0;right:0;top:740px;height:200px;background:linear-gradient(180deg,#F8E6C2,rgba(248,230,194,0))}
+#c1 .brand{left:90px;top:190px;color:#9A6B24}
+#c1 h1{left:84px;top:250px;margin:0;font-family:'CG';font-weight:600;font-size:150px;line-height:.92;color:#3A2410}
+#c1 h1 i{font-family:'CGI';font-weight:600;color:#B47A22}
+#c1 .sub{left:90px;top:705px;font-size:40px;font-weight:600;color:#5A3C18}
+#c1 .chip{left:90px;top:775px;padding:14px 30px;border-radius:40px;background:#3A2410;color:#F6DC93;font-weight:800;font-size:34px;letter-spacing:.02em}
+/* ---------- Cover 2: dark gold, science (2 actives) ---------- */
+#c2{background:radial-gradient(circle at 70% 55%,#7A5426 0%,#3A2410 45%,#160D05 100%)}
+#c2 .ph{position:absolute;left:520px;top:520px;width:420px;height:780px;object-fit:cover;object-position:50% 52%;border-radius:210px 210px 30px 30px;border:5px solid #E8C27A;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+#c2 .brand{left:60px;right:120px;top:190px;text-align:center;color:#E8C27A}
+#c2 h1{left:60px;right:120px;top:250px;margin:0;text-align:center;font-family:'CG';font-weight:600;font-size:118px;line-height:.95;color:#FFF7E8}
+#c2 h1 i{font-family:'CGI'}
+.num{left:90px;width:400px;height:250px;border-radius:30px;background:rgba(255,246,226,.08);border:2px solid rgba(240,205,130,.55)}
+.num b{display:block;font-family:'CG';font-weight:700;font-size:150px;line-height:1;margin:20px 0 0 30px}
+.num span{display:block;margin:2px 30px 0;font-size:30px;font-weight:700;color:#FFE9B8;line-height:1.2}
+#c2 .plus{left:255px;top:885px;font-family:'CG';font-size:90px;color:#E8C27A}
+/* ---------- Cover 3: bold red offer ---------- */
+#c3{background:radial-gradient(circle at 50% 40%,#B3203A 0%,#7A0F22 50%,#3E0611 100%)}
+#c3 .rays{position:absolute;left:-300px;top:-200px;width:1680px;height:1680px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,220,150,.07) 0 6deg,rgba(255,220,150,0) 6deg 18deg)}
+#c3 .tag{left:60px;right:120px;top:180px;text-align:center}
+#c3 .tag span{display:inline-block;padding:12px 34px;border-radius:40px;background:linear-gradient(180deg,#FFE9A8,#D9A441);color:#5A0B1A;font-weight:900;font-size:36px;letter-spacing:.12em}
+#c3 .big{left:60px;right:120px;top:270px;text-align:center;font-weight:900;line-height:.9;letter-spacing:-.02em}
+#c3 .big .a{display:block;font-size:200px;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+#c3 .big .b{display:block;font-size:128px;white-space:nowrap;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+#c3 .img{left:100px;top:640px;width:820px;border-radius:24px;border:6px solid #F0CC75;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(-2deg)}
+#c3 .foot{left:60px;right:120px;top:1150px;text-align:center;font-family:'CGI';font-style:italic;font-weight:600;font-size:56px;color:#FFF1D0}
+#c3 .foot b{font-family:'MO';font-style:normal;font-weight:800;font-size:40px;display:block;margin-top:12px;color:#F6DC93;letter-spacing:.02em}
+</style></head><body>
+
+<div class="c" id="c1">
+ <img class="bg" src="assets/drip.jpg"><div class="fade"></div>
+ <div class="t brand">CHARMS</div>
+ <h1 class="t">Kulit<br>nampak<br><i>kusam?</i></h1>
+ <div class="t sub">Intelligence Serum · 5% Vitamin C</div>
+ <div class="t chip">Beli 2, percuma 1 · Promo 12.12</div>
+</div>
+
+<div class="c" id="c2">
+ <div class="t brand">CHARMS · INTELLIGENCE SERUM</div>
+ <h1 class="t">Serum cerah<br><i class="gold">2 bahan aktif</i></h1>
+ <img class="t ph" src="assets/bottle.jpg">
+ <div class="t num" style="top:600px"><b class="gold">5%</b><span>Derivatif Vitamin C</span></div>
+ <div class="t plus">+</div>
+ <div class="t num" style="top:1010px"><b class="gold">2.5%</b><span>Niacinamide</span></div>
+ <div class="t" style="left:60px;right:120px;top:1370px;text-align:center"><span style="display:inline-block;padding:14px 34px;border-radius:40px;background:linear-gradient(180deg,#FFE9A8,#D9A441);color:#2A1A0C;font-weight:800;font-size:34px">Beli 2, percuma 1 · Promo 12.12</span></div>
+</div>
+
+<div class="c" id="c3">
+ <div class="rays"></div>
+ <div class="t tag"><span>PROMO 12.12</span></div>
+ <div class="t big"><span class="a">BELI 2</span><span class="b gold">PERCUMA 1</span></div>
+ <img class="t img" src="assets/offer_beli2.jpg">
+ <div class="t foot">Intelligence Serum 15ml<b>+ 1 unit Advance Night Spa 5g</b></div>
+</div>
+</body></html>

@@ -7,6 +7,13 @@ sys.path.insert(0, f'{HERE}/../_shared')
 import style as g
 g.SH = f'{HERE}/assets'
 CSS, T, STUDIO, K = g.CSS, g.T, g.STUDIO, g.K
+# Intelligence Serum font pair (different from Hydra Fresh / Promo 12.12): Cormorant Garamond (titles) + Montserrat (text).
+# Family aliases PF / PFI / InterV are kept so every template keeps working.
+CSS = (CSS.replace("url('assets/fonts/Playfair.ttf')", "url('assets/fonts/Cormorant.ttf')")
+          .replace("url('assets/fonts/PlayfairDisplay-Italic.ttf')", "url('assets/fonts/Cormorant-Italic.ttf')")
+          .replace("url('assets/fonts/Inter.ttf')", "url('assets/fonts/Montserrat.ttf')")
+       + "\n.h{font-size-adjust:0.5;font-weight:700;letter-spacing:.005em}.g{font-weight:700}.ln2{font-size-adjust:0.5}"
+       + "\n.s,.chip,.ib2,.tag,.pill,.k{letter-spacing:-.01em}")
 DROP, BAG = g.DROP, g.BAG
 
 SPARK = '<svg viewBox="0 0 64 64"><path d="M32 4l6 20 20 8-20 8-6 20-6-20-20-8 20-8z" fill="#E8C27A" stroke="#B8862B" stroke-width="3"/></svg>'
@@ -28,8 +35,8 @@ BRIGHT_ART = """<svg viewBox="0 0 860 720" width="860" height="720"><defs>
 <path d="M392 300h66" stroke="#F0CC75" stroke-width="10" stroke-linecap="round"/><path d="M450 276l30 24-30 24z" fill="#F0CC75"/>
 <path d="M425 210c-14 22-22 34-22 46a22 22 0 0 0 44 0c0-12-8-24-22-46z" fill="rgba(255,250,235,.95)" stroke="#D9A441" stroke-width="4"/>
 <g font-family="InterV,Arial" font-weight="800" font-size="38" text-anchor="middle">
-<rect x="95" y="510" width="230" height="66" rx="33" fill="rgba(255,250,240,.92)"/><text x="210" y="555" fill="#5A3C18">Kusam</text>
-<rect x="490" y="510" width="300" height="66" rx="33" fill="url(#glo)" stroke="#F0CC75" stroke-width="3"/><text x="640" y="555" fill="#2A1A0C">Nampak cerah</text></g></svg>"""
+<rect x="85" y="510" width="250" height="66" rx="33" fill="rgba(255,250,240,.92)"/><text x="210" y="555" fill="#5A3C18">Kusam</text>
+<rect x="460" y="510" width="360" height="66" rx="33" fill="url(#glo)" stroke="#F0CC75" stroke-width="3"/><text x="640" y="555" fill="#2A1A0C">Nampak cerah</text></g></svg>"""
 
 ACTIVE_ART = """<svg viewBox="0 0 860 720" width="860" height="720"><defs>
 <radialGradient id="bub" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF6E4"/><stop offset=".7" stop-color="#F6DDB0"/><stop offset="1" stop-color="#E8BE72"/></radialGradient></defs>
@@ -40,8 +47,8 @@ ACTIVE_ART = """<svg viewBox="0 0 860 720" width="860" height="720"><defs>
 <g font-family="PF,Georgia,serif" font-weight="700" text-anchor="middle" fill="#2A1A0C"><text x="215" y="330" font-size="110">5%</text><text x="645" y="330" font-size="104">2.5%</text></g>
 <g font-family="InterV,Arial" font-weight="800" text-anchor="middle" fill="#5A3C18" font-size="30"><text x="215" y="385">Sodium Ascorbyl</text><text x="215" y="422">Phosphate</text><text x="645" y="400">Niacinamide</text></g>
 <g font-family="InterV,Arial" font-weight="800" font-size="32" text-anchor="middle">
-<rect x="45" y="560" width="340" height="66" rx="33" style="fill:#F6DC93"/><text x="215" y="605" fill="#2A1A0C">Derivatif Vitamin C</text>
-<rect x="505" y="560" width="280" height="66" rx="33" style="fill:#F6DC93"/><text x="645" y="605" fill="#2A1A0C">Vitamin B3</text></g></svg>"""
+<rect x="20" y="560" width="390" height="66" rx="33" style="fill:#F6DC93"/><text x="215" y="605" fill="#2A1A0C">Derivatif Vitamin C</text>
+<rect x="495" y="560" width="300" height="66" rx="33" style="fill:#F6DC93"/><text x="645" y="605" fill="#2A1A0C">Vitamin B3</text></g></svg>"""
 
 SHIELD_ART = """<svg viewBox="0 0 860 720" width="860" height="720"><defs>
 <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3CDB0"/><stop offset="1" stop-color="#D9A27E"/></linearGradient>
@@ -55,7 +62,7 @@ SHIELD_ART = """<svg viewBox="0 0 860 720" width="860" height="720"><defs>
 <rect x="60" y="520" width="740" height="130" rx="26" fill="url(#sk)"/>
 <path d="M60 565 Q245 545 430 565 T800 565" fill="none" stroke="#C88E6A" stroke-width="4" opacity=".6"/>
 <g font-family="InterV,Arial" font-weight="800" font-size="32" text-anchor="middle">
-<rect x="560" y="20" width="250" height="58" rx="29" fill="#FFF7E8"/><text x="685" y="60" fill="#2A1A0C">Radikal bebas</text>
+<rect x="535" y="20" width="300" height="58" rx="29" fill="#FFF7E8"/><text x="685" y="60" fill="#2A1A0C">Radikal bebas</text>
 <text x="430" y="610" fill="#5A3C18" font-size="34">KULIT</text></g></svg>"""
 
 
@@ -69,7 +76,7 @@ def prod(sid, y, sub, chips):
 def studio_art(y, title, sub, art, kick=None):
     k = f'<div class="k">{kick}</div><br>' if kick else ''
     return (STUDIO + f'<div class="p" style="top:{y}px">{k}<div class="h" style="font-size:64px">{title}</div><div class="s">{sub}</div></div>'
-            f'<div style="position:absolute;left:110px;top:{y + 400}px;width:860px;height:720px">{art}</div>')
+            f'<div class="art" style="position:absolute;left:110px;top:{y + 400}px;width:860px;height:720px">{art}</div>')
 
 
 def offer(y, title, sub, img, w, tag, rot=-2):
@@ -78,14 +85,21 @@ def offer(y, title, sub, img, w, tag, rot=-2):
             f'<div class="tag" data-y="tag" style="left:50%;top:TAGY;transform:translateX(-50%);font-size:32px;padding:14px 32px">{tag}</div>')
 
 
+def cta_poster(line):
+    """Bottle-in-hand clip (smaller frame) with the Beli 2 Percuma 1 poster above it + checkout button."""
+    return (f'<div class="card" style="left:160px;top:165px;width:760px;transform:rotate(-1.5deg)"><img src="assets/img/offer_beli2.jpg"></div>'
+            f'<div class="p" style="top:585px;left:150px;width:780px;padding:12px 20px 14px;text-align:center"><div class="pill" style="margin-top:0">{BAG}Checkout di bakul kuning</div>'
+            f'<div class="ln2" style="margin-top:6px;font-size:30px">{line}</div></div>')
+
+
 def cta(y, l1, l2, line):
     return (f'<div class="p" style="top:{y}px;padding:26px 30px 28px"><div class="h" style="font-size:48px">{l1}<br><span class="g" style="font-size:54px">{l2}</span></div>'
-            f'<div class="pill">{BAG}Tekan bakul kuning sekarang</div><div class="ln2">{line}</div></div>')
+            f'<div class="pill">{BAG}Checkout di bakul kuning</div><div class="ln2">{line}</div></div>')
 
 
 def offerpanel(y, title, sub):
     return (f'<div class="p" style="top:{y}px"><div class="k">PROMO 12.12</div><br>'
-            f'<div style="display:flex;align-items:center;justify-content:center;gap:22px"><div style="width:100px;height:100px">{GIFT}</div>'
+            f'<div style="display:flex;align-items:center;justify-content:center;gap:22px"><div class="gift" style="width:100px;height:100px">{GIFT}</div>'
             f'<div class="h" style="font-size:68px;text-align:left">{title}</div></div><div class="s">{sub}</div></div>')
 
 
@@ -98,21 +112,21 @@ V = {
   ('v1f2', 'tall', prod('v1f2', Y, '5% Derivatif Vitamin C · <b>2.5% Niacinamide</b>', ('Cerah', 'Antioksidan', 'Daya tahan'))),
   ('v1f3', None, studio_art(Y, 'Bantu kulit <span class="g">nampak lebih cerah</span>', 'Dengan penjagaan antioksidan setiap hari.', BRIGHT_ART)),
   ('v1f4', None, offer(Y, 'Beli 2, <span class="g">percuma 1!</span>', OFFER_LINE, 'flatlay.jpg', 470, 'Percuma 1 unit Advance Night Spa 5g', rot=-3)),
-  ('v1f5', 'tall', cta(Y, 'Beli 2 Serum 15ml,', 'percuma 1 unit Night Spa 5g.', 'Promo 12.12 · Beli 2 percuma 1')),
+  ('v1f5', 'small', cta_poster('Beli 2 Serum 15ml, percuma 1 unit Night Spa 5g')),
  ],
  2: [
   ('v2f1', 'tall', T['hook']('v2f1', 'top', Y, title='Serum cerah<br><span class="g">2 bahan aktif</span>', sub='CHARMS Intelligence Serum <b>(15ml)</b>', fs=60, kick='PROMO 12.12')[0]),
-  ('v2f2', None, studio_art(Y, 'Vitamin C <span class="g">+ Niacinamide</span>', 'Dua bahan aktif untuk kulit nampak lebih cerah.', ACTIVE_ART)),
-  ('v2f3', 'sq', T['text']('v2f3', 'top', Y, title='Tekstur <span class="g">jernih &amp; ringan</span>', sub='', icons=[(DROP, 'Serum'), (SPARK, 'Berseri'), (SHIELD, 'Antioksidan')], fs=58)[0]),
+  ('v2f2', None, studio_art(Y, 'Vitamin C<br><span class="g">+ Niacinamide</span>', 'Dua bahan aktif untuk kulit nampak lebih cerah.', ACTIVE_ART)),
+  ('v2f3', 'sq', T['text']('v2f3', 'top', Y, title='Tekstur<br><span class="g">jernih &amp; ringan</span>', sub='', icons=[(DROP, 'Serum'), (SPARK, 'Berseri'), (SHIELD, 'Antioksidan')], fs=58)[0]),
   ('v2f4', None, offer(Y, 'Beli 2, <span class="g">percuma 1!</span>', OFFER_LINE, 'sale_vitc.jpg', 700, 'Intelligence Serum 15ml', rot=2)),
-  ('v2f5', 'tall', cta(Y, 'Dapatkan tawaran', 'promo 12.12 sekarang.', 'Beli 2 serum 15ml · percuma 1 unit Night Spa 5g')),
+  ('v2f5', 'small', cta_poster('Promo 12.12 · beli 2 percuma 1')),
  ],
  3: [
   ('v3f1', 'tall', offerpanel(Y, 'Beli 2,<br><span class="g">percuma 1!</span>', 'Beli 2 Serum 15ml,<br>percuma <b>1 unit Advance Night Spa 5g</b>')),
   ('v3f2', None, offer(Y, 'Serum + <span class="g">Night Spa</span>', OFFER_LINE, 'offer_beli2.jpg', 800, '2 × Serum 15ml + 1 unit Night Spa 5g', rot=-1.5)),
   ('v3f3', None, studio_art(Y, 'Penjagaan <span class="g">antioksidan</span>', 'Bantu sokong daya tahan kulit.', SHIELD_ART)),
-  ('v3f4', 'sq', T['text']('v3f4', 'top', Y, title='Kulit nampak <span class="g">lebih berseri</span>', sub='5% derivatif Vitamin C + 2.5% Niacinamide.', fs=58)[0]),
-  ('v3f5', 'tall', cta(Y, 'Promo 12.12:', 'beli 2, percuma 1.', 'Serum 15ml + 1 unit Night Spa 5g')),
+  ('v3f4', 'sq', T['text']('v3f4', 'top', Y, title='Kulit nampak<br><span class="g">lebih berseri</span>', sub='5% derivatif Vitamin C + 2.5% Niacinamide.', fs=58)[0]),
+  ('v3f5', 'small', cta_poster('Serum 15ml + 1 unit Night Spa 5g')),
  ],
 }
 TAGY = {'v1f4': 1275, 'v2f4': 1275, 'v3f2': 1100}
@@ -123,9 +137,9 @@ for v, scenes in V.items():
         if lay == 'sq':
             bgh = (f'<img class="bg" src="assets/{fid}.jpg" style="filter:blur(30px) brightness(.62);transform:scale(1.25)">'
                    f'<img class="inset sq" src="assets/{fid}.jpg">')
-        elif lay == 'tall':
+        elif lay in ('tall', 'small'):
             bgh = (f'<img class="bg" src="assets/{fid}.jpg" style="filter:blur(30px) brightness(.62);transform:scale(1.15)">'
-                   f'<img class="inset tall" src="assets/{fid}.jpg">')
+                   f'<img class="inset {lay}" src="assets/{fid}.jpg">')
         else:
             bgh = ''
         body = body.replace('TAGY', f'{TAGY.get(fid, 1440)}px')
@@ -138,6 +152,7 @@ body{{margin:0;background:#222}}
 .p{{box-sizing:border-box;left:96px;width:816px}}
 .inset{{position:absolute;object-fit:cover;border:5px solid #E8C27A;box-shadow:0 24px 60px rgba(0,0,0,.5);box-sizing:border-box}}
 .inset.tall{{left:250px;top:470px;width:580px;height:1031px;border-radius:30px}}
+.inset.small{{left:305px;top:790px;width:420px;height:747px;border-radius:28px}}
 .inset.sq{{left:100px;top:620px;width:860px;height:860px;border-radius:34px}}
 .sz{{display:none;position:absolute;left:60px;top:150px;width:900px;height:1390px;border:6px dashed #36E0C8;box-sizing:border-box;pointer-events:none}}
 body.guide .sz{{display:block}}

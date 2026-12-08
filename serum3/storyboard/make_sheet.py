@@ -10,21 +10,21 @@ V = [
   ('2.2–4.6s', 'Product placement', 'Botol Intelligence Serum diangkat, label jelas, dibingkai dalam safe zone.', '"CHARMS · Intelligence Serum · 5% Derivatif Vitamin C · 2.5% Niacinamide · Cerah · Antioksidan · Daya tahan"', 'Video B, saat 0.0–2.4', 'Shimmer + 3 pop pada cip'),
   ('4.6–6.4s', 'Visual skincare', 'Ilustrasi: kulit kusam (bertompok) → titisan serum → kulit nampak cerah bersinar.', '"Bantu kulit nampak lebih cerah · Dengan penjagaan antioksidan setiap hari. · Kusam · Nampak cerah"', 'Ilustrasi (visual)', 'Whoosh pendek + sparkle'),
   ('6.4–8.2s', 'Offer', 'Latar studio emas + foto flatlay 2 botol serum.', f'"PROMO 12.12 · Beli 2, percuma 1! · {OFF} · Percuma 1 unit Advance Night Spa 5g"', 'Foto flatlay (Drive)', 'Whoosh + pop + ting'),
-  ('8.2–10.0s', 'CTA', 'Panel CTA + butang bakul kuning bergoyang atas klip botol.', '"Beli 2 Serum 15ml, percuma 1 unit Night Spa 5g. · [Tekan bakul kuning sekarang] · Promo 12.12 · Beli 2 percuma 1"', 'Video B, saat 2.4–4.2', 'Pop + ting penutup, muzik pudar'),
+  ('8.2–10.0s', 'CTA', 'Gambar Beli 2 Percuma 1 di atas, butang checkout bergoyang, botol dipegang di bawah.', '"[Gambar Beli 2 Percuma 1] · [Checkout di bakul kuning] · Beli 2 Serum 15ml, percuma 1 unit Night Spa 5g"', 'Video B, saat 2.4–4.2', 'Pop + ting penutup, muzik pudar'),
  ]),
  ('VIDEO 2/3', '"2 Bahan Aktif"', 'Sudut: <b>edukasi bahan aktif</b> · produk: <b>botol serum di tangan (latar daun)</b> + <b>poster 12.12 Sale 5% Vitamin C</b> · <b>10.6 saat</b>', [
   ('0.0–2.0s', 'Hook', 'Botol diangkat dekat kamera, dibingkai emas.', '"PROMO 12.12 · Serum cerah, 2 bahan aktif · CHARMS Intelligence Serum (15ml)"', 'Video B, saat 4.3–6.3', 'Whoosh pendek + sparkle'),
   ('2.0–4.4s', 'Visual skincare', 'Ilustrasi 2 gelembung bahan aktif: 5% Sodium Ascorbyl Phosphate &amp; 2.5% Niacinamide.', '"Vitamin C + Niacinamide · Dua bahan aktif untuk kulit nampak lebih cerah. · Derivatif Vitamin C · Vitamin B3"', 'Ilustrasi (visual)', '2 pop ikut gelembung'),
-  ('4.4–6.8s', 'Demo tekstur', 'Titisan serum jernih atas jari (klip tekstur dibingkai).', '"Tekstur jernih &amp; ringan · Serum · Berseri · Antioksidan"', 'Video A, saat 2.6–5.0', 'Bunyi titisan asal + 3 pop'),
+  ('4.4–6.8s', 'Demo tekstur', 'Titisan serum jernih atas jari (klip tekstur dibingkai).', '"Tekstur jernih &amp; ringan · Serum · Berseri · Antioksidan"', 'Video A, saat 2.3–4.7', 'Bunyi titisan asal + 3 pop'),
   ('6.8–8.4s', 'Offer + produk', 'Latar studio emas + poster 12.12 Sale (5% Vitamin C).', f'"PROMO 12.12 · Beli 2, percuma 1! · {OFF} · Intelligence Serum 15ml"', 'Poster 12.12 Sale (Drive)', 'Whoosh + pop + ting'),
-  ('8.4–10.6s', 'CTA', 'Panel CTA + butang bakul kuning.', '"Dapatkan tawaran promo 12.12 sekarang. · [Tekan bakul kuning sekarang] · Beli 2 serum 15ml · percuma 1 unit Night Spa 5g"', 'Video B, saat 6.3–8.6', 'Pop + ting penutup'),
+  ('8.4–10.6s', 'CTA', 'Gambar Beli 2 Percuma 1 di atas, butang checkout, botol dipegang di bawah.', '"[Gambar Beli 2 Percuma 1] · [Checkout di bakul kuning] · Promo 12.12 · beli 2 percuma 1"', 'Video B, saat 6.3–8.5', 'Pop + ting penutup'),
  ]),
  ('VIDEO 3/3', '"Beli 2, Percuma 1"', 'Sudut: <b>tawaran dahulu</b> · produk: <b>botol serum di tangan (latar dinding putih)</b> + <b>poster set Beli 2 + Night Spa</b> · <b>10.8 saat</b>', [
   ('0.0–2.0s', 'Hook', 'Terus buka dengan tawaran + ikon hadiah atas klip botol.', '"PROMO 12.12 · Beli 2, percuma 1! · Beli 2 Serum 15ml, percuma 1 unit Advance Night Spa 5g"', 'Video B, saat 8.6–10.6', 'Whoosh + pop'),
   ('2.0–4.0s', 'Product placement', 'Latar studio emas + poster 2 botol serum + 1 balang Night Spa (FREE).', f'"PROMO 12.12 · Serum + Night Spa · {OFF} · 2 × Serum 15ml + 1 unit Night Spa 5g"', 'Poster Beli 2 (Drive)', 'Shimmer + pop'),
   ('4.0–5.8s', 'Visual skincare', 'Ilustrasi perisai antioksidan: radikal bebas ditepis di atas lapisan kulit.', '"Penjagaan antioksidan · Bantu sokong daya tahan kulit. · Radikal bebas · KULIT"', 'Ilustrasi (visual)', 'Whoosh pendek + sparkle'),
   ('5.8–8.8s', 'Demo', 'Titisan serum terakhir + sapuan di jari (klip tekstur dibingkai).', '"Kulit nampak lebih berseri · 5% derivatif Vitamin C + 2.5% Niacinamide."', 'Video A, saat 5.0–8.0', 'Bunyi titisan asal + klik lembut'),
-  ('8.8–10.8s', 'CTA', 'Panel CTA + butang bakul kuning.', '"Promo 12.12: beli 2, percuma 1. · [Tekan bakul kuning sekarang] · Serum 15ml + 1 unit Night Spa 5g"', 'Video B, saat 10.6–12.6', 'Pop + ting penutup'),
+  ('8.8–10.8s', 'CTA', 'Gambar Beli 2 Percuma 1 di atas, butang checkout, botol dipegang di bawah.', '"[Gambar Beli 2 Percuma 1] · [Checkout di bakul kuning] · Serum 15ml + 1 unit Night Spa 5g"', 'Video B, saat 10.6–12.6', 'Pop + ting penutup'),
  ]),
 ]
 
@@ -65,14 +65,14 @@ th{{background:#B8862B;color:#fff;text-align:left;padding:10px 12px}} td{{paddin
 .warn b{{color:#B0461A}}
 </style></head><body>
 <h1>Storyboard <span>Intelligence Serum</span> · 3 Video Conversion</h1>
-<div class="intro">CHARMS · 9:16 (1080×1920) · ±10 saat setiap video · Matlamat: <b>conversion</b> (Promo 12.12: beli 2 Serum 15ml, percuma 1 unit Advance Night Spa 5g → tekan bakul kuning) · Gaya DNA CHARMS sesi lepas: panel "kaca emas", Playfair + Inter, SFX lembut.<br>
+<div class="intro">CHARMS · 9:16 (1080×1920) · ±10 saat setiap video · Matlamat: <b>conversion</b> (Promo 12.12: beli 2 Serum 15ml, percuma 1 unit Advance Night Spa 5g → checkout di bakul kuning) · Gaya DNA CHARMS sesi lepas: panel "kaca emas", SFX lembut · font baharu Cormorant Garamond + Montserrat.<br>
 Struktur: Hook → Product placement → Visual skincare → Offer → CTA · Garis putus-putus hijau = safe zone TikTok/Reels · Kawasan merah = ruang kapsyen &amp; butang app (tiada teks/produk di sini) · Klip dibingkai emas supaya produk &amp; titisan sentiasa dalam safe zone.</div>
 {sections}
 <div class="bot"><div>
 <h3>Pelan footage: tiada saat berulang</h3>
 <table><tr><th>Sumber</th><th>Video 1</th><th>Video 2</th><th>Video 3</th></tr>
-<tr><td><b>Video A</b> (8.2s) · titisan serum ke jari</td><td>0.0–2.2</td><td>2.6–5.0</td><td>5.0–8.0</td></tr>
-<tr><td><b>Video B</b> (13.0s) · botol serum di tangan</td><td>0.0–4.2</td><td>4.3–8.6</td><td>8.6–12.6</td></tr>
+<tr><td><b>Video A</b> (8.2s) · titisan serum ke jari</td><td>0.0–2.2</td><td>2.3–4.7</td><td>5.0–8.0</td></tr>
+<tr><td><b>Video B</b> (13.0s) · botol serum di tangan</td><td>0.0–4.2</td><td>4.3–8.5</td><td>8.6–12.6</td></tr>
 <tr><td><b>Gambar produk</b> (product placement)</td><td>Foto flatlay 2 botol</td><td>Poster 12.12 Sale 5% Vit C</td><td>Poster Beli 2 + Night Spa</td></tr>
 <tr><td><b>Visual skincare</b></td><td>Kusam → nampak cerah</td><td>2 bahan aktif (5% + 2.5%)</td><td>Perisai antioksidan</td></tr>
 </table>
@@ -81,15 +81,14 @@ Struktur: Hook → Product placement → Visual skincare → Offer → CTA · Ga
 <b>Tawaran (disahkan anda):</b> PROMO 12.12 BELI 2 PERCUMA 1 · Beli 2 Serum 15ml, percuma Advance Night Spa 5g (1 unit).</div>
 </div><div>
 <h3>DNA CHARMS &amp; teknikal</h3>
-<div class="box"><b>Font:</b> Playfair Display (tajuk, italik emas) + Inter (ayat) · <b>Warna:</b> emas #D9A441 · krim #FFF7E8 · coklat #2A1A0C<br>
+<div class="box"><b>Font baharu (khas Intelligence Serum):</b> Cormorant Garamond (tajuk, italik emas) + Montserrat (ayat) · <b>Warna:</b> emas #D9A441 · krim #FFF7E8 · coklat #2A1A0C<br>
 <b>Gerak:</b> panel naik lembut 0.45s, ease-out, cip "pop" · <b>Audio:</b> muzik latar elegan bebas royalti (−20 dB), bunyi titisan asal Video A dikekalkan, SFX lembut (whoosh, pop, sparkle, ting) setiap kali teks/visual masuk<br>
 <b>Kualiti:</b> Video B 360×640 &amp; Video A 848×848 di-upscale ke 1080×1920 + penajaman ringan; render H.264 30fps, −14 LUFS</div>
-<div class="box warn"><b>Untuk anda semak:</b><br>
-1. <b>Audio Video B</b> ialah lagu (muzik + vokal), bukan suara anda. Saya cadang <b>buang</b> lagu itu (risiko hak cipta) dan guna muzik bebas royalti. Setuju?<br>
-2. <b>Video A ada teks Inggeris asal</b> ("Anti-aging", "High Hydration", "Performance Ingredient", "CHARMS"). Kekalkan, atau saya kaburkan/tutup?<br>
-3. <b>Tuntutan</b> diambil dari katalog &amp; poster: kulit nampak lebih cerah, penjagaan antioksidan, sokong daya tahan kulit, 5% Sodium Ascorbyl Phosphate, 2.5% Niacinamide, 15ml. "Tekstur jernih &amp; ringan" &amp; "lebih berseri" (glow) berdasarkan footage/label. OK?<br>
-4. <b>CTA</b>: "Tekan bakul kuning sekarang" untuk ketiga-tiga video. Nak tambah LIVE Cik Mun?<br>
-5. <b>Footage WhatsApp</b> (resolusi rendah). Fail asal dari telefon akan jadi lebih tajam.</div>
+<div class="box warn"><b>Keputusan anda (dah dimasukkan):</b><br>
+1. <b>Lagu Video B dibuang.</b> Diganti muzik latar asli bebas royalti (dicipta khas, tiada hak cipta pihak lain).<br>
+2. <b>Teks Inggeris Video A ditutup &amp; ditulis semula dalam BM:</b> "Anti-aging" → <b>Anti-penuaan</b> · "High Hydration" → <b>Hidrasi tinggi</b> · "Performance Ingredient" → <b>Bahan aktif berprestasi tinggi</b>. Logo "CHARMS" dikekalkan.<br>
+3. <b>Tuntutan</b> diluluskan.<br>
+4. <b>CTA:</b> "Checkout di bakul kuning" dalam ketiga-tiga video.<br>5. <b>Babak penutup:</b> botol dipegang + gambar Beli 2 Percuma 1 di atasnya (permintaan anda).</div>
 </div></div>
 </body></html>'''
 open(f'{HERE}/sheet.html', 'w').write(html)

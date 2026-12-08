@@ -1,0 +1,4 @@
+__pycache__/
+video*/node_modules/
+preview/raw_V*.mp4
+preview/*.log
