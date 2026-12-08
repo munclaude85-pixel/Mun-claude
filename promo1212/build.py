@@ -90,7 +90,7 @@ def tweens(sid, kind):
 
 def sfx_for(kind, first):
     """(name, offset, volume): kept low under the voice."""
-    fx = [('whoosh' if first else 'whoosh-short', 0.0, 0.32)]
+    fx = [('tap-soft', 0.0, 0.4)]   # owner: no whoosh; soft warm tap on each scene change
     if kind == 'hook': fx.append(('pop', 0.45, 0.3))
     if kind == 'prod2': fx += [('sparkle', 0.15, 0.28), ('pop', 0.45, 0.25)]
     if kind == 'text': fx += [('pop', 0.42 + 0.14 * k, 0.24) for k in range(3)]
@@ -102,7 +102,7 @@ def sfx_for(kind, first):
     return [f for f in fx if f[0] != 'sparkle']   # owner: never use the sparkle sound
 
 DROP_SFX = {(2, 'sparkle', 2.15), (3, 'sparkle', 4.35)}   # owner asked: no first (product-reveal) sparkle in V2, V3
-SFX_LEN = {'click-soft': 0.36, 'pop': 0.72, 'sparkle': 1.8, 'whoosh-short': 0.57, 'whoosh': 0.57, 'key-press': 0.3}
+SFX_LEN = {'tap-soft': 0.36, 'click-soft': 0.36, 'pop': 0.72, 'sparkle': 1.8, 'whoosh-short': 0.57, 'whoosh': 0.57, 'key-press': 0.3}
 COMP_CSS = mf.CSS + """
 .p{box-sizing:border-box;left:96px;width:816px}
 .cap{position:absolute;left:90px;width:830px;top:1330px;text-align:center;font-family:'InterV';font-weight:800;font-size:54px;line-height:1.15;color:#fff;-webkit-text-stroke:2px rgba(42,26,12,.9);paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.6);opacity:0}
