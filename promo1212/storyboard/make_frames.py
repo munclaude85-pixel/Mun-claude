@@ -54,26 +54,26 @@ def cta(l1, l2, btn, line): return dict(l1=l1, l2=l2, btn=btn, line=line)
 # (bg image or None, kind, args)
 V = {
  1: [
-  ('v1f1', 'hook', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub='Hydra Fresh Tinted Moisturiser', fs=66, kick='PROMOSI 12.12')),
+  ('v1f1', 'hook', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub='Beli 2 Hydra Fresh 30g, <b>percuma 5g</b>.', fs=66, kick='PROMOSI 12.12')),
   ('v1f2', 'prod2', dict(name=('Hydra', 'Fresh'), line='Tinted Moisturiser · <b>SPF50+ PA++++</b>', chips=('Lembap', 'Lindung', 'Tint'))),
   ('v1f3', 'text', dict(title='1 balang, <span class="g">3 fungsi</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'SPF50+'), (TINT, 'Tint')], fs=56)),
-  (None, 'offer', dict(title='Beli 2, dapat <span class="g">1 lagi percuma</span>', sub='Sempena promosi 12.12.', img='promo_poster.jpg', tag='Beli 2 · Percuma 1')),
-  ('v1f5', 'cta', cta('Sempena 12.12,', 'jangan terlepas.', 'Tekan bakul kuning sekarang', 'Tawaran 12.12 sahaja.')),
+  (None, 'offer', dict(title='Beli 2 × 30g, <span class="g">percuma 5g</span>', sub='Hydra Fresh Tinted Moisturiser', img='promo_poster.jpg', tag='Beli 2 (30g) · Percuma 1 (5g)')),
+  ('v1f5', 'cta', cta('Sempena 12.12,', 'jangan terlepas.', 'Tekan bakul kuning sekarang', 'Sempena promosi 12.12.')),
  ],
  2: [
   ('v2f1', 'hook', dict(title='Selalu memandu <span class="g">waktu siang?</span>', sub='Kulit tetap perlukan perlindungan.', fs=58, kick='PROMOSI 12.12')),
   ('v2f2', 'prod2', dict(name=('Hydra', 'Fresh'), line='Tinted Moisturiser · <b>SPF50+ PA++++</b>', chips=('Lembap', 'Lindung', 'Tint'))),
   (None, 'bukti', dict(title='SPF50+ PA++++ <span class="g">diuji</span>', sub='Ada laporan ujian SPF &amp; data transmisi UV.', cards=[('spf.jpg', 'Laporan ujian SPF'), ('uv_graph.jpg', 'Data transmisi UV')])),
   ('v2f4', 'text', dict(title='Lindung <span class="g">UVA &amp; UVB</span>', sub='Sambil melembapkan dan memberi tint.', fs=58)),
-  ('v2f5', 'offerpanel', dict(title='Beli 2,<br><span class="g">percuma 1</span>', sub='Hydra Fresh Tinted Moisturiser')),
+  ('v2f5', 'offerpanel', dict(title='Beli 2,<br><span class="g">percuma 1</span>', sub='Beli 2 × 30g · Percuma 1 × 5g')),
   ('v2f6', 'cta', cta('Sedia untuk', '12.12?', 'Tekan bakul kuning sekarang', 'Tengok harga promosi dulu.')),
  ],
  3: [
-  ('v3f1', 'hook', dict(title='Siang dah jaga, <span class="g">malam pula?</span>', sub='Rutin malam yang ringkas.', fs=60, kick='PROMOSI 12.12')),
+  ('v3f1', 'hook', dict(title='Siang dah jaga, <span class="g">malam pula?</span>', sub='Rutin malam yang ringkas.', fs=60, kick='RUTIN MALAM')),
   ('v3f2', 'text', dict(title='Penjagaan <span class="g">waktu malam</span>', sub='', icons=[(MOON, 'Hidrasi malam'), (SHIELD, 'Sokong barrier'), (DROP, 'Kulit selesa')], fs=56)),
-  (None, 'ingr', dict(title='Apa di <span class="g">dalamnya?</span>', sub='Antara bahan dalam formula:', items=[(PEP, 'Tripeptide-56'), (CAPS, 'Niacinamide'), (DROP, 'Sodium Hyaluronate'), (LEAF, 'Allantoin')])),
   ('v3f4', 'prod2', dict(name=('Advance', 'Night Spa'), line='Penjagaan malam · <b>Tripeptide-56</b>', chips=('Hidrasi', 'Barrier', 'Selesa'))),
-  ('v3f5', 'cta', cta('Promosi 12.12:', 'rutin malam lebih mudah.', 'Tekan bakul kuning sekarang', 'Semak harga promosi 12.12.')),
+  (None, 'ingr', dict(title='Apa di <span class="g">dalamnya?</span>', sub='Antara bahan dalam formula:', items=[(PEP, 'Tripeptide-56'), (CAPS, 'Niacinamide'), (DROP, 'Sodium Hyaluronate'), (LEAF, 'Allantoin')])),
+  ('v3f5', 'cta', cta('Lengkapkan rutin', 'malam anda.', 'Tekan bakul kuning sekarang', 'Tengok harga dulu.')),
  ],
 }
 Y = {1: 300, 2: 300, 3: 300}
