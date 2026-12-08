@@ -12,3 +12,6 @@ Semua: Public, komen/duet/stitch dibenarkan, disclosure kandungan komersial = Yo
 - Footage dirender semula tanpa flip (arah asal).
 - V1 sudah tersiar pada 16:00 dalam versi flip; dibiarkan atas permintaan pemilik.
 - V2 (9 Dis 08:00) dan V3 (10 Dis 07:00): video dan cover ditukar kepada versi tanpa flip. Masa, caption, muzik dan tetapan kekal.
+
+## Update 9 Dis 2026, 00:24 MYT
+- V2 (9 Dis 08:00): lagu ditukar kepada "Everything Is Perfect" (Juliette Emily), clip 7612591830308800513, volume 10. Tetapan lain kekal.
