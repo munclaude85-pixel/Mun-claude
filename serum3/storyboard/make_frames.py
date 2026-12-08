@@ -86,10 +86,10 @@ def offer(y, title, sub, img, w, tag, rot=-2):
 
 
 def cta_poster(line):
-    """Bottle-in-hand clip (smaller frame) with the Beli 2 Percuma 1 poster above it + checkout button."""
-    return (f'<div class="card" style="left:160px;top:165px;width:760px;transform:rotate(-1.5deg)"><img src="assets/img/offer_beli2.jpg"></div>'
-            f'<div class="p" style="top:585px;left:150px;width:780px;padding:12px 20px 14px;text-align:center"><div class="pill" style="margin-top:0">{BAG}Checkout di bakul kuning</div>'
-            f'<div class="ln2" style="margin-top:6px;font-size:30px">{line}</div></div>')
+    """Bottle-in-hand clip as full-bleed background; Beli 2 Percuma 1 poster overlaid in the centre + checkout button."""
+    return (f'<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(20,12,4,.38),rgba(20,12,4,.12) 70%)"></div>'
+            f'<div class="card" style="left:140px;top:660px;width:800px;transform:rotate(-1.5deg)"><img src="assets/img/offer_beli2.jpg"></div>'
+            f'<div style="position:absolute;left:60px;width:900px;top:1110px;text-align:center"><div class="pill" style="margin-top:0">{BAG}Checkout di bakul kuning</div></div>')
 
 
 def cta(y, l1, l2, line):
@@ -112,21 +112,21 @@ V = {
   ('v1f2', 'tall', prod('v1f2', Y, '5% Derivatif Vitamin C · <b>2.5% Niacinamide</b>', ('Cerah', 'Antioksidan', 'Daya tahan'))),
   ('v1f3', None, studio_art(Y, 'Bantu kulit <span class="g">nampak lebih cerah</span>', 'Dengan penjagaan antioksidan setiap hari.', BRIGHT_ART)),
   ('v1f4', None, offer(Y, 'Beli 2, <span class="g">percuma 1!</span>', OFFER_LINE, 'flatlay.jpg', 470, 'Percuma 1 unit Advance Night Spa 5g', rot=-3)),
-  ('v1f5', 'small', cta_poster('Beli 2 Serum 15ml, percuma 1 unit Night Spa 5g')),
+  ('v1f5', 'full', cta_poster('Beli 2 Serum 15ml, percuma 1 unit Night Spa 5g')),
  ],
  2: [
   ('v2f1', 'tall', T['hook']('v2f1', 'top', Y, title='Serum cerah<br><span class="g">2 bahan aktif</span>', sub='CHARMS Intelligence Serum <b>(15ml)</b>', fs=60, kick='PROMO 12.12')[0]),
   ('v2f2', None, studio_art(Y, 'Vitamin C<br><span class="g">+ Niacinamide</span>', 'Dua bahan aktif untuk kulit nampak lebih cerah.', ACTIVE_ART)),
   ('v2f3', 'sq', T['text']('v2f3', 'top', Y, title='Tekstur<br><span class="g">jernih &amp; ringan</span>', sub='', icons=[(DROP, 'Serum'), (SPARK, 'Berseri'), (SHIELD, 'Antioksidan')], fs=58)[0]),
   ('v2f4', None, offer(Y, 'Beli 2, <span class="g">percuma 1!</span>', OFFER_LINE, 'sale_vitc.jpg', 700, 'Intelligence Serum 15ml', rot=2)),
-  ('v2f5', 'small', cta_poster('Promo 12.12 · beli 2 percuma 1')),
+  ('v2f5', 'full', cta_poster('Promo 12.12 · beli 2 percuma 1')),
  ],
  3: [
   ('v3f1', 'tall', offerpanel(Y, 'Beli 2,<br><span class="g">percuma 1!</span>', 'Beli 2 Serum 15ml,<br>percuma <b>1 unit Advance Night Spa 5g</b>')),
   ('v3f2', None, offer(Y, 'Serum + <span class="g">Night Spa</span>', OFFER_LINE, 'offer_beli2.jpg', 800, '2 × Serum 15ml + 1 unit Night Spa 5g', rot=-1.5)),
   ('v3f3', None, studio_art(Y, 'Penjagaan <span class="g">antioksidan</span>', 'Bantu sokong daya tahan kulit.', SHIELD_ART)),
   ('v3f4', 'sq', T['text']('v3f4', 'top', Y, title='Kulit nampak<br><span class="g">lebih berseri</span>', sub='5% derivatif Vitamin C + 2.5% Niacinamide.', fs=58)[0]),
-  ('v3f5', 'small', cta_poster('Serum 15ml + 1 unit Night Spa 5g')),
+  ('v3f5', 'full', cta_poster('Serum 15ml + 1 unit Night Spa 5g')),
  ],
 }
 TAGY = {'v1f4': 1275, 'v2f4': 1275, 'v3f2': 1100}
@@ -137,6 +137,8 @@ for v, scenes in V.items():
         if lay == 'sq':
             bgh = (f'<img class="bg" src="assets/{fid}.jpg" style="filter:blur(30px) brightness(.62);transform:scale(1.25)">'
                    f'<img class="inset sq" src="assets/{fid}.jpg">')
+        elif lay == 'full':  # sharp full-bleed clip; poster overlaid in the centre
+            bgh = f'<img class="bg" src="assets/{fid}.jpg" >'
         elif lay in ('tall', 'small'):
             bgh = (f'<img class="bg" src="assets/{fid}.jpg" style="filter:blur(30px) brightness(.62);transform:scale(1.15)">'
                    f'<img class="inset {lay}" src="assets/{fid}.jpg">')

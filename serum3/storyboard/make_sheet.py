@@ -10,21 +10,21 @@ V = [
   ('2.2–4.6s', 'Product placement', 'Botol Intelligence Serum diangkat, label jelas, dibingkai dalam safe zone.', '"CHARMS · Intelligence Serum · 5% Derivatif Vitamin C · 2.5% Niacinamide · Cerah · Antioksidan · Daya tahan"', 'Video B, saat 0.0–2.4', 'Shimmer + 3 pop pada cip'),
   ('4.6–6.4s', 'Visual skincare', 'Ilustrasi: kulit kusam (bertompok) → titisan serum → kulit nampak cerah bersinar.', '"Bantu kulit nampak lebih cerah · Dengan penjagaan antioksidan setiap hari. · Kusam · Nampak cerah"', 'Ilustrasi (visual)', 'Whoosh pendek + sparkle'),
   ('6.4–8.2s', 'Offer', 'Latar studio emas + foto flatlay 2 botol serum.', f'"PROMO 12.12 · Beli 2, percuma 1! · {OFF} · Percuma 1 unit Advance Night Spa 5g"', 'Foto flatlay (Drive)', 'Whoosh + pop + ting'),
-  ('8.2–10.0s', 'CTA', 'Gambar Beli 2 Percuma 1 di atas, butang checkout bergoyang, botol dipegang di bawah.', '"[Gambar Beli 2 Percuma 1] · [Checkout di bakul kuning] · Beli 2 Serum 15ml, percuma 1 unit Night Spa 5g"', 'Video B, saat 2.4–4.2', 'Pop + ting penutup, muzik pudar'),
+  ('8.2–10.0s', 'CTA', 'Video botol dipegang jadi latar penuh; gambar Beli 2 Percuma 1 ditindih di tengah + butang checkout.', '"[Gambar Beli 2 Percuma 1] · [Checkout di bakul kuning]"', 'Video B, saat 2.4–4.2', 'Pop + ting penutup, muzik pudar'),
  ]),
  ('VIDEO 2/3', '"2 Bahan Aktif"', 'Sudut: <b>edukasi bahan aktif</b> · produk: <b>botol serum di tangan (latar daun)</b> + <b>poster 12.12 Sale 5% Vitamin C</b> · <b>10.6 saat</b>', [
   ('0.0–2.0s', 'Hook', 'Botol diangkat dekat kamera, dibingkai emas.', '"PROMO 12.12 · Serum cerah, 2 bahan aktif · CHARMS Intelligence Serum (15ml)"', 'Video B, saat 4.3–6.3', 'Whoosh pendek + sparkle'),
   ('2.0–4.4s', 'Visual skincare', 'Ilustrasi 2 gelembung bahan aktif: 5% Sodium Ascorbyl Phosphate &amp; 2.5% Niacinamide.', '"Vitamin C + Niacinamide · Dua bahan aktif untuk kulit nampak lebih cerah. · Derivatif Vitamin C · Vitamin B3"', 'Ilustrasi (visual)', '2 pop ikut gelembung'),
   ('4.4–6.8s', 'Demo tekstur', 'Titisan serum jernih atas jari (klip tekstur dibingkai).', '"Tekstur jernih &amp; ringan · Serum · Berseri · Antioksidan"', 'Video A, saat 2.3–4.7', 'Bunyi titisan asal + 3 pop'),
   ('6.8–8.4s', 'Offer + produk', 'Latar studio emas + poster 12.12 Sale (5% Vitamin C).', f'"PROMO 12.12 · Beli 2, percuma 1! · {OFF} · Intelligence Serum 15ml"', 'Poster 12.12 Sale (Drive)', 'Whoosh + pop + ting'),
-  ('8.4–10.6s', 'CTA', 'Gambar Beli 2 Percuma 1 di atas, butang checkout, botol dipegang di bawah.', '"[Gambar Beli 2 Percuma 1] · [Checkout di bakul kuning] · Promo 12.12 · beli 2 percuma 1"', 'Video B, saat 6.3–8.5', 'Pop + ting penutup'),
+  ('8.4–10.6s', 'CTA', 'Video botol dipegang jadi latar penuh; gambar Beli 2 Percuma 1 ditindih di tengah + butang checkout.', '"[Gambar Beli 2 Percuma 1] · [Checkout di bakul kuning]"', 'Video B, saat 6.3–8.5', 'Pop + ting penutup'),
  ]),
  ('VIDEO 3/3', '"Beli 2, Percuma 1"', 'Sudut: <b>tawaran dahulu</b> · produk: <b>botol serum di tangan (latar dinding putih)</b> + <b>poster set Beli 2 + Night Spa</b> · <b>10.8 saat</b>', [
   ('0.0–2.0s', 'Hook', 'Terus buka dengan tawaran + ikon hadiah atas klip botol.', '"PROMO 12.12 · Beli 2, percuma 1! · Beli 2 Serum 15ml, percuma 1 unit Advance Night Spa 5g"', 'Video B, saat 8.6–10.6', 'Whoosh + pop'),
   ('2.0–4.0s', 'Product placement', 'Latar studio emas + poster 2 botol serum + 1 balang Night Spa (FREE).', f'"PROMO 12.12 · Serum + Night Spa · {OFF} · 2 × Serum 15ml + 1 unit Night Spa 5g"', 'Poster Beli 2 (Drive)', 'Shimmer + pop'),
   ('4.0–5.8s', 'Visual skincare', 'Ilustrasi perisai antioksidan: radikal bebas ditepis di atas lapisan kulit.', '"Penjagaan antioksidan · Bantu sokong daya tahan kulit. · Radikal bebas · KULIT"', 'Ilustrasi (visual)', 'Whoosh pendek + sparkle'),
   ('5.8–8.8s', 'Demo', 'Titisan serum terakhir + sapuan di jari (klip tekstur dibingkai).', '"Kulit nampak lebih berseri · 5% derivatif Vitamin C + 2.5% Niacinamide."', 'Video A, saat 5.0–8.0', 'Bunyi titisan asal + klik lembut'),
-  ('8.8–10.8s', 'CTA', 'Gambar Beli 2 Percuma 1 di atas, butang checkout, botol dipegang di bawah.', '"[Gambar Beli 2 Percuma 1] · [Checkout di bakul kuning] · Serum 15ml + 1 unit Night Spa 5g"', 'Video B, saat 10.6–12.6', 'Pop + ting penutup'),
+  ('8.8–10.8s', 'CTA', 'Video botol dipegang jadi latar penuh; gambar Beli 2 Percuma 1 ditindih di tengah + butang checkout.', '"[Gambar Beli 2 Percuma 1] · [Checkout di bakul kuning]"', 'Video B, saat 10.6–12.6', 'Pop + ting penutup'),
  ]),
 ]
 
@@ -88,7 +88,7 @@ Struktur: Hook → Product placement → Visual skincare → Offer → CTA · Ga
 1. <b>Lagu Video B dibuang.</b> Diganti muzik latar asli bebas royalti (dicipta khas, tiada hak cipta pihak lain).<br>
 2. <b>Teks Inggeris Video A ditutup &amp; ditulis semula dalam BM:</b> "Anti-aging" → <b>Anti-penuaan</b> · "High Hydration" → <b>Hidrasi tinggi</b> · "Performance Ingredient" → <b>Bahan aktif berprestasi tinggi</b>. Logo "CHARMS" dikekalkan.<br>
 3. <b>Tuntutan</b> diluluskan.<br>
-4. <b>CTA:</b> "Checkout di bakul kuning" dalam ketiga-tiga video.<br>5. <b>Babak penutup:</b> botol dipegang + gambar Beli 2 Percuma 1 di atasnya (permintaan anda).</div>
+4. <b>CTA:</b> "Checkout di bakul kuning" dalam ketiga-tiga video.<br>5. <b>Babak penutup:</b> video botol dipegang jadi latar penuh, gambar Beli 2 Percuma 1 ditindih di tengah (permintaan anda).</div>
 </div></div>
 </body></html>'''
 open(f'{HERE}/sheet.html', 'w').write(html)

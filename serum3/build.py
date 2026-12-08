@@ -43,6 +43,11 @@ def masks(kind):
 
 def seg(clip, ss, dur, out, kind):
     """Framed footage scene: blurred full-bleed backdrop + gold-framed inset, 1080x1920, 30 fps, no audio."""
+    if kind == 'full':  # sharp full-bleed clip (offer poster is overlaid in the centre by the graphics layer)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss}', '-t', f'{dur + 0.2}', '-i', SRC[clip], '-vf',
+                        'fps=30,scale=1080:1920:flags=lanczos,hqdn3d=1.2:1.2:4:4,unsharp=5:5:0.8:3:3:0.3,format=yuv420p',
+                        '-frames:v', str(round(dur * FPS)), '-an', '-c:v', 'libx264', '-crf', '12', '-preset', 'slow', '-r', '30', out], check=True)
+        return
     x, y, w, h, _ = GEO[kind]
     m, b = masks(kind)
     nf = round(dur * FPS)
