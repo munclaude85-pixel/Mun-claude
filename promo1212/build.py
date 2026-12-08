@@ -99,7 +99,7 @@ def sfx_for(kind, first):
     if kind == 'uv': fx += [('sparkle', 0.5, 0.25)]
     if kind == 'ingr': fx += [('pop', 0.4 + 0.14 * k, 0.22) for k in range(4)] + [('sparkle', 1.1, 0.2)]
     if kind == 'cta': fx += [('pop', 0.34, 0.32), ('sparkle', 1.2, 0.3)]
-    return fx
+    return [f for f in fx if f[0] != 'sparkle']   # owner: never use the sparkle sound
 
 DROP_SFX = {(2, 'sparkle', 2.15), (3, 'sparkle', 4.35)}   # owner asked: no first (product-reveal) sparkle in V2, V3
 SFX_LEN = {'click-soft': 0.36, 'pop': 0.72, 'sparkle': 1.8, 'whoosh-short': 0.57, 'whoosh': 0.57, 'key-press': 0.3}
