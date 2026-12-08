@@ -143,5 +143,16 @@
     "latest": null,
     "revisions": {},
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "f89753c6-5904-4529-915b-ce30433b4918",
+      "completedAt": 1796739173289,
+      "output": "/home/user/Mun-claude/serum3/preview/raw_V1.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
