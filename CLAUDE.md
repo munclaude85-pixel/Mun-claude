@@ -18,7 +18,7 @@ Language for all on-screen text and captions: Bahasa Melayu (correct spelling an
 ## Offers
 - Promo lines say "sementara stok masih ada".
 - The offer (e.g. Beli 2 Percuma 1) appears at the very start of the video.
-- TikTok cover titles use the grid style: white box, black bold uppercase text, cyan/red offset shadow.
+- TikTok cover titles use the grid style: white box, black bold uppercase text, cyan/red offset shadow. Title text big (about 64px on a 1080×1920 cover).
   Covers carry the topic title only; there is no stock line on the cover.
 
 ## Captions
