@@ -89,6 +89,8 @@ def sfx_for(kind, first):
     fx = []  # client rule: never use whoosh SFX (too loud)
     # client rules: no whoosh, no sparkle, no loud 'ting'. Max 2 soft sounds per video: a pop when the offer
     # poster lands and a soft click when the yellow-basket button appears.
+    if first:  # soft typing under the opening headline (client request)
+        fx.append(('typing-soft', 0.08, 0.9))
     fx += {'offer': [('pop-soft', 0.3, 0.3), ('tap-soft', 0.95, 0.5)],
            'end': [('pop-soft', 0.3, 0.3), ('tap-soft', 0.7, 0.5)]}.get(kind, [])
     return fx
