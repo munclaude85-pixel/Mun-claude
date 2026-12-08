@@ -9,24 +9,26 @@ V = [
   ('2.0–4.0s', 'Product placement', 'Kotak Hydra Fresh diangkat. Klip dibingkai (inset emas) supaya kotak dalam safe zone.', '"CHARMS · Hydra Fresh · Tinted Moisturiser · SPF50+ PA++++ · Lembap · Lindung · Tint"', 'Promo2, saat 2.0–4.0 (suara)', 'Shimmer + 3 pop pada cip'),
   ('4.0–6.0s', 'Solution', 'Ikon skincare: titisan (lembap), matahari (SPF), bulatan tona (tint). Potong pada jeda 5.7–6.3s.', '"1 balang, 3 fungsi · Lembap · SPF50+ · Tint"', 'Promo2, saat 4.0–6.0 (suara)', '3× pop lembut'),
   ('6.0–8.0s', 'Offer', 'Latar studio emas + poster 2 balang + 1 FREE. Suara anda terus berjalan di bawah visual.', '"PROMOSI 12.12 · Beli 2 × 30g, percuma 5g · Hydra Fresh Tinted Moisturiser · Beli 2 (30g) · Percuma 1 (5g)"', 'Poster promosi (visual) + suara Promo2 6.0–8.0', 'Whoosh pendek + pop + sparkle'),
-  ('8.0–10.6s', 'CTA', 'Panel CTA + butang bakul kuning bergoyang. Frame akhir ditahan 0.8s.', '"Sempena 12.12, jangan terlepas. · [Tekan bakul kuning sekarang] · Sempena promosi 12.12."', 'Promo2, saat 8.0–9.8 (suara) + tahan', 'Pop + ting penutup, muzik pudar'),
+  ('8.0–10.6s', 'CTA', 'Panel CTA + butang bakul kuning bergoyang. Frame akhir ditahan 0.8s.', '"Jom masuk LIVE Cik Mun atau tengok bakul kuning. · [Tekan bakul kuning sekarang] · Promosi 12.12 · harga penjimatan."', 'Promo2, saat 8.0–9.8 (suara) + tahan', 'Pop + ting penutup, muzik pudar'),
  ]),
- ('VIDEO 2/3', '"Memandu Waktu Siang"', 'Hydra Fresh Tinted Moisturiser · produk: <b>balang Hydra Fresh</b> (Promo4) · <b>13.0 saat</b> · suara asal Promo4 penuh (0.0–13.0)', [
-  ('0.0–2.0s', 'Hook', 'Situasi dalam kereta: relate dengan penonton yang memandu.', '"PROMOSI 12.12 · Selalu memandu waktu siang? · Kulit tetap perlukan perlindungan."', 'Promo4, saat 0.0–2.0 (suara)', 'Whoosh + pop'),
+ ('VIDEO 2/3', '"Promo Dah Berlangsung"', 'Hydra Fresh Tinted Moisturiser · produk: <b>balang Hydra Fresh</b> (Promo4) · <b>13.0 saat</b> · suara asal Promo4 penuh (0.0–13.0)', [
+  ('0.0–2.0s', 'Hook', 'Buka dengan promo, selari dengan suara "Buy 2 free 1".', '"PROMOSI 12.12 · Promo 12.12 dah berlangsung! · Hydra Fresh dengan harga penjimatan."', 'Promo4, saat 0.0–2.0 (suara)', 'Whoosh + pop'),
   ('2.0–4.0s', 'Product placement', 'Balang Hydra Fresh diangkat dekat wajah, label jelas (klip di-flip).', '"CHARMS · Hydra Fresh · Tinted Moisturiser · SPF50+ PA++++ · Lembap · Lindung · Tint"', 'Promo4, saat 2.0–4.0 (suara)', 'Shimmer + pop'),
   ('4.0–5.8s', 'Evidence', 'Latar studio. Laporan ujian SPF + graf transmisi UV. Suara terus berjalan; kembali ke wajah pada jeda 5.5–6.0s.', '"SPF50+ PA++++ diuji · Ada laporan ujian SPF &amp; data transmisi UV."', 'Laporan SPF + graf UV (visual) + suara Promo4 4.0–5.8', 'Whoosh pendek + 2 bunyi kertas'),
   ('5.8–8.2s', 'Benefit', 'Teks manfaat, balang masih kelihatan dalam tangan.', '"Lindung UVA &amp; UVB · Sambil melembapkan dan memberi tint."', 'Promo4, saat 5.8–8.2 (suara)', 'Klik lembut'),
   ('8.2–10.4s', 'Offer', 'Ikon hadiah + tawaran. Masuk pada jeda 8.0–8.5s.', '"PROMOSI 12.12 · Beli 2, percuma 1 · Beli 2 × 30g · Percuma 1 × 5g"', 'Promo4, saat 8.2–10.4 (suara)', 'Pop + sparkle'),
-  ('10.4–13.0s', 'CTA', 'Panel CTA + butang bakul kuning.', '"Sedia untuk 12.12? · [Tekan bakul kuning sekarang] · Tengok harga promosi dulu."', 'Promo4, saat 10.4–13.0 (suara)', 'Pop + ting penutup'),
+  ('10.4–13.0s', 'CTA', 'Panel CTA + butang bakul kuning.', '"Beli 2 Hydra Fresh, percuma 1. · [Tekan bakul kuning sekarang] · Sementara stok masih ada."', 'Promo4, saat 10.4–13.0 (suara)', 'Pop + ting penutup'),
  ]),
- ('VIDEO 3/3', '"Rutin Malam"', 'Advance Night Spa · produk: <b>kotak Advance Night Spa</b> (Promo5) · <b>10.8 saat</b> · suara asal Promo5 penuh (0.0–10.1) + 0.7s penutup · <b style="color:#B0461A">teks tawaran menunggu keputusan anda</b>', [
-  ('0.0–2.7s', 'Hook', 'Lokasi luar rumah. Soalan hook: dari rutin siang ke rutin malam. Potong pada jeda 2.5–2.8s.', '"RUTIN MALAM · Siang dah jaga, malam pula? · Rutin malam yang ringkas."', 'Promo5, saat 0.0–2.7 (suara)', 'Whoosh + pop'),
+ ('VIDEO 3/3', '"Diskaun + Hadiah"', 'Advance Night Spa · produk: <b>kotak Advance Night Spa</b> (Promo5) · <b>10.8 saat</b> · suara asal Promo5 penuh (0.0–10.1) + 0.7s penutup', [
+  ('0.0–2.7s', 'Hook', 'Lokasi luar rumah. Hook diskaun + hadiah, selari dengan suara.', '"PROMOSI 12.12 · Diskaun 12.12, ada hadiah! · Termasuk Advance Night Spa."', 'Promo5, saat 0.0–2.7 (suara)', 'Whoosh + pop'),
   ('2.7–4.2s', 'Solution', 'Ikon skincare: bulan (malam), perisai (barrier), titisan (selesa).', '"Penjagaan waktu malam · Hidrasi malam · Sokong barrier · Kulit selesa"', 'Promo5, saat 2.7–4.2 (suara)', '3× pop lembut'),
   ('4.2–6.75s', 'Product placement', 'Kotak Advance Night Spa diangkat, klip dibingkai supaya kotak dalam safe zone.', '"CHARMS · Advance Night Spa · Penjagaan malam · Tripeptide-56 · Hidrasi · Barrier · Selesa"', 'Promo5, saat 4.2–6.75 (suara)', 'Shimmer + pop'),
   ('6.75–8.6s', 'Ingredients + halal', 'Latar studio: grid bahan (katalog) + Sijil Halal yang menyenaraikan Advance Night Spa. Suara terus berjalan.', '"Apa di dalamnya? · Antara bahan dalam formula: · Tripeptide-56 · Niacinamide · Sodium Hyaluronate · Allantoin · Sijil Halal Malaysia"', 'Sijil halal (visual) + suara Promo5 6.75–8.6', '4× pop + whoosh pendek'),
-  ('8.6–10.8s', 'CTA', 'Panel CTA + butang bakul kuning. Frame akhir ditahan 0.7s.', '"Lengkapkan rutin malam anda. · [Tekan bakul kuning sekarang] · Tengok harga dulu." (sementara, menunggu terma tawaran Night Spa)', 'Promo5, saat 8.6–10.1 (suara) + tahan', 'Pop + ting penutup'),
+  ('8.6–10.8s', 'CTA', 'Panel CTA + butang LIVE (merah). Frame akhir ditahan 0.7s.', '"Nak harga runtuh? Jom masuk LIVE Cik Mun. · [Masuk LIVE sekarang] · Sementara stok masih ada."', 'Promo5, saat 8.6–10.1 (suara) + tahan', 'Pop + ting penutup'),
  ]),
 ]
+
+CAPL = {1: 'Korang, kita dah promo <b>12.12!</b> Untuk siapa yang nak beli <b>CHARMS</b> dengan harga <b>penjimatan,</b> jom masuk <b>LIVE</b> <b>Cik Mun</b> sekarang ataupun tengok dekat <b>bakul kuning.</b>', 2: '<b>Buy 2 free 1!</b> Promo <b>12.12</b> dah berlangsung tau korang. Untuk yang dapatkan <b>Hydra Tinted</b> dengan harga <b>penjimatan,</b> tengok dekat <b>bakul kuning</b> sementara stok masih ada.', 3: 'Korang cuba tengok, <b>diskaun</b> semuanya, ada <b>gift.</b> Jadi kalau korang nak <b>harga runtuh,</b> jom masuk <b>LIVE</b> <b>Cik Mun</b> sekarang sementara stok masih ada.'}
 
 def card(v, i, row):
     t, beat, see, teks, klip, bunyi = row
@@ -36,7 +38,7 @@ def card(v, i, row):
 
 sections = ''
 for v, (lab, title, meta, rows) in enumerate(V, 1):
-    sections += (f'<h2>{lab}: <span>{title}</span></h2><div class="meta">{meta}</div>'
+    sections += (f'<h2>{lab}: <span>{title}</span></h2><div class="meta">{meta}</div><div class="capline">KAPSYEN SUARA (emas = highlight): {CAPL[v]}</div>'
                  f'<div class="row" style="grid-template-columns:repeat(6,1fr)">' + ''.join(card(v, i, r) for i, r in enumerate(rows, 1)) + '</div>')
 
 html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -48,6 +50,7 @@ h1{{font-family:Cinzel;font-size:58px;margin:0 0 10px;color:#3A2410}} h1 span{{c
 h2{{font-family:Cinzel;font-size:40px;margin:40px 0 4px;color:#3A2410;border-top:4px solid #B8862B;padding-top:22px}} h2 span{{color:#B8862B}}
 .meta{{font-size:24px;color:#6A5440;margin-bottom:18px}}
 .row{{display:grid;gap:20px}}
+.capline{{font-size:23px;background:#fff;border-left:6px solid #B8862B;padding:10px 16px;margin-bottom:16px;border-radius:8px}} .capline b{{color:#B8862B}}
 .c{{background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.06);border-top:6px solid #B8862B}}
 .c img{{width:100%;border-radius:10px;display:block}}
 .n{{font-family:Cinzel;font-weight:700;color:#B8862B;font-size:23px;margin:12px 0 6px}}
@@ -82,11 +85,11 @@ Struktur: Hook → Product placement → Solution/Evidence → Offer → CTA · 
 <div class="box"><b>Font:</b> Playfair Display (tajuk, italik emas) + Inter (ayat) · <b>Warna:</b> emas #D9A441 · krim #FFF7E8 · coklat #2A1A0C<br>
 <b>Gerak:</b> panel naik lembut 0.45s, ease-out, cip "pop" · <b>Audio:</b> <b>suara anda dikekalkan</b> (−14 LUFS), muzik ceria bebas royalti direndahkan −20 dB di bawah suara, SFX lembut (whoosh, pop, sparkle, klik)<br>
 <b>Kualiti:</b> footage asal 360×640 akan di-upscale ke 1080×1920 + penajaman ringan; render H.264 30fps</div>
-<div class="box warn"><b>Perlu keputusan anda:</b><br>
-1. <b>Video 3 (Advance Night Spa):</b> tawaran yang anda beri hanya untuk Hydra Fresh. Pilih: (A) Night Spa tanpa tawaran 12.12 (teks sekarang), (B) ada tawaran Night Spa sendiri, beri terma, atau (C) Video 3 jadi "rutin siang + malam" dan sebut promo Hydra Fresh.<br>
-2. <b>Kapsyen suara:</b> untuk kapsyen ikut percakapan anda, saya perlukan transkrip. Model transkripsi tak dapat dijalankan di sesi ini, jadi boleh taip apa yang anda sebut dalam Promo2, Promo4 &amp; Promo5? (Atau video tanpa kapsyen, teks panel sahaja.)<br>
-3. <b>Footage 360×640</b> (WhatsApp). Fail asal dari telefon akan jadi lebih tajam.<br>
-4. Tuntutan diambil dari katalog &amp; laporan sesi lepas: SPF50+ PA++++ (laporan DAISO), bahan Night Spa ikut senarai ingredients.</div>
+<div class="box warn"><b>Untuk anda semak:</b><br>
+1. <b>Ejaan kapsyen</b> dibetulkan dari skrip anda: "berlansung" → <b>berlangsung</b>, "stock" → <b>stok</b>, "atau pun" → <b>ataupun</b>, "CIKMUN" → <b>Cik Mun</b>, "Hydra Tinter" → <b>Hydra Tinted</b>. "Buy 2 free 1", "LIVE" &amp; "gift" dikekalkan seperti disebut.<br>
+2. <b>Video 3:</b> teks "Termasuk Advance Night Spa" berdasarkan suara anda "diskaun semuanya". Betul Night Spa ada diskaun 12.12?<br>
+3. <b>Masa kapsyen</b> dianggar dari jeda suara (tiada model transkripsi di sesi ini). Saya akan semak dan laraskan dalam preview.<br>
+4. <b>Footage 360×640</b> (WhatsApp). Fail asal dari telefon akan jadi lebih tajam.</div>
 </div></div>
 </body></html>'''
 open(f'{HERE}/sheet.html', 'w').write(html)
