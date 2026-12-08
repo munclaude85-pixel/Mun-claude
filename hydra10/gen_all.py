@@ -337,6 +337,7 @@ window.__timelines["{sid}"] = tl;
         sfx += [(n, round(t + rt, 2), v) for n, rt, v in fx]
         t += dur
     total = round(t, 2)
+    sfx = [x for x in sfx if not x[0].startswith('whoosh')]  # no whoosh ('zass') SFX, per user request
     DUR = {'click-soft': 0.36, 'pop': 0.72, 'sparkle': 1.8, 'whoosh-short': 0.57, 'whoosh': 0.57}
     lanes = {2: -1, 3: -1, 4: -1, 5: -1}; auds = []
     for j, (n, s, v) in enumerate(sorted(sfx, key=lambda x: x[1]), 1):
