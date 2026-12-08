@@ -74,7 +74,7 @@ V = {
   ('v3f1', 'hook', dict(title='Diskaun 12.12, <span class="g">ada hadiah!</span>', sub='Termasuk Advance Night Spa.', fs=60, kick='PROMOSI 12.12')),
   ('v3f2', 'text', dict(title='Penjagaan <span class="g">waktu malam</span>', sub='', icons=[(MOON, 'Hidrasi malam'), (SHIELD, 'Sokong barrier'), (DROP, 'Kulit selesa')], fs=56)),
   ('v3f4', 'prod2', dict(name=('Advance', 'Night Spa'), line='Penjagaan malam · <b>Tripeptide-56</b>', chips=('Hidrasi', 'Barrier', 'Selesa'))),
-  (None, 'ingr', dict(title='Apa di <span class="g">dalamnya?</span>', sub='Antara bahan dalam formula:', items=[(PEP, 'Tripeptide-56'), (CAPS, 'Niacinamide'), (DROP, 'Sodium Hyaluronate'), (LEAF, 'Allantoin')])),
+  (None, 'offer', dict(title='Beli 2, <span class="g">percuma 1</span>', sub='Advance Night Spa', img='promo_poster_nightspa.jpg', tag='Beli 2 · Percuma 1')),
   ('v3f5', 'cta', cta('Nak harga runtuh?', 'Jom masuk LIVE Cik Mun.', 'Masuk LIVE sekarang', 'Sementara stok masih ada.')),
  ],
 }

@@ -23,7 +23,7 @@ V = [
   ('0.0–2.7s', 'Hook', 'Lokasi luar rumah. Hook diskaun + hadiah, selari dengan suara.', '"PROMOSI 12.12 · Diskaun 12.12, ada hadiah! · Termasuk Advance Night Spa."', 'Promo5, saat 0.0–2.7 (suara)', 'Whoosh + pop'),
   ('2.7–4.2s', 'Solution', 'Ikon skincare: bulan (malam), perisai (barrier), titisan (selesa).', '"Penjagaan waktu malam · Hidrasi malam · Sokong barrier · Kulit selesa"', 'Promo5, saat 2.7–4.2 (suara)', '3× pop lembut'),
   ('4.2–6.75s', 'Product placement', 'Kotak Advance Night Spa diangkat, klip dibingkai supaya kotak dalam safe zone.', '"CHARMS · Advance Night Spa · Penjagaan malam · Tripeptide-56 · Hidrasi · Barrier · Selesa"', 'Promo5, saat 4.2–6.75 (suara)', 'Shimmer + pop'),
-  ('6.75–8.6s', 'Ingredients', 'Latar studio: grid bahan (katalog) + ilustrasi bulan, bintang &amp; titisan (penjagaan malam). Suara terus berjalan.', '"Apa di dalamnya? · Antara bahan dalam formula: · Tripeptide-56 · Niacinamide · Sodium Hyaluronate · Allantoin"', 'Ilustrasi malam (visual) + suara Promo5 6.75–8.6', '4× pop + sparkle lembut'),
+  ('6.75–8.6s', 'Offer', 'Latar studio emas + poster promosi Advance Night Spa (2 balang + 1 FREE). Suara terus berjalan.', '"PROMOSI 12.12 · Beli 2, percuma 1 · Advance Night Spa · Beli 2 · Percuma 1"', 'Poster promosi Night Spa (Drive) + suara Promo5 6.75–8.6', 'Whoosh pendek + pop + sparkle'),
   ('8.6–10.8s', 'CTA', 'Panel CTA + butang LIVE (merah). Frame akhir ditahan 0.7s.', '"Nak harga runtuh? Jom masuk LIVE Cik Mun. · [Masuk LIVE sekarang] · Sementara stok masih ada."', 'Promo5, saat 8.6–10.1 (suara) + tahan', 'Pop + ting penutup'),
  ]),
 ]
@@ -75,7 +75,7 @@ Struktur: Hook → Product placement → Solution/Evidence → Offer → CTA · 
 <tr><td><b>Promo2</b> (9.8s) · kotak Hydra Fresh</td><td>0.0–9.8 (satu take, suara penuh)</td><td>–</td><td>–</td></tr>
 <tr><td><b>Promo4</b> (13.0s) · balang Hydra Fresh</td><td>–</td><td>0.0–13.0 (satu take, suara penuh)</td><td>–</td></tr>
 <tr><td><b>Promo5</b> (10.1s) · kotak Advance Night Spa</td><td>–</td><td>–</td><td>0.0–10.1 (satu take, suara penuh)</td></tr>
-<tr><td><b>Visual rujukan</b></td><td>Poster promosi 2+1</td><td>Ilustrasi UV (UVA/UVB)</td><td>Grid bahan · ilustrasi malam</td></tr>
+<tr><td><b>Visual rujukan</b></td><td>Poster promosi 2+1</td><td>Ilustrasi UV (UVA/UVB)</td><td>Poster promosi Night Spa 2+1</td></tr>
 </table>
 <div class="box" style="margin-top:20px"><b>Suara dikekalkan:</b> setiap video guna satu take penuh, jadi ayat anda tidak dipotong. Visual studio (poster/ilustrasi) masuk di atas suara pada titik jeda yang dikesan (Promo2: 5.7s · Promo4: 1.6s, 5.5s, 8.0s · Promo5: 2.5s, 4.0s, 6.6s).<br>
 <b>Product placement:</b> V1 kotak Hydra Fresh · V2 balang Hydra Fresh · V3 kotak Advance Night Spa (3 footage produk berbeza).<br>
