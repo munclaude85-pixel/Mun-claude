@@ -14,8 +14,8 @@ V = [
  ('VIDEO 2/3', '"Promo Dah Berlangsung"', 'Hydra Fresh Tinted Moisturiser · produk: <b>balang Hydra Fresh</b> (Promo4) · <b>13.0 saat</b> · suara asal Promo4 penuh (0.0–13.0)', [
   ('0.0–2.0s', 'Hook', 'Buka dengan promo, selari dengan suara "Buy 2 free 1".', '"PROMOSI 12.12 · Promo 12.12 dah berlangsung! · Hydra Fresh dengan harga penjimatan."', 'Promo4, saat 0.0–2.0 (suara)', 'Whoosh + pop'),
   ('2.0–4.0s', 'Product placement', 'Balang Hydra Fresh diangkat dekat wajah, label jelas (klip di-flip).', '"CHARMS · Hydra Fresh · Tinted Moisturiser · SPF50+ PA++++ · Lembap · Lindung · Tint"', 'Promo4, saat 2.0–4.0 (suara)', 'Shimmer + pop'),
-  ('4.0–5.8s', 'Evidence', 'Latar studio. Laporan ujian SPF + graf transmisi UV. Suara terus berjalan; kembali ke wajah pada jeda 5.5–6.0s.', '"SPF50+ PA++++ diuji · Ada laporan ujian SPF &amp; data transmisi UV."', 'Laporan SPF + graf UV (visual) + suara Promo4 4.0–5.8', 'Whoosh pendek + 2 bunyi kertas'),
-  ('5.8–8.2s', 'Benefit', 'Teks manfaat, balang masih kelihatan dalam tangan.', '"Lindung UVA &amp; UVB · Sambil melembapkan dan memberi tint."', 'Promo4, saat 5.8–8.2 (suara)', 'Klik lembut'),
+  ('4.0–5.8s', 'Visual skincare', 'Latar studio. Ilustrasi UV: sinar matahari dihalang perisai di atas lapisan kulit. Suara terus berjalan; kembali ke wajah pada jeda 5.5–6.0s.', '"SPF50+ PA++++ · Bantu lindungi kulit daripada UVA &amp; UVB. · UVA · UVB · KULIT"', 'Ilustrasi UV (visual) + suara Promo4 4.0–5.8', 'Whoosh pendek + shimmer apabila perisai muncul'),
+  ('5.8–8.2s', 'Benefit', 'Teks manfaat tint, balang masih kelihatan dalam tangan.', '"Tona kulit nampak sekata · Dengan warna tint semula jadi."', 'Promo4, saat 5.8–8.2 (suara)', 'Klik lembut'),
   ('8.2–10.4s', 'Offer', 'Ikon hadiah + tawaran. Masuk pada jeda 8.0–8.5s.', '"PROMOSI 12.12 · Beli 2, percuma 1 · Beli 2 × 30g · Percuma 1 × 5g"', 'Promo4, saat 8.2–10.4 (suara)', 'Pop + sparkle'),
   ('10.4–13.0s', 'CTA', 'Panel CTA + butang bakul kuning.', '"Beli 2 Hydra Fresh, percuma 1. · [Tekan bakul kuning sekarang] · Sementara stok masih ada."', 'Promo4, saat 10.4–13.0 (suara)', 'Pop + ting penutup'),
  ]),
@@ -23,7 +23,7 @@ V = [
   ('0.0–2.7s', 'Hook', 'Lokasi luar rumah. Hook diskaun + hadiah, selari dengan suara.', '"PROMOSI 12.12 · Diskaun 12.12, ada hadiah! · Termasuk Advance Night Spa."', 'Promo5, saat 0.0–2.7 (suara)', 'Whoosh + pop'),
   ('2.7–4.2s', 'Solution', 'Ikon skincare: bulan (malam), perisai (barrier), titisan (selesa).', '"Penjagaan waktu malam · Hidrasi malam · Sokong barrier · Kulit selesa"', 'Promo5, saat 2.7–4.2 (suara)', '3× pop lembut'),
   ('4.2–6.75s', 'Product placement', 'Kotak Advance Night Spa diangkat, klip dibingkai supaya kotak dalam safe zone.', '"CHARMS · Advance Night Spa · Penjagaan malam · Tripeptide-56 · Hidrasi · Barrier · Selesa"', 'Promo5, saat 4.2–6.75 (suara)', 'Shimmer + pop'),
-  ('6.75–8.6s', 'Ingredients + halal', 'Latar studio: grid bahan (katalog) + Sijil Halal yang menyenaraikan Advance Night Spa. Suara terus berjalan.', '"Apa di dalamnya? · Antara bahan dalam formula: · Tripeptide-56 · Niacinamide · Sodium Hyaluronate · Allantoin · Sijil Halal Malaysia"', 'Sijil halal (visual) + suara Promo5 6.75–8.6', '4× pop + whoosh pendek'),
+  ('6.75–8.6s', 'Ingredients', 'Latar studio: grid bahan (katalog) + ilustrasi bulan, bintang &amp; titisan (penjagaan malam). Suara terus berjalan.', '"Apa di dalamnya? · Antara bahan dalam formula: · Tripeptide-56 · Niacinamide · Sodium Hyaluronate · Allantoin"', 'Ilustrasi malam (visual) + suara Promo5 6.75–8.6', '4× pop + sparkle lembut'),
   ('8.6–10.8s', 'CTA', 'Panel CTA + butang LIVE (merah). Frame akhir ditahan 0.7s.', '"Nak harga runtuh? Jom masuk LIVE Cik Mun. · [Masuk LIVE sekarang] · Sementara stok masih ada."', 'Promo5, saat 8.6–10.1 (suara) + tahan', 'Pop + ting penutup'),
  ]),
 ]
@@ -75,9 +75,9 @@ Struktur: Hook → Product placement → Solution/Evidence → Offer → CTA · 
 <tr><td><b>Promo2</b> (9.8s) · kotak Hydra Fresh</td><td>0.0–9.8 (satu take, suara penuh)</td><td>–</td><td>–</td></tr>
 <tr><td><b>Promo4</b> (13.0s) · balang Hydra Fresh</td><td>–</td><td>0.0–13.0 (satu take, suara penuh)</td><td>–</td></tr>
 <tr><td><b>Promo5</b> (10.1s) · kotak Advance Night Spa</td><td>–</td><td>–</td><td>0.0–10.1 (satu take, suara penuh)</td></tr>
-<tr><td><b>Visual rujukan</b></td><td>Poster promosi 2+1</td><td>Laporan SPF · graf UV</td><td>Grid bahan · Sijil Halal</td></tr>
+<tr><td><b>Visual rujukan</b></td><td>Poster promosi 2+1</td><td>Ilustrasi UV (UVA/UVB)</td><td>Grid bahan · ilustrasi malam</td></tr>
 </table>
-<div class="box" style="margin-top:20px"><b>Suara dikekalkan:</b> setiap video guna satu take penuh, jadi ayat anda tidak dipotong. Visual studio (poster/laporan/sijil) masuk di atas suara pada titik jeda yang dikesan (Promo2: 5.7s · Promo4: 1.6s, 5.5s, 8.0s · Promo5: 2.5s, 4.0s, 6.6s).<br>
+<div class="box" style="margin-top:20px"><b>Suara dikekalkan:</b> setiap video guna satu take penuh, jadi ayat anda tidak dipotong. Visual studio (poster/ilustrasi) masuk di atas suara pada titik jeda yang dikesan (Promo2: 5.7s · Promo4: 1.6s, 5.5s, 8.0s · Promo5: 2.5s, 4.0s, 6.6s).<br>
 <b>Product placement:</b> V1 kotak Hydra Fresh · V2 balang Hydra Fresh · V3 kotak Advance Night Spa (3 footage produk berbeza).<br>
 <b>Tawaran:</b> PROMO 12.12 · Beli 2 Hydra Fresh 30g, percuma Hydra Fresh 5g.</div>
 </div><div>
@@ -89,7 +89,7 @@ Struktur: Hook → Product placement → Solution/Evidence → Offer → CTA · 
 1. <b>Ejaan kapsyen</b> dibetulkan dari skrip anda: "berlansung" → <b>berlangsung</b>, "stock" → <b>stok</b>, "atau pun" → <b>ataupun</b>, "CIKMUN" → <b>Cik Mun</b>, "Hydra Tinter" → <b>Hydra Tinted</b>. "Buy 2 free 1", "LIVE" &amp; "gift" dikekalkan seperti disebut.<br>
 2. <b>Video 3:</b> teks "Termasuk Advance Night Spa" berdasarkan suara anda "diskaun semuanya". Betul Night Spa ada diskaun 12.12?<br>
 3. <b>Masa kapsyen</b> dianggar dari jeda suara (tiada model transkripsi di sesi ini). Saya akan semak dan laraskan dalam preview.<br>
-4. <b>Footage 360×640</b> (WhatsApp). Fail asal dari telefon akan jadi lebih tajam.</div>
+4. <b>Footage 360×640</b> (WhatsApp). Fail asal dari telefon akan jadi lebih tajam.<br>5. <b>Tiada sijil/laporan</b> dalam video promo, seperti diminta. Diganti visual skincare.</div>
 </div></div>
 </body></html>'''
 open(f'{HERE}/sheet.html', 'w').write(html)

@@ -43,10 +43,12 @@ def scene(kind, sid, y, **a):
     if kind == 'prod2': return T_prod2(sid, 'top', y, **a)
     if kind == 'offer': return T_offer(sid, y, **a)
     if kind == 'offerpanel': return T_offerpanel(sid, y, **a)
-    if kind == 'ingr':
+    if kind == 'ingr':  # ingredient grid + night-skincare illustration (no certificates in promo videos)
         h = T['ingr'](sid, 'top', y, **a)[0]
-        return h + ('<div class="card" style="left:290px;top:860px;width:440px;transform:rotate(-2deg)"><img src="img/halal.jpg"></div>'
-                    '<div class="tag" style="left:50%;top:1250px;transform:translateX(-50%)">Sijil Halal Malaysia</div>')
+        return h + f'<div style="position:absolute;left:190px;top:800px;width:700px;height:520px">{NIGHT_ART}</div>'
+    if kind == 'uv':  # UV-protection illustration: sun rays stopped by a shield above the skin
+        return (STUDIO + f'<div class="p" style="top:{y}px"><div class="h" style="font-size:66px">{a["title"]}</div><div class="s">{a["sub"]}</div></div>'
+                f'<div style="position:absolute;left:140px;top:{y + 330}px;width:800px;height:640px">{UV_ART}</div>')
     return T[kind](sid, 'top', y, **a)[0]
 
 def cta(l1, l2, btn, line): return dict(l1=l1, l2=l2, btn=btn, line=line)
@@ -63,8 +65,8 @@ V = {
  2: [
   ('v2f1', 'hook', dict(title='Promo 12.12 <span class="g">dah berlangsung!</span>', sub='Hydra Fresh dengan harga penjimatan.', fs=58, kick='PROMOSI 12.12')),
   ('v2f2', 'prod2', dict(name=('Hydra', 'Fresh'), line='Tinted Moisturiser · <b>SPF50+ PA++++</b>', chips=('Lembap', 'Lindung', 'Tint'))),
-  (None, 'bukti', dict(title='SPF50+ PA++++ <span class="g">diuji</span>', sub='Ada laporan ujian SPF &amp; data transmisi UV.', cards=[('spf.jpg', 'Laporan ujian SPF'), ('uv_graph.jpg', 'Data transmisi UV')])),
-  ('v2f4', 'text', dict(title='Lindung <span class="g">UVA &amp; UVB</span>', sub='Sambil melembapkan dan memberi tint.', fs=58)),
+  (None, 'uv', dict(title='SPF50+ <span class="g">PA++++</span>', sub='Bantu lindungi kulit daripada UVA &amp; UVB.')),
+  ('v2f4', 'text', dict(title='Tona kulit <span class="g">nampak sekata</span>', sub='Dengan warna tint semula jadi.', fs=58)),
   ('v2f5', 'offerpanel', dict(title='Beli 2,<br><span class="g">percuma 1</span>', sub='Beli 2 × 30g · Percuma 1 × 5g')),
   ('v2f6', 'cta', cta('Beli 2 Hydra Fresh,', 'percuma 1.', 'Tekan bakul kuning sekarang', 'Sementara stok masih ada.')),
  ],
@@ -76,6 +78,27 @@ V = {
   ('v3f5', 'cta', cta('Nak harga runtuh?', 'Jom masuk LIVE Cik Mun.', 'Masuk LIVE sekarang', 'Sementara stok masih ada.')),
  ],
 }
+UV_ART = """<svg viewBox="0 0 800 640" width="800" height="640"><defs>
+<radialGradient id="sg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F2B441"/></radialGradient>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3CDB0"/><stop offset="1" stop-color="#D9A27E"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,240,200,.55)"/><stop offset="1" stop-color="rgba(240,200,120,.25)"/></linearGradient></defs>
+<circle cx="140" cy="120" r="78" fill="url(#sg)"/><g stroke="#F6D27A" stroke-width="8" stroke-linecap="round"><path d="M140 16v-0M140 224v0"/></g>
+<g stroke="#FFE08A" stroke-width="7" stroke-linecap="round" fill="none" stroke-dasharray="18 14">
+<path d="M210 170 L360 330"/><path d="M190 210 L300 380"/><path d="M240 130 L470 300"/></g>
+<g fill="#FFE08A"><path d="M360 330 l-6 -22 l22 6z"/><path d="M300 380 l-10 -20 l22 2z"/><path d="M470 300 l-14 -18 l22 -2z"/></g>
+<path d="M110 430 Q400 250 690 430" fill="none" stroke="url(#sh)" stroke-width="36" stroke-linecap="round"/>
+<path d="M110 430 Q400 250 690 430" fill="none" stroke="#F0CC75" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#FFE08A" stroke-width="6" stroke-linecap="round"><path d="M372 322 l-40 -24"/><path d="M314 372 l-44 -6"/><path d="M482 294 l-30 -34"/></g>
+<rect x="60" y="470" width="680" height="120" rx="24" fill="url(#sk)"/>
+<path d="M60 512 Q230 494 400 512 T740 512" fill="none" stroke="#C88E6A" stroke-width="4" opacity=".6"/>
+<g font-family="InterV,Arial" font-weight="800" font-size="34"><rect x="470" y="96" width="120" height="58" rx="29" fill="#FFF7E8"/><text x="530" y="136" text-anchor="middle" fill="#2A1A0C">UVA</text>
+<rect x="610" y="96" width="120" height="58" rx="29" fill="#FFF7E8"/><text x="670" y="136" text-anchor="middle" fill="#2A1A0C">UVB</text>
+<text x="400" y="560" text-anchor="middle" fill="#5A3C18" font-size="32">KULIT</text></g></svg>"""
+NIGHT_ART = """<svg viewBox="0 0 700 520" width="700" height="520"><defs><radialGradient id="mg" cx="40%" cy="40%" r="60%"><stop offset="0" stop-color="#FFF4D2"/><stop offset="1" stop-color="#E8BE62"/></radialGradient></defs>
+<path d="M410 60a170 170 0 1 0 120 290A140 140 0 0 1 410 60z" fill="url(#mg)"/>
+<g fill="#FFE9B8"><path d="M560 90l8 22 22 8-22 8-8 22-8-22-22-8 22-8z"/><path d="M150 140l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M600 300l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
+<g fill="rgba(255,236,190,.9)" stroke="#D9A441" stroke-width="3"><path d="M150 330c-22 34-34 52-34 72a34 34 0 0 0 68 0c0-20-12-38-34-72z"/><path d="M560 380c-16 24-24 38-24 52a24 24 0 0 0 48 0c0-14-8-28-24-52z"/></g></svg>"""
+
 Y = {1: 300, 2: 300, 3: 300}
 import json
 CAPS_J = json.load(open(f'{HERE}/../captions.json'))
