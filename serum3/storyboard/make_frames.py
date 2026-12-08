@@ -197,7 +197,7 @@ V = {
  ],
  3: [
   ('v3f1', None, 'crim', kinetic()),
-  ('v3f2', None, 'crim', poster_show('crim', 'Set promo', 'Serum + <i>Night Spa</i>', 'offer_beli2.jpg', 840, ('2 × Serum 15ml', '1 unit Night Spa 5g'))),
+  ('v3f2', None, 'crim', poster_show('crim', 'Promo 12.12', 'Beli 2 Serum 15ml,<br><i>percuma Advance<br>Night Spa 5g</i>', 'offer_beli2.jpg', 840, ('2 × Serum 15ml', 'Percuma 1 unit'), top=620)),
   ('v3f3', None, 'crim', art_scene('crim', 'Perlindungan', 'Penjagaan<br><i>antioksidan</i>', 'Bantu sokong daya tahan kulit.', SHIELD_ART)),
   ('v3f4', 'A', 'esp', footage_text('Glow', 'Kulit nampak<br><i>lebih berseri</i>', '5% Vitamin C + 2.5% Niacinamide', 'Bahan berprestasi tinggi', y=830)),
   ('v3f5', None, 'crim', cta_end()),

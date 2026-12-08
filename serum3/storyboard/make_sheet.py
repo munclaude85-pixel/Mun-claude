@@ -19,7 +19,7 @@ V = [
  ]),
  ('VIDEO 3/3', '"Beli 2, Percuma 1"', 'Tema <b>merah tawaran</b> · produk: <b>poster set Beli 2 + Night Spa</b> · <b>10.8 saat</b>', [
   ('0.0–2.0s', 'Hook', 'Tipografi kinetik "BELI 2 / PERCUMA 1" besar, ikon hadiah melantun, sinar berputar.', '"PROMO 12.12 · BELI 2 · PERCUMA 1 · Beli 2 Intelligence Serum 15ml, percuma 1 unit Advance Night Spa 5g."', '–', 'Impact + pop'),
-  ('2.0–4.0s', 'Product placement', 'Poster set (2 serum + 1 Night Spa) terapung dengan zum perlahan.', '"SET PROMO · Serum + Night Spa · 2 × SERUM 15ML + 1 UNIT NIGHT SPA 5G"', 'Poster Beli 2 (Drive)', 'Whoosh + shimmer'),
+  ('2.0–4.0s', 'Product placement', 'Poster set (2 serum + 1 Night Spa) terapung dengan zum perlahan.', '"PROMO 12.12 · Beli 2 Serum 15ml, percuma Advance Night Spa 5g · 2 × SERUM 15ML · PERCUMA 1 UNIT"', 'Poster Beli 2 (Drive)', 'Whoosh + shimmer'),
   ('4.0–5.8s', 'Visual skincare', 'Ilustrasi perisai antioksidan atas lapisan kulit, latar merah.', '"PERLINDUNGAN · Penjagaan antioksidan · Bantu sokong daya tahan kulit."', 'Ilustrasi (visual)', 'Sparkle'),
   ('5.8–8.8s', 'Demo', 'Makro titisan serum terakhir skrin penuh.', '"GLOW · Kulit nampak lebih berseri · 5% Vitamin C + 2.5% Niacinamide · BAHAN BERPRESTASI TINGGI"', 'Video A, saat 5.0–8.0', 'Titisan asal + klik'),
   ('8.8–10.8s', 'CTA', 'Kad penutup merah: "Jangan terlepas!" + butang bakul kuning besar berdenyut.', '"PROMO 12.12 · Jangan terlepas! · Beli 2 Intelligence Serum 15ml, percuma 1 unit Advance Night Spa 5g. · [Checkout di bakul kuning]"', '–', 'Pop + ting penutup'),
