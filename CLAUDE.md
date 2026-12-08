@@ -5,7 +5,8 @@ Language for all on-screen text and captions: Bahasa Melayu (correct spelling an
 ## Sound
 - **Never use whoosh SFX** (any whoosh / swoosh / swish transition sound). The client finds it too loud.
 - **Never use sparkle SFX** either.
-- Soft, pleasant "ting-ting" / chime sounds are welcome, but keep them gentle. Nothing should jump out above the music or voice.
+- Use very few SFX: 1–2 soft sounds per video at most (e.g. a soft pop when the offer lands, a soft tap on the CTA). No loud "ting" or harsh sounds.
+- Keep the natural serum drip sound from the footage.
 - With a TikTok Commercial Music Library track: music around 80%, the video's own sound quieter (about −20 LUFS).
 
 ## Visual
