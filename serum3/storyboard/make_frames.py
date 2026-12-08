@@ -73,7 +73,7 @@ def studio_art(y, title, sub, art, kick=None):
 
 
 def offer(y, title, sub, img, w, tag, rot=-2):
-    return (STUDIO + f'<div class="p" style="top:{y}px"><div class="k">PROMOSI 12.12</div><br><div class="h" style="font-size:66px">{title}</div><div class="s">{sub}</div></div>'
+    return (STUDIO + f'<div class="p" style="top:{y}px"><div class="k">PROMO 12.12</div><br><div class="h" style="font-size:66px">{title}</div><div class="s">{sub}</div></div>'
             f'<div class="card" style="left:{540 - w // 2}px;top:{y + 420}px;width:{w}px;transform:rotate({rot}deg)"><img src="assets/img/{img}"></div>'
             f'<div class="tag" data-y="tag" style="left:50%;top:TAGY;transform:translateX(-50%);font-size:32px;padding:14px 32px">{tag}</div>')
 
@@ -84,35 +84,35 @@ def cta(y, l1, l2, line):
 
 
 def offerpanel(y, title, sub):
-    return (f'<div class="p" style="top:{y}px"><div class="k">PROMOSI 12.12</div><br>'
+    return (f'<div class="p" style="top:{y}px"><div class="k">PROMO 12.12</div><br>'
             f'<div style="display:flex;align-items:center;justify-content:center;gap:22px"><div style="width:100px;height:100px">{GIFT}</div>'
             f'<div class="h" style="font-size:68px;text-align:left">{title}</div></div><div class="s">{sub}</div></div>')
 
 
 Y = 190
-OFFER_LINE = 'Beli 2 Intelligence Serum, <b>percuma 1 Advance Night Spa 5g</b>.'
+OFFER_LINE = 'Beli 2 Intelligence Serum 15ml,<br><b>percuma 1 unit Advance Night Spa 5g</b>.'
 # (frame id, footage still or None, layout 'sq' = square clip A framed | 'tall' = clip B framed | None = studio, body html)
 V = {
  1: [
   ('v1f1', 'sq', T['hook']('v1f1', 'top', Y, title='Kulit nampak <span class="g">kusam?</span>', sub='Cuba serum <b>5% derivatif Vitamin C</b> ini.', fs=64, kick='CHARMS INTELLIGENCE SERUM')[0]),
   ('v1f2', 'tall', prod('v1f2', Y, '5% Derivatif Vitamin C · <b>2.5% Niacinamide</b>', ('Cerah', 'Antioksidan', 'Daya tahan'))),
   ('v1f3', None, studio_art(Y, 'Bantu kulit <span class="g">nampak lebih cerah</span>', 'Dengan penjagaan antioksidan setiap hari.', BRIGHT_ART)),
-  ('v1f4', None, offer(Y, 'Beli 2, <span class="g">percuma 1!</span>', OFFER_LINE, 'flatlay.jpg', 470, 'Hadiah: Advance Night Spa 5g', rot=-3)),
-  ('v1f5', 'tall', cta(Y, 'Beli 2 Intelligence Serum,', 'percuma Night Spa 5g.', 'Promosi 12.12 · CHARMS')),
+  ('v1f4', None, offer(Y, 'Beli 2, <span class="g">percuma 1!</span>', OFFER_LINE, 'flatlay.jpg', 470, 'Percuma 1 unit Advance Night Spa 5g', rot=-3)),
+  ('v1f5', 'tall', cta(Y, 'Beli 2 Serum 15ml,', 'percuma 1 unit Night Spa 5g.', 'Promo 12.12 · Beli 2 percuma 1')),
  ],
  2: [
-  ('v2f1', 'tall', T['hook']('v2f1', 'top', Y, title='Serum cerah<br><span class="g">2 bahan aktif</span>', sub='CHARMS Intelligence Serum <b>(15ml)</b>', fs=60, kick='PROMOSI 12.12')[0]),
+  ('v2f1', 'tall', T['hook']('v2f1', 'top', Y, title='Serum cerah<br><span class="g">2 bahan aktif</span>', sub='CHARMS Intelligence Serum <b>(15ml)</b>', fs=60, kick='PROMO 12.12')[0]),
   ('v2f2', None, studio_art(Y, 'Vitamin C <span class="g">+ Niacinamide</span>', 'Dua bahan aktif untuk kulit nampak lebih cerah.', ACTIVE_ART)),
   ('v2f3', 'sq', T['text']('v2f3', 'top', Y, title='Tekstur <span class="g">jernih &amp; ringan</span>', sub='', icons=[(DROP, 'Serum'), (SPARK, 'Berseri'), (SHIELD, 'Antioksidan')], fs=58)[0]),
-  ('v2f4', None, offer(Y, 'Beli 2, <span class="g">percuma 1!</span>', OFFER_LINE, 'sale_vitc.jpg', 700, 'Intelligence Serum (15ml)', rot=2)),
-  ('v2f5', 'tall', cta(Y, 'Dapatkan harga', 'promosi 12.12 sekarang.', 'Beli 2 serum · percuma Night Spa 5g')),
+  ('v2f4', None, offer(Y, 'Beli 2, <span class="g">percuma 1!</span>', OFFER_LINE, 'sale_vitc.jpg', 700, 'Intelligence Serum 15ml', rot=2)),
+  ('v2f5', 'tall', cta(Y, 'Dapatkan tawaran', 'promo 12.12 sekarang.', 'Beli 2 serum 15ml · percuma 1 unit Night Spa 5g')),
  ],
  3: [
-  ('v3f1', 'tall', offerpanel(Y, 'Beli 2,<br><span class="g">percuma 1!</span>', 'Hadiah: <b>Advance Night Spa 5g</b>')),
-  ('v3f2', None, offer(Y, 'Serum + <span class="g">Night Spa</span>', OFFER_LINE, 'offer_beli2.jpg', 800, '2 × Intelligence Serum + 1 Night Spa 5g', rot=-1.5)),
+  ('v3f1', 'tall', offerpanel(Y, 'Beli 2,<br><span class="g">percuma 1!</span>', 'Beli 2 Serum 15ml,<br>percuma <b>1 unit Advance Night Spa 5g</b>')),
+  ('v3f2', None, offer(Y, 'Serum + <span class="g">Night Spa</span>', OFFER_LINE, 'offer_beli2.jpg', 800, '2 × Serum 15ml + 1 unit Night Spa 5g', rot=-1.5)),
   ('v3f3', None, studio_art(Y, 'Penjagaan <span class="g">antioksidan</span>', 'Bantu sokong daya tahan kulit.', SHIELD_ART)),
   ('v3f4', 'sq', T['text']('v3f4', 'top', Y, title='Kulit nampak <span class="g">lebih berseri</span>', sub='5% derivatif Vitamin C + 2.5% Niacinamide.', fs=58)[0]),
-  ('v3f5', 'tall', cta(Y, 'Beli 2, percuma 1', 'sempena 12.12.', 'CHARMS Intelligence Serum')),
+  ('v3f5', 'tall', cta(Y, 'Promo 12.12:', 'beli 2, percuma 1.', 'Serum 15ml + 1 unit Night Spa 5g')),
  ],
 }
 TAGY = {'v1f4': 1275, 'v2f4': 1275, 'v3f2': 1100}

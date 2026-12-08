@@ -1,7 +1,7 @@
 """Builds sheet.html: one storyboard for the 3 Intelligence Serum conversion videos."""
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
-OFF = 'Beli 2 Intelligence Serum, percuma 1 Advance Night Spa 5g.'
+OFF = 'Beli 2 Intelligence Serum 15ml, percuma 1 unit Advance Night Spa 5g.'
 
 # (time, beat, what we see, TEKS, KLIP, BUNYI)
 V = [
@@ -9,22 +9,22 @@ V = [
   ('0.0–2.2s', 'Hook', 'Titisan serum jatuh ke hujung jari (klip tekstur dibingkai emas). Panel kaca emas di atas.', '"CHARMS INTELLIGENCE SERUM · Kulit nampak kusam? · Cuba serum 5% derivatif Vitamin C ini."', 'Video A, saat 0.0–2.2', 'Bunyi titisan asal + sparkle, muzik mula'),
   ('2.2–4.6s', 'Product placement', 'Botol Intelligence Serum diangkat, label jelas, dibingkai dalam safe zone.', '"CHARMS · Intelligence Serum · 5% Derivatif Vitamin C · 2.5% Niacinamide · Cerah · Antioksidan · Daya tahan"', 'Video B, saat 0.0–2.4', 'Shimmer + 3 pop pada cip'),
   ('4.6–6.4s', 'Visual skincare', 'Ilustrasi: kulit kusam (bertompok) → titisan serum → kulit nampak cerah bersinar.', '"Bantu kulit nampak lebih cerah · Dengan penjagaan antioksidan setiap hari. · Kusam · Nampak cerah"', 'Ilustrasi (visual)', 'Whoosh pendek + sparkle'),
-  ('6.4–8.2s', 'Offer', 'Latar studio emas + foto flatlay 2 botol serum.', f'"PROMOSI 12.12 · Beli 2, percuma 1! · {OFF} · Hadiah: Advance Night Spa 5g"', 'Foto flatlay (Drive)', 'Whoosh + pop + ting'),
-  ('8.2–10.0s', 'CTA', 'Panel CTA + butang bakul kuning bergoyang atas klip botol.', '"Beli 2 Intelligence Serum, percuma Night Spa 5g. · [Tekan bakul kuning sekarang] · Promosi 12.12 · CHARMS"', 'Video B, saat 2.4–4.2', 'Pop + ting penutup, muzik pudar'),
+  ('6.4–8.2s', 'Offer', 'Latar studio emas + foto flatlay 2 botol serum.', f'"PROMO 12.12 · Beli 2, percuma 1! · {OFF} · Percuma 1 unit Advance Night Spa 5g"', 'Foto flatlay (Drive)', 'Whoosh + pop + ting'),
+  ('8.2–10.0s', 'CTA', 'Panel CTA + butang bakul kuning bergoyang atas klip botol.', '"Beli 2 Serum 15ml, percuma 1 unit Night Spa 5g. · [Tekan bakul kuning sekarang] · Promo 12.12 · Beli 2 percuma 1"', 'Video B, saat 2.4–4.2', 'Pop + ting penutup, muzik pudar'),
  ]),
  ('VIDEO 2/3', '"2 Bahan Aktif"', 'Sudut: <b>edukasi bahan aktif</b> · produk: <b>botol serum di tangan (latar daun)</b> + <b>poster 12.12 Sale 5% Vitamin C</b> · <b>10.6 saat</b>', [
-  ('0.0–2.0s', 'Hook', 'Botol diangkat dekat kamera, dibingkai emas.', '"PROMOSI 12.12 · Serum cerah, 2 bahan aktif · CHARMS Intelligence Serum (15ml)"', 'Video B, saat 4.3–6.3', 'Whoosh pendek + sparkle'),
+  ('0.0–2.0s', 'Hook', 'Botol diangkat dekat kamera, dibingkai emas.', '"PROMO 12.12 · Serum cerah, 2 bahan aktif · CHARMS Intelligence Serum (15ml)"', 'Video B, saat 4.3–6.3', 'Whoosh pendek + sparkle'),
   ('2.0–4.4s', 'Visual skincare', 'Ilustrasi 2 gelembung bahan aktif: 5% Sodium Ascorbyl Phosphate &amp; 2.5% Niacinamide.', '"Vitamin C + Niacinamide · Dua bahan aktif untuk kulit nampak lebih cerah. · Derivatif Vitamin C · Vitamin B3"', 'Ilustrasi (visual)', '2 pop ikut gelembung'),
   ('4.4–6.8s', 'Demo tekstur', 'Titisan serum jernih atas jari (klip tekstur dibingkai).', '"Tekstur jernih &amp; ringan · Serum · Berseri · Antioksidan"', 'Video A, saat 2.6–5.0', 'Bunyi titisan asal + 3 pop'),
-  ('6.8–8.4s', 'Offer + produk', 'Latar studio emas + poster 12.12 Sale (5% Vitamin C).', f'"PROMOSI 12.12 · Beli 2, percuma 1! · {OFF} · Intelligence Serum (15ml)"', 'Poster 12.12 Sale (Drive)', 'Whoosh + pop + ting'),
-  ('8.4–10.6s', 'CTA', 'Panel CTA + butang bakul kuning.', '"Dapatkan harga promosi 12.12 sekarang. · [Tekan bakul kuning sekarang] · Beli 2 serum · percuma Night Spa 5g"', 'Video B, saat 6.3–8.6', 'Pop + ting penutup'),
+  ('6.8–8.4s', 'Offer + produk', 'Latar studio emas + poster 12.12 Sale (5% Vitamin C).', f'"PROMO 12.12 · Beli 2, percuma 1! · {OFF} · Intelligence Serum 15ml"', 'Poster 12.12 Sale (Drive)', 'Whoosh + pop + ting'),
+  ('8.4–10.6s', 'CTA', 'Panel CTA + butang bakul kuning.', '"Dapatkan tawaran promo 12.12 sekarang. · [Tekan bakul kuning sekarang] · Beli 2 serum 15ml · percuma 1 unit Night Spa 5g"', 'Video B, saat 6.3–8.6', 'Pop + ting penutup'),
  ]),
  ('VIDEO 3/3', '"Beli 2, Percuma 1"', 'Sudut: <b>tawaran dahulu</b> · produk: <b>botol serum di tangan (latar dinding putih)</b> + <b>poster set Beli 2 + Night Spa</b> · <b>10.8 saat</b>', [
-  ('0.0–2.0s', 'Hook', 'Terus buka dengan tawaran + ikon hadiah atas klip botol.', '"PROMOSI 12.12 · Beli 2, percuma 1! · Hadiah: Advance Night Spa 5g"', 'Video B, saat 8.6–10.6', 'Whoosh + pop'),
-  ('2.0–4.0s', 'Product placement', 'Latar studio emas + poster 2 botol serum + 1 balang Night Spa (FREE).', f'"PROMOSI 12.12 · Serum + Night Spa · {OFF} · 2 × Intelligence Serum + 1 Night Spa 5g"', 'Poster Beli 2 (Drive)', 'Shimmer + pop'),
+  ('0.0–2.0s', 'Hook', 'Terus buka dengan tawaran + ikon hadiah atas klip botol.', '"PROMO 12.12 · Beli 2, percuma 1! · Beli 2 Serum 15ml, percuma 1 unit Advance Night Spa 5g"', 'Video B, saat 8.6–10.6', 'Whoosh + pop'),
+  ('2.0–4.0s', 'Product placement', 'Latar studio emas + poster 2 botol serum + 1 balang Night Spa (FREE).', f'"PROMO 12.12 · Serum + Night Spa · {OFF} · 2 × Serum 15ml + 1 unit Night Spa 5g"', 'Poster Beli 2 (Drive)', 'Shimmer + pop'),
   ('4.0–5.8s', 'Visual skincare', 'Ilustrasi perisai antioksidan: radikal bebas ditepis di atas lapisan kulit.', '"Penjagaan antioksidan · Bantu sokong daya tahan kulit. · Radikal bebas · KULIT"', 'Ilustrasi (visual)', 'Whoosh pendek + sparkle'),
   ('5.8–8.8s', 'Demo', 'Titisan serum terakhir + sapuan di jari (klip tekstur dibingkai).', '"Kulit nampak lebih berseri · 5% derivatif Vitamin C + 2.5% Niacinamide."', 'Video A, saat 5.0–8.0', 'Bunyi titisan asal + klik lembut'),
-  ('8.8–10.8s', 'CTA', 'Panel CTA + butang bakul kuning.', '"Beli 2, percuma 1 sempena 12.12. · [Tekan bakul kuning sekarang] · CHARMS Intelligence Serum"', 'Video B, saat 10.6–12.6', 'Pop + ting penutup'),
+  ('8.8–10.8s', 'CTA', 'Panel CTA + butang bakul kuning.', '"Promo 12.12: beli 2, percuma 1. · [Tekan bakul kuning sekarang] · Serum 15ml + 1 unit Night Spa 5g"', 'Video B, saat 10.6–12.6', 'Pop + ting penutup'),
  ]),
 ]
 
@@ -65,7 +65,7 @@ th{{background:#B8862B;color:#fff;text-align:left;padding:10px 12px}} td{{paddin
 .warn b{{color:#B0461A}}
 </style></head><body>
 <h1>Storyboard <span>Intelligence Serum</span> · 3 Video Conversion</h1>
-<div class="intro">CHARMS · 9:16 (1080×1920) · ±10 saat setiap video · Matlamat: <b>conversion</b> (Beli 2 Intelligence Serum, percuma 1 Advance Night Spa 5g → tekan bakul kuning) · Gaya DNA CHARMS sesi lepas: panel "kaca emas", Playfair + Inter, SFX lembut.<br>
+<div class="intro">CHARMS · 9:16 (1080×1920) · ±10 saat setiap video · Matlamat: <b>conversion</b> (Promo 12.12: beli 2 Serum 15ml, percuma 1 unit Advance Night Spa 5g → tekan bakul kuning) · Gaya DNA CHARMS sesi lepas: panel "kaca emas", Playfair + Inter, SFX lembut.<br>
 Struktur: Hook → Product placement → Visual skincare → Offer → CTA · Garis putus-putus hijau = safe zone TikTok/Reels · Kawasan merah = ruang kapsyen &amp; butang app (tiada teks/produk di sini) · Klip dibingkai emas supaya produk &amp; titisan sentiasa dalam safe zone.</div>
 {sections}
 <div class="bot"><div>
@@ -78,7 +78,7 @@ Struktur: Hook → Product placement → Visual skincare → Offer → CTA · Ga
 </table>
 <div class="box" style="margin-top:20px"><b>Kenapa ada visual studio:</b> footage asal hanya 21.2 saat (8.2s + 13.0s). Untuk 3 video × 10s tanpa ulang saat, setiap video guna ±6.5–7s footage + 2 babak studio (ilustrasi skincare &amp; gambar produk).<br>
 <b>Product placement:</b> setiap video guna bahagian botol yang berbeza (V1 latar orkid · V2 latar daun · V3 latar dinding putih) + gambar produk yang berbeza.<br>
-<b>Tawaran (dari poster anda):</b> Beli 2 Intelligence Serum, percuma 1 Advance Night Spa 5g · Promosi 12.12.</div>
+<b>Tawaran (disahkan anda):</b> PROMO 12.12 BELI 2 PERCUMA 1 · Beli 2 Serum 15ml, percuma Advance Night Spa 5g (1 unit).</div>
 </div><div>
 <h3>DNA CHARMS &amp; teknikal</h3>
 <div class="box"><b>Font:</b> Playfair Display (tajuk, italik emas) + Inter (ayat) · <b>Warna:</b> emas #D9A441 · krim #FFF7E8 · coklat #2A1A0C<br>
