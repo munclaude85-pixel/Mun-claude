@@ -1,165 +1,205 @@
-"""Storyboard frames for CHARMS Intelligence Serum, 3 conversion videos (~10 s each).
-Same 'Kaca emas' DNA as Hydra Fresh / Promo 12.12 (style + templates in _shared/style.py).
+"""Storyboard frames for CHARMS Intelligence Serum, 3 conversion videos (~10 s each) - design v2 "Editorial Luxe".
+No glass boxes: big editorial type straight on the picture, gold hairlines, letter-spaced labels.
+One colour theme per video, matching its cover: V1 champagne, V2 espresso, V3 crimson.
 Writes frames.html: one 1080x1920 frame per scene (final state of its animation)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, f'{HERE}/../_shared')
-import style as g
-g.SH = f'{HERE}/assets'
-CSS, T, STUDIO, K = g.CSS, g.T, g.STUDIO, g.K
-# Intelligence Serum font pair (different from Hydra Fresh / Promo 12.12): Cormorant Garamond (titles) + Montserrat (text).
-# Family aliases PF / PFI / InterV are kept so every template keeps working.
-CSS = (CSS.replace("url('assets/fonts/Playfair.ttf')", "url('assets/fonts/Cormorant.ttf')")
-          .replace("url('assets/fonts/PlayfairDisplay-Italic.ttf')", "url('assets/fonts/Cormorant-Italic.ttf')")
-          .replace("url('assets/fonts/Inter.ttf')", "url('assets/fonts/Montserrat.ttf')")
-       + "\n.h{font-size-adjust:0.5;font-weight:700;letter-spacing:.005em}.g{font-weight:700}.ln2{font-size-adjust:0.5}"
-       + "\n.s,.chip,.ib2,.tag,.pill,.k{letter-spacing:-.01em}")
-DROP, BAG = g.DROP, g.BAG
+sys.path.insert(0, HERE)
+from arts import BRIGHT_ART, SHIELD_ART
 
-SPARK = '<svg viewBox="0 0 64 64"><path d="M32 4l6 20 20 8-20 8-6 20-6-20-20-8 20-8z" fill="#E8C27A" stroke="#B8862B" stroke-width="3"/></svg>'
-SHIELD = '<svg viewBox="0 0 64 64"><path d="M32 6l20 8v16c0 14-9 23-20 28C21 53 12 44 12 30V14z" fill="#E8C27A" stroke="#B8862B" stroke-width="3"/><path d="M23 32l7 7 12-14" fill="none" stroke="#2A1A0C" stroke-width="4" stroke-linecap="round"/></svg>'
-ORANGE = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#F6B443" stroke="#B8862B" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="#FFD98A"/><g stroke="#F6B443" stroke-width="3"><path d="M32 15v34M15 32h34M20 20l24 24M44 20L20 44"/></g></svg>'
-GIFT = '<svg viewBox="0 0 64 64"><rect x="10" y="26" width="44" height="30" rx="3" fill="#E8C27A" stroke="#B8862B" stroke-width="3"/><rect x="6" y="18" width="52" height="10" rx="3" fill="#F6DC93" stroke="#B8862B" stroke-width="3"/><path d="M32 18v38" stroke="#B8862B" stroke-width="4"/><path d="M32 18c-6-10-18-10-16-2 1 4 10 3 16 2zM32 18c6-10 18-10 16-2-1 4-10 3-16 2z" fill="#F6DC93" stroke="#B8862B" stroke-width="3"/></svg>'
+BAG = '<svg viewBox="0 0 64 64"><path d="M8 24h48l-6 32H14z" fill="#FFD21F" stroke="#2A1A0C" stroke-width="3" stroke-linejoin="round"/><path d="M20 24l8-14M44 24l-8-14" fill="none" stroke="#2A1A0C" stroke-width="4" stroke-linecap="round"/><path d="M22 34v14M32 34v14M42 34v14" stroke="#2A1A0C" stroke-width="3" stroke-linecap="round"/></svg>'
+GIFT = '<svg viewBox="0 0 64 64"><rect x="10" y="26" width="44" height="30" rx="3" fill="#F6DC93" stroke="#B8862B" stroke-width="3"/><rect x="6" y="18" width="52" height="10" rx="3" fill="#FFF1C4" stroke="#B8862B" stroke-width="3"/><path d="M32 18v38" stroke="#B8862B" stroke-width="4"/><path d="M32 18c-6-10-18-10-16-2 1 4 10 3 16 2zM32 18c6-10 18-10 16-2-1 4-10 3-16 2z" fill="#FFF1C4" stroke="#B8862B" stroke-width="3"/></svg>'
+STAR = '<svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg>'
 
-# ---------- skincare illustrations (studio scenes) ----------
-BRIGHT_ART = """<svg viewBox="0 0 860 720" width="860" height="720"><defs>
-<radialGradient id="dull" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#C9B3A0"/><stop offset="1" stop-color="#9C8574"/></radialGradient>
-<radialGradient id="glo" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFE9D6"/><stop offset=".6" stop-color="#F3C9A6"/><stop offset="1" stop-color="#E2AC84"/></radialGradient>
-<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="rgba(255,230,160,.75)"/><stop offset="1" stop-color="rgba(255,230,160,0)"/></radialGradient></defs>
-<circle cx="640" cy="300" r="230" fill="url(#halo)"/>
-<circle cx="210" cy="300" r="165" fill="url(#dull)" stroke="#7E6A5C" stroke-width="5"/>
-<g fill="#7E6A5C" opacity=".55"><circle cx="160" cy="250" r="12"/><circle cx="250" cy="230" r="9"/><circle cx="210" cy="340" r="14"/><circle cx="270" cy="320" r="8"/><circle cx="140" cy="350" r="9"/></g>
-<circle cx="640" cy="300" r="165" fill="url(#glo)" stroke="#F0CC75" stroke-width="6"/>
-<ellipse cx="590" cy="230" rx="55" ry="30" fill="#fff" opacity=".55" transform="rotate(-25 590 230)"/>
-<g fill="#FFF1C4"><path d="M760 140l9 24 24 9-24 9-9 24-9-24-24-9 24-9z"/><path d="M800 380l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/><path d="M520 120l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g>
-<path d="M392 300h66" stroke="#F0CC75" stroke-width="10" stroke-linecap="round"/><path d="M450 276l30 24-30 24z" fill="#F0CC75"/>
-<path d="M425 210c-14 22-22 34-22 46a22 22 0 0 0 44 0c0-12-8-24-22-46z" fill="rgba(255,250,235,.95)" stroke="#D9A441" stroke-width="4"/>
-<g font-family="InterV,Arial" font-weight="800" font-size="38" text-anchor="middle">
-<rect x="85" y="510" width="250" height="66" rx="33" fill="rgba(255,250,240,.92)"/><text x="210" y="555" fill="#5A3C18">Kusam</text>
-<rect x="460" y="510" width="360" height="66" rx="33" fill="url(#glo)" stroke="#F0CC75" stroke-width="3"/><text x="640" y="555" fill="#2A1A0C">Nampak cerah</text></g></svg>"""
-
-ACTIVE_ART = """<svg viewBox="0 0 860 720" width="860" height="720"><defs>
-<radialGradient id="bub" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF6E4"/><stop offset=".7" stop-color="#F6DDB0"/><stop offset="1" stop-color="#E8BE72"/></radialGradient></defs>
-<g stroke="#F0CC75" stroke-width="5" fill="none" opacity=".9"><path d="M300 330 Q430 250 560 330"/></g>
-<circle cx="215" cy="330" r="190" fill="url(#bub)" stroke="#F0CC75" stroke-width="6"/>
-<circle cx="645" cy="330" r="190" fill="url(#bub)" stroke="#F0CC75" stroke-width="6"/>
-<g stroke="#C89A4A" stroke-width="4" fill="none" opacity=".55"><path d="M170 175l22-13 22 13v26l-22 13-22-13z"/><path d="M214 175l22-13 22 13v26l-22 13-22-13z"/><path d="M600 175l22-13 22 13v26l-22 13-22-13z"/><path d="M644 201l22 13v26l-22 13"/></g>
-<g font-family="PF,Georgia,serif" font-weight="700" text-anchor="middle" fill="#2A1A0C"><text x="215" y="330" font-size="110">5%</text><text x="645" y="330" font-size="104">2.5%</text></g>
-<g font-family="InterV,Arial" font-weight="800" text-anchor="middle" fill="#5A3C18" font-size="30"><text x="215" y="385">Sodium Ascorbyl</text><text x="215" y="422">Phosphate</text><text x="645" y="400">Niacinamide</text></g>
-<g font-family="InterV,Arial" font-weight="800" font-size="32" text-anchor="middle">
-<rect x="20" y="560" width="390" height="66" rx="33" style="fill:#F6DC93"/><text x="215" y="605" fill="#2A1A0C">Derivatif Vitamin C</text>
-<rect x="495" y="560" width="300" height="66" rx="33" style="fill:#F6DC93"/><text x="645" y="605" fill="#2A1A0C">Vitamin B3</text></g></svg>"""
-
-SHIELD_ART = """<svg viewBox="0 0 860 720" width="860" height="720"><defs>
-<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3CDB0"/><stop offset="1" stop-color="#D9A27E"/></linearGradient>
-<linearGradient id="dome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,236,180,.55)"/><stop offset="1" stop-color="rgba(240,200,120,.12)"/></linearGradient></defs>
-<path d="M90 520 Q430 40 770 520" fill="url(#dome)" stroke="#F0CC75" stroke-width="7"/>
-<g fill="#4A3A36" stroke="#2A1A0C" stroke-width="3"><circle cx="120" cy="170" r="26"/><circle cx="300" cy="90" r="22"/><circle cx="640" cy="110" r="24"/><circle cx="790" cy="260" r="22"/><circle cx="70" cy="380" r="20"/></g>
-<g stroke="#4A3A36" stroke-width="3" fill="#2A1A0C"><circle cx="120" cy="170" r="4"/><circle cx="300" cy="90" r="3"/><circle cx="640" cy="110" r="4"/></g>
-<g stroke="#FFE08A" stroke-width="6" stroke-linecap="round" fill="none"><path d="M160 210l40 40M160 250l40-40" opacity="0"/>
-<path d="M150 200 q40 30 60 70"/><path d="M320 120 q20 40 20 80"/><path d="M615 140 q-20 40 -30 80"/><path d="M760 280 q-40 30 -50 90"/></g>
-<g fill="#FFF1C4"><path d="M430 250l10 26 26 10-26 10-10 26-10-26-26-10 26-10z"/><path d="M330 380l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M540 370l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/></g>
-<rect x="60" y="520" width="740" height="130" rx="26" fill="url(#sk)"/>
-<path d="M60 565 Q245 545 430 565 T800 565" fill="none" stroke="#C88E6A" stroke-width="4" opacity=".6"/>
-<g font-family="InterV,Arial" font-weight="800" font-size="32" text-anchor="middle">
-<rect x="535" y="20" width="300" height="58" rx="29" fill="#FFF7E8"/><text x="685" y="60" fill="#2A1A0C">Radikal bebas</text>
-<text x="430" y="610" fill="#5A3C18" font-size="34">KULIT</text></g></svg>"""
+CSS = """@font-face{font-family:'CG';src:url('assets/fonts/Cormorant.ttf');font-weight:300 700}
+@font-face{font-family:'CGI';src:url('assets/fonts/Cormorant-Italic.ttf');font-style:italic;font-weight:300 700}
+@font-face{font-family:'MO';src:url('assets/fonts/Montserrat.ttf');font-weight:100 900}
+#root{position:absolute;inset:0;font-family:'MO',sans-serif;overflow:hidden}
+.t{position:absolute}
+.champ{--ink:#33200C;--gold:#A8701C;--body:#5A3C18;--line:#B8862B}
+.esp{--ink:#FFF7E8;--gold:#E8C27A;--body:#F3E3C3;--line:#E8C27A}
+.crim{--ink:#FFFFFF;--gold:#F6D27A;--body:#FFE9D0;--line:#F6D27A}
+.bg-champ{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#FFF9EE 0%,#F6E6C8 55%,#E9CFA0 100%)}
+.bg-esp{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,#7A5426 0%,#3A2410 48%,#140B04 100%)}
+.bg-crim{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#B3203A 0%,#7A0F22 52%,#3E0611 100%)}
+.rays{position:absolute;left:-420px;top:-260px;width:1920px;height:1920px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,225,160,.08) 0 5deg,rgba(255,225,160,0) 5deg 15deg)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.5) 0%,rgba(255,226,150,0) 70%)}
+.kick{font-weight:700;font-size:25px;letter-spacing:.36em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:20px;white-space:nowrap}
+.kick:before{content:"";width:64px;height:2px;background:var(--line);display:block}
+.kick.c{justify-content:center}.kick.c:after{content:"";width:64px;height:2px;background:var(--line);display:block}
+.hl{font-family:'CG';font-weight:600;line-height:.94;color:var(--ink);letter-spacing:-.005em}
+.hl i{font-family:'CGI';font-weight:600;color:var(--gold)}
+.esp .hl i,.crim .hl i{background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.body{font-weight:500;font-size:33px;line-height:1.35;color:var(--body)}
+.body b{font-weight:700;color:var(--ink)}
+.tags{font-weight:700;font-size:24px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.tags span{margin:0 14px}
+.lab{font-weight:600;font-size:27px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;white-space:nowrap}
+.lab:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--line);box-shadow:0 0 0 6px rgba(232,194,122,.25)}
+.rule{height:2px;background:linear-gradient(90deg,var(--line),rgba(0,0,0,0))}
+.num{font-family:'CG';font-weight:700;line-height:.8;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 50%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.photo{border-radius:26px;box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 0 1.5px rgba(240,205,130,.75);overflow:hidden}
+.photo img{width:100%;display:block}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:20px 44px 20px 28px;border-radius:70px;background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);color:#2A1A0C;font-weight:800;font-size:36px;box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8);white-space:nowrap}
+.btn svg{width:56px;height:56px}
+.spk{position:absolute;width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(255,236,190,.9))}
+.sweep{position:absolute;top:-300px;left:-700px;width:420px;height:2600px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,244,214,0),rgba(255,244,214,.38),rgba(255,244,214,0))}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrimT{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(20,12,4,.72) 0%,rgba(20,12,4,.35) 55%,rgba(20,12,4,0) 100%)}
+.big{font-weight:900;line-height:.86;letter-spacing:-.02em;text-align:center}
+.big .a{display:block;font-size:230px;color:#fff;text-shadow:0 10px 30px rgba(0,0,0,.35)}
+.big .b{display:block;font-size:128px;white-space:nowrap;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+"""
 
 
-def prod(sid, y, sub, chips):
-    ch = ''.join(f'<span class="chip">{c}</span>' for c in chips)
-    return (f'<div class="p" style="top:{y}px">{K(sid, "CHARMS")}'
-            f'<div class="h" style="font-size:76px">Intelligence <span class="g">Serum</span></div>'
-            f'<div class="s" style="margin-top:8px;font-size:31px">{sub}</div><div class="chips">{ch}</div></div>')
+def sparks(pts):
+    return ''.join(f'<div class="spk" style="left:{x}px;top:{y}px;transform:scale({s})">{STAR}</div>' for x, y, s in pts)
 
 
-def studio_art(y, title, sub, art, kick=None):
-    k = f'<div class="k">{kick}</div><br>' if kick else ''
-    return (STUDIO + f'<div class="p" style="top:{y}px">{k}<div class="h" style="font-size:64px">{title}</div><div class="s">{sub}</div></div>'
-            f'<div class="art" style="position:absolute;left:110px;top:{y + 400}px;width:860px;height:720px">{art}</div>')
+OFFER = 'Beli 2 Intelligence Serum 15ml,<br>percuma <b>1 unit Advance Night Spa 5g</b>.'
+H_OF = {'offer_beli2.jpg': 377 / 720, 'sale_vitc.jpg': 645 / 720}
 
 
-def offer(y, title, sub, img, w, tag, rot=-2):
-    return (STUDIO + f'<div class="p" style="top:{y}px"><div class="k">PROMO 12.12</div><br><div class="h" style="font-size:66px">{title}</div><div class="s">{sub}</div></div>'
-            f'<div class="card" style="left:{540 - w // 2}px;top:{y + 420}px;width:{w}px;transform:rotate({rot}deg)"><img src="assets/img/{img}"></div>'
-            f'<div class="tag" data-y="tag" style="left:50%;top:TAGY;transform:translateX(-50%);font-size:32px;padding:14px 32px">{tag}</div>')
+def tagline(items, left=66, top=0, extra=''):
+    inner = '·'.join(f'<span{" style=\"margin-left:0\"" if k == 0 and not extra else ""}>{x}</span>' for k, x in enumerate(items))
+    return f'<div class="t tags" style="left:{left}px;top:{top}px;{extra}">{inner}</div>'
 
 
-def cta_poster(line):
-    """Bottle-in-hand clip as full-bleed background; Beli 2 Percuma 1 poster overlaid in the centre + checkout button."""
-    return (f'<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(20,12,4,.38),rgba(20,12,4,.12) 70%)"></div>'
-            f'<div class="card" style="left:140px;top:660px;width:800px;transform:rotate(-1.5deg)"><img src="assets/img/offer_beli2.jpg"></div>'
-            f'<div style="position:absolute;left:60px;width:900px;top:1110px;text-align:center"><div class="pill" style="margin-top:0">{BAG}Checkout di bakul kuning</div></div>')
+def footage_text(kick, hl, body, lab, tags=None, y=860):
+    """Clip A full-bleed (cream macro): dark type in the empty cream band, left-aligned, no box."""
+    tg = tagline(tags, 66, y + 360) if tags else ''
+    return (f'<div class="t kick" style="left:66px;top:{y}px">{kick}</div>'
+            f'<div class="t hl" style="left:62px;top:{y + 48}px;width:720px;font-size:104px">{hl}</div>'
+            f'<div class="t body" style="left:66px;top:{y + 260}px;width:540px;font-size:31px">{body}</div>{tg}'
+            f'<div class="t lab" style="left:66px;top:{y + (410 if tags else 330)}px">{lab}</div>')
 
 
-def cta(y, l1, l2, line):
-    return (f'<div class="p" style="top:{y}px;padding:26px 30px 28px"><div class="h" style="font-size:48px">{l1}<br><span class="g" style="font-size:54px">{l2}</span></div>'
-            f'<div class="pill">{BAG}Checkout di bakul kuning</div><div class="ln2">{line}</div></div>')
+def product_hero(img, kick, hl, body, tags, pos='50% 50%'):
+    """Real product photo full-bleed, slow push-in + light sweep + sparkles, type on a top scrim."""
+    return (f'<div class="bg-esp"></div><div class="kb" style="position:absolute;left:0;top:560px;width:1080px;height:1440px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 220px)"><img class="full" src="assets/img/{img}" style="object-position:{pos}"></div>'
+            f'<div class="sweep"></div>'
+            + sparks([(820, 980, .9), (150, 1240, .7), (900, 1400, .6)]) +
+            f'<div class="t kick" style="left:66px;top:200px">{kick}</div>'
+            f'<div class="t hl" style="left:62px;top:250px;width:880px;font-size:124px">{hl}</div>'
+            f'<div class="t body" style="left:66px;top:390px;width:880px">{body}</div>'
+            + tagline(tags, 66, 456))
 
 
-def offerpanel(y, title, sub):
-    return (f'<div class="p" style="top:{y}px"><div class="k">PROMO 12.12</div><br>'
-            f'<div style="display:flex;align-items:center;justify-content:center;gap:22px"><div class="gift" style="width:100px;height:100px">{GIFT}</div>'
-            f'<div class="h" style="font-size:68px;text-align:left">{title}</div></div><div class="s">{sub}</div></div>')
+def art_scene(theme, kick, hl, body, art):
+    lbl = {'champ': '#5A3C18', 'esp': '#FFF1D0', 'crim': '#FFF1D0'}[theme]
+    return (f'<div class="bg-{theme}"></div><div class="glow" style="left:90px;top:520px;width:900px;height:900px"></div>'
+            f'<div class="t kick c" style="left:60px;width:900px;top:210px">{kick}</div>'
+            f'<div class="t hl" style="left:60px;width:900px;top:262px;text-align:center;font-size:110px">{hl}</div>'
+            f'<div class="t body" style="left:110px;width:800px;top:500px;text-align:center">{body}</div>'
+            f'<div class="art" style="position:absolute;left:110px;top:640px;width:860px;height:720px">{art.replace("LBL", lbl)}</div>')
 
 
-Y = 190
-OFFER_LINE = 'Beli 2 Intelligence Serum 15ml,<br><b>percuma 1 unit Advance Night Spa 5g</b>.'
-# (frame id, footage still or None, layout 'sq' = square clip A framed | 'tall' = clip B framed | None = studio, body html)
+def numbers_scene():
+    """Espresso editorial: two huge numerals, gold rules, no bubbles or boxes."""
+    return ('<div class="bg-esp"></div><div class="glow" style="left:300px;top:300px;width:1000px;height:1000px"></div>'
+            '<div class="t kick" style="left:66px;top:200px">Dua bahan aktif</div>'
+            '<div class="t n1" style="inset:0"><div class="t num" style="left:64px;top:270px;font-size:330px">5%</div>'
+            '<div class="t tags" style="left:70px;top:560px">Sodium Ascorbyl Phosphate</div>'
+            '<div class="t hl" style="left:66px;top:604px;font-size:72px"><i>Derivatif Vitamin C</i></div></div>'
+            '<div class="t rule" style="left:66px;top:730px;width:820px"></div>'
+            '<div class="t n2" style="inset:0"><div class="t num" style="left:64px;top:790px;font-size:330px">2.5%</div>'
+            '<div class="t tags" style="left:70px;top:1080px">Niacinamide</div>'
+            '<div class="t hl" style="left:66px;top:1124px;font-size:72px"><i>Vitamin B3</i></div></div>'
+            '<div class="t body" style="left:66px;top:1270px;width:820px">Untuk kulit <b>nampak lebih cerah</b>.</div>')
+
+
+def offer_cta(theme, hl, img, w, note, top=600):
+    """Offer + checkout end card: big headline, real offer poster floating, yellow-basket button."""
+    rays = '<div class="rays"></div>' if theme != 'champ' else ''
+    h = round(w * H_OF[img])
+    return (f'<div class="bg-{theme}"></div>{rays}<div class="glow" style="left:40px;top:{top - 200}px;width:1000px;height:1000px"></div>'
+            f'<div class="t kick c" style="left:60px;width:900px;top:200px">Promo 12.12</div>'
+            f'<div class="t hl" style="left:60px;width:900px;top:250px;text-align:center;font-size:128px">{hl}</div>'
+            f'<div class="t body" style="left:90px;width:840px;top:{top - 150}px;text-align:center;font-size:31px">{OFFER}</div>'
+            f'<div class="t photo kbp" style="left:{540 - w // 2}px;top:{top}px;width:{w}px"><img src="assets/img/{img}"></div>'
+            + sparks([(110, top - 30, .8), (900, top + h - 40, .9), (930, top + 20, .6)]) +
+            f'<div class="t cta" style="left:60px;width:900px;top:{top + h + 50}px;text-align:center"><div class="btn">{BAG}Checkout di bakul kuning</div></div>'
+            f'<div class="t tags" style="left:60px;width:900px;top:{top + h + 170}px;text-align:center;font-size:21px;letter-spacing:.16em">{note}</div>')
+
+
+def kinetic():
+    return ('<div class="bg-crim"></div><div class="rays"></div><div class="glow" style="left:40px;top:300px;width:1000px;height:1000px"></div>'
+            '<div class="t kick c" style="left:60px;width:900px;top:300px">Promo 12.12</div>'
+            '<div class="t big" style="left:60px;width:900px;top:380px"><span class="a">BELI 2</span><span class="b">PERCUMA 1</span></div>'
+            f'<div class="t gift" style="left:440px;top:800px;width:200px;height:200px">{GIFT}</div>'
+            '<div class="t body" style="left:90px;width:840px;top:1050px;text-align:center">Beli 2 <b>Intelligence Serum 15ml</b>,<br>percuma <b>1 unit Advance Night Spa 5g</b>.</div>'
+            + sparks([(140, 420, .9), (880, 760, 1.0), (170, 960, .7), (860, 1240, .6)]))
+
+
+def poster_show(theme, kick, hl, img, w, tags, top=560):
+    h = round(w * H_OF[img])
+    return (f'<div class="bg-{theme}"></div><div class="rays"></div><div class="glow" style="left:40px;top:{top - 250}px;width:1000px;height:1000px"></div>'
+            f'<div class="t kick c" style="left:60px;width:900px;top:200px">{kick}</div>'
+            f'<div class="t hl" style="left:60px;width:900px;top:250px;text-align:center;font-size:120px">{hl}</div>'
+            f'<div class="t photo kbp" style="left:{540 - w // 2}px;top:{top}px;width:{w}px"><img src="assets/img/{img}"></div>'
+            + sparks([(110, top - 40, .8), (920, top + h - 30, .9)]) +
+            tagline(tags, 60, top + h + 60, 'width:900px;text-align:center') +
+            f'<div class="t body" style="left:90px;width:840px;top:{top + h + 120}px;text-align:center">{OFFER}</div>')
+
+
+def sale_hero():
+    return ('<div class="bg-esp"></div><div class="rays"></div><div class="glow" style="left:40px;top:500px;width:1000px;height:1000px"></div>'
+            '<div class="t kick c" style="left:60px;width:900px;top:200px">CHARMS Intelligence Serum</div>'
+            '<div class="t hl" style="left:60px;width:900px;top:250px;text-align:center;font-size:118px">Serum cerah,<br><i>2 bahan aktif</i></div>'
+            '<div class="t photo kbp" style="left:130px;top:540px;width:820px"><img src="assets/img/sale_vitc.jpg"></div>'
+            + sparks([(90, 520, .8), (930, 1300, .9), (950, 600, .6)]) +
+            '<div class="t tags" style="left:60px;width:900px;top:1380px;text-align:center">Serum 15ml · Promo 12.12</div>')
+
+
+def cta_end():
+    return ('<div class="bg-crim"></div><div class="rays"></div><div class="glow" style="left:40px;top:400px;width:1000px;height:1000px"></div>'
+            '<div class="t kick c" style="left:60px;width:900px;top:330px">Promo 12.12</div>'
+            '<div class="t hl" style="left:60px;width:900px;top:390px;text-align:center;font-size:132px">Jangan<br><i>terlepas!</i></div>'
+            f'<div class="t body" style="left:90px;width:840px;top:700px;text-align:center">{OFFER}</div>'
+            f'<div class="t cta" style="left:60px;width:900px;top:900px;text-align:center"><div class="btn" style="font-size:42px;padding:26px 54px 26px 34px">{BAG}Checkout di bakul kuning</div></div>'
+            f'<div class="t gift" style="left:470px;top:1110px;width:140px;height:140px">{GIFT}</div>'
+            + sparks([(150, 360, .9), (880, 620, .8), (160, 1080, .7), (860, 1250, .9)]))
+
+
+# (frame id, clip A still or None, theme, body html)
 V = {
  1: [
-  ('v1f1', 'sq', T['hook']('v1f1', 'top', Y, title='Kulit nampak <span class="g">kusam?</span>', sub='Cuba serum <b>5% derivatif Vitamin C</b> ini.', fs=64, kick='CHARMS INTELLIGENCE SERUM')[0]),
-  ('v1f2', 'tall', prod('v1f2', Y, '5% Derivatif Vitamin C · <b>2.5% Niacinamide</b>', ('Cerah', 'Antioksidan', 'Daya tahan'))),
-  ('v1f3', None, studio_art(Y, 'Bantu kulit <span class="g">nampak lebih cerah</span>', 'Dengan penjagaan antioksidan setiap hari.', BRIGHT_ART)),
-  ('v1f4', None, offer(Y, 'Beli 2, <span class="g">percuma 1!</span>', OFFER_LINE, 'flatlay.jpg', 470, 'Percuma 1 unit Advance Night Spa 5g', rot=-3)),
-  ('v1f5', 'full', cta_poster('Beli 2 Serum 15ml, percuma 1 unit Night Spa 5g')),
+  ('v1f1', 'A', 'champ', footage_text('Intelligence Serum', 'Kulit nampak<br><i>kusam?</i>', 'Cuba <b>serum 5% Vitamin C</b> ini.', 'Anti-penuaan')),
+  ('v1f2', None, 'esp', product_hero('flatlay.jpg', 'CHARMS', 'Intelligence <i>Serum</i>', '5% Derivatif Vitamin C · <b>2.5% Niacinamide</b>', ('Cerah', 'Antioksidan', 'Daya tahan'), '40% 50%')),
+  ('v1f3', None, 'champ', art_scene('champ', 'Hasil', 'Bantu kulit nampak<br><i>lebih cerah</i>', 'Dengan penjagaan antioksidan setiap hari.', BRIGHT_ART)),
+  ('v1f4', None, 'champ', offer_cta('champ', 'Beli 2, <i>percuma 1!</i>', 'offer_beli2.jpg', 840, 'Intelligence Serum 15ml + Advance Night Spa 5g')),
  ],
  2: [
-  ('v2f1', 'tall', T['hook']('v2f1', 'top', Y, title='Serum cerah<br><span class="g">2 bahan aktif</span>', sub='CHARMS Intelligence Serum <b>(15ml)</b>', fs=60, kick='PROMO 12.12')[0]),
-  ('v2f2', None, studio_art(Y, 'Vitamin C<br><span class="g">+ Niacinamide</span>', 'Dua bahan aktif untuk kulit nampak lebih cerah.', ACTIVE_ART)),
-  ('v2f3', 'sq', T['text']('v2f3', 'top', Y, title='Tekstur<br><span class="g">jernih &amp; ringan</span>', sub='', icons=[(DROP, 'Serum'), (SPARK, 'Berseri'), (SHIELD, 'Antioksidan')], fs=58)[0]),
-  ('v2f4', None, offer(Y, 'Beli 2, <span class="g">percuma 1!</span>', OFFER_LINE, 'sale_vitc.jpg', 700, 'Intelligence Serum 15ml', rot=2)),
-  ('v2f5', 'full', cta_poster('Promo 12.12 · beli 2 percuma 1')),
+  ('v2f1', None, 'esp', sale_hero()),
+  ('v2f2', None, 'esp', numbers_scene()),
+  ('v2f3', 'A', 'champ', footage_text('Tekstur', 'Jernih &amp;<br><i>ringan</i>', 'Dengan penjagaan antioksidan.', 'Hidrasi tinggi', ('Serum', 'Berseri', 'Antioksidan'))),
+  ('v2f4', None, 'esp', offer_cta('esp', 'Beli 2, <i>percuma 1!</i>', 'offer_beli2.jpg', 840, 'Intelligence Serum 15ml + Advance Night Spa 5g')),
  ],
  3: [
-  ('v3f1', 'tall', offerpanel(Y, 'Beli 2,<br><span class="g">percuma 1!</span>', 'Beli 2 Serum 15ml,<br>percuma <b>1 unit Advance Night Spa 5g</b>')),
-  ('v3f2', None, offer(Y, 'Serum + <span class="g">Night Spa</span>', OFFER_LINE, 'offer_beli2.jpg', 800, '2 × Serum 15ml + 1 unit Night Spa 5g', rot=-1.5)),
-  ('v3f3', None, studio_art(Y, 'Penjagaan <span class="g">antioksidan</span>', 'Bantu sokong daya tahan kulit.', SHIELD_ART)),
-  ('v3f4', 'sq', T['text']('v3f4', 'top', Y, title='Kulit nampak<br><span class="g">lebih berseri</span>', sub='5% derivatif Vitamin C + 2.5% Niacinamide.', fs=58)[0]),
-  ('v3f5', 'full', cta_poster('Serum 15ml + 1 unit Night Spa 5g')),
+  ('v3f1', None, 'crim', kinetic()),
+  ('v3f2', None, 'crim', poster_show('crim', 'Set promo', 'Serum + <i>Night Spa</i>', 'offer_beli2.jpg', 840, ('2 × Serum 15ml', '1 unit Night Spa 5g'))),
+  ('v3f3', None, 'crim', art_scene('crim', 'Perlindungan', 'Penjagaan<br><i>antioksidan</i>', 'Bantu sokong daya tahan kulit.', SHIELD_ART)),
+  ('v3f4', 'A', 'champ', footage_text('Glow', 'Kulit nampak<br><i>lebih berseri</i>', '5% Vitamin C + 2.5% Niacinamide', 'Bahan berprestasi tinggi', y=830)),
+  ('v3f5', None, 'crim', cta_end()),
  ],
 }
-TAGY = {'v1f4': 1275, 'v2f4': 1275, 'v3f2': 1100}
+STILL = {'v1f1': 1.6, 'v2f3': 3.8, 'v3f4': 5.8}   # clip A moment shown in the storyboard
+A_CROP_X = 300   # full-bleed crop of the 848x848 macro clip (scaled to 1920x1920)
 
-frames = []
-for v, scenes in V.items():
-    for fid, lay, body in scenes:
-        if lay == 'sq':
-            bgh = (f'<img class="bg" src="assets/{fid}.jpg" style="filter:blur(30px) brightness(.62);transform:scale(1.25)">'
-                   f'<img class="inset sq" src="assets/{fid}.jpg">')
-        elif lay == 'full':  # sharp full-bleed clip; poster overlaid in the centre
-            bgh = f'<img class="bg" src="assets/{fid}.jpg" >'
-        elif lay in ('tall', 'small'):
-            bgh = (f'<img class="bg" src="assets/{fid}.jpg" style="filter:blur(30px) brightness(.62);transform:scale(1.15)">'
-                   f'<img class="inset {lay}" src="assets/{fid}.jpg">')
-        else:
-            bgh = ''
-        body = body.replace('TAGY', f'{TAGY.get(fid, 1440)}px')
-        frames.append(f'<div class="f" id="{fid}">{bgh}<div id="root">{body}</div><div class="sz"></div></div>')
-
-html = f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
+if __name__ == '__main__':
+    frames = []
+    for v, scenes in V.items():
+        for fid, foot, theme, body in scenes:
+            bgh = f'<img class="full" src="assets/{fid}.jpg">' if foot else ''
+            frames.append(f'<div class="f" id="{fid}">{bgh}<div id="root" class="{theme}">{body}</div><div class="sz"></div></div>')
+    html = f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
 body{{margin:0;background:#222}}
 .f{{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;margin-bottom:20px}}
-.f .bg{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
-.p{{box-sizing:border-box;left:96px;width:816px}}
-.inset{{position:absolute;object-fit:cover;border:5px solid #E8C27A;box-shadow:0 24px 60px rgba(0,0,0,.5);box-sizing:border-box}}
-.inset.tall{{left:250px;top:470px;width:580px;height:1031px;border-radius:30px}}
-.inset.small{{left:305px;top:790px;width:420px;height:747px;border-radius:28px}}
-.inset.sq{{left:100px;top:620px;width:860px;height:860px;border-radius:34px}}
+.f > .full{{position:absolute;inset:0}}
 .sz{{display:none;position:absolute;left:60px;top:150px;width:900px;height:1390px;border:6px dashed #36E0C8;box-sizing:border-box;pointer-events:none}}
 body.guide .sz{{display:block}}
 body.guide .f::after{{content:"";position:absolute;left:0;right:0;bottom:0;height:380px;background:rgba(220,40,40,.28)}}
 body.guide .f::before{{content:"";position:absolute;right:0;top:0;width:120px;height:100%;background:rgba(220,40,40,.18);z-index:5}}
 </style></head><body>{"".join(frames)}</body></html>'''
-open(f'{HERE}/frames.html', 'w').write(html)
-print(len(frames), 'frames')
+    open(f'{HERE}/frames.html', 'w').write(html)
+    print(len(frames), 'frames')
