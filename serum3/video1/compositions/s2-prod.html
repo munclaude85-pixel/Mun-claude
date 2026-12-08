@@ -34,20 +34,26 @@
 .spk{position:absolute;width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(255,236,190,.9))}
 .sweep{position:absolute;top:-300px;left:-700px;width:420px;height:2600px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,244,214,0),rgba(255,244,214,.38),rgba(255,244,214,0))}
 .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrimL{position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,15,5,.8) 0%,rgba(26,15,5,.55) 55%,rgba(26,15,5,.15) 100%)}
 .scrimT{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(20,12,4,.72) 0%,rgba(20,12,4,.35) 55%,rgba(20,12,4,0) 100%)}
 .promo .pk{font-weight:700;font-size:25px;letter-spacing:.36em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
 .promo .ph{font-family:'CG';font-weight:700;line-height:.9;color:var(--ink);white-space:nowrap;margin-top:10px}
 .promo .ph i{font-family:'CGI';font-weight:700;color:var(--gold)}
 .esp .promo .ph i,.crim .promo .ph i{background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ps{font-weight:800;font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:14px;margin-top:18px}
-.ps:before{content:"";width:12px;height:12px;border-radius:50%;background:#FE2C55;box-shadow:0 0 0 6px rgba(254,44,85,.25)}
+.ps:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(232,194,122,.25)}
 .big{font-weight:900;line-height:.86;letter-spacing:-.02em;text-align:center}
 .big .a{display:block;font-size:230px;color:#fff;text-shadow:0 10px 30px rgba(0,0,0,.35)}
 .big .b{display:block;font-size:128px;white-space:nowrap;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+/* client choice (Dec 2026): headlines in Montserrat ExtraBold instead of Cormorant serif */
+@font-face{font-family:'HL';src:url('assets/fonts/Montserrat.ttf');font-weight:100 900;size-adjust:80%}
+.hl,.hl i,.promo .ph,.promo .ph i,.num{font-family:'HL',sans-serif!important;font-weight:800!important;font-style:normal!important;letter-spacing:-.02em}
+.hl,.promo .ph{line-height:1.02}
+.num{font-size-adjust:none}
 
 </style>
 <div id="root" data-composition-id="s2-prod" data-width="1080" data-height="1920" data-duration="2.4">
-<div id="Ss2" class="esp" style="position:absolute;inset:0"><div class="bg-esp"></div><div class="kb" style="position:absolute;left:0;top:560px;width:1080px;height:1440px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 220px)"><img class="full" src="assets/img/flatlay.jpg" style="object-position:40% 50%"></div><div class="sweep"></div><div class="spk" style="left:820px;top:980px;transform:scale(0.9)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="spk" style="left:150px;top:1240px;transform:scale(0.7)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="spk" style="left:900px;top:1400px;transform:scale(0.6)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="t kick" style="left:66px;top:200px">CHARMS</div><div class="t hl" style="left:62px;top:250px;width:880px;font-size:124px">Intelligence <i>Serum</i></div><div class="t body" style="left:66px;top:390px;width:880px">5% Derivatif Vitamin C · <b>2.5% Niacinamide</b></div><div class="t tags" style="left:66px;top:456px;"><span style="margin-left:0">Cerah</span>·<span>Antioksidan</span>·<span>Daya tahan</span></div></div>
+<div id="Ss2" class="esp" style="position:absolute;inset:0"><div class="bg-esp"></div><div class="kb" style="position:absolute;left:0;top:560px;width:1080px;height:1440px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 220px)"><img class="full" src="assets/img/flatlay.jpg" style="object-position:40% 50%"></div><div class="sweep"></div><div class="spk" style="left:820px;top:980px;transform:scale(0.9)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="spk" style="left:150px;top:1240px;transform:scale(0.7)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="spk" style="left:900px;top:1400px;transform:scale(0.6)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="t kick" style="left:66px;top:200px">CHARMS</div><div class="t hl" style="left:62px;top:250px;width:880px;font-size:104px">Intelligence <i>Serum</i></div><div class="t body" style="left:66px;top:390px;width:880px">5% Derivatif Vitamin C · <b>2.5% Niacinamide</b></div><div class="t tags" style="left:66px;top:456px;"><span style="margin-left:0">Cerah</span>·<span>Antioksidan</span>·<span>Daya tahan</span></div></div>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });

@@ -34,20 +34,26 @@
 .spk{position:absolute;width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(255,236,190,.9))}
 .sweep{position:absolute;top:-300px;left:-700px;width:420px;height:2600px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,244,214,0),rgba(255,244,214,.38),rgba(255,244,214,0))}
 .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrimL{position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,15,5,.8) 0%,rgba(26,15,5,.55) 55%,rgba(26,15,5,.15) 100%)}
 .scrimT{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(20,12,4,.72) 0%,rgba(20,12,4,.35) 55%,rgba(20,12,4,0) 100%)}
 .promo .pk{font-weight:700;font-size:25px;letter-spacing:.36em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
 .promo .ph{font-family:'CG';font-weight:700;line-height:.9;color:var(--ink);white-space:nowrap;margin-top:10px}
 .promo .ph i{font-family:'CGI';font-weight:700;color:var(--gold)}
 .esp .promo .ph i,.crim .promo .ph i{background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ps{font-weight:800;font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:14px;margin-top:18px}
-.ps:before{content:"";width:12px;height:12px;border-radius:50%;background:#FE2C55;box-shadow:0 0 0 6px rgba(254,44,85,.25)}
+.ps:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(232,194,122,.25)}
 .big{font-weight:900;line-height:.86;letter-spacing:-.02em;text-align:center}
 .big .a{display:block;font-size:230px;color:#fff;text-shadow:0 10px 30px rgba(0,0,0,.35)}
 .big .b{display:block;font-size:128px;white-space:nowrap;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+/* client choice (Dec 2026): headlines in Montserrat ExtraBold instead of Cormorant serif */
+@font-face{font-family:'HL';src:url('assets/fonts/Montserrat.ttf');font-weight:100 900;size-adjust:80%}
+.hl,.hl i,.promo .ph,.promo .ph i,.num{font-family:'HL',sans-serif!important;font-weight:800!important;font-style:normal!important;letter-spacing:-.02em}
+.hl,.promo .ph{line-height:1.02}
+.num{font-size-adjust:none}
 
 </style>
 <div id="root" data-composition-id="s2-poster" data-width="1080" data-height="1920" data-duration="2.0">
-<div id="Ss2" class="crim" style="position:absolute;inset:0"><div class="bg-crim"></div><div class="rays"></div><div class="glow" style="left:40px;top:310px;width:1000px;height:1000px"></div><div class="t kick c" style="left:60px;width:900px;top:200px">Set promo</div><div class="t hl" style="left:60px;width:900px;top:250px;text-align:center;font-size:120px">Serum + <i>Night Spa</i></div><div class="t photo kbp" style="left:120px;top:560px;width:840px"><img src="assets/img/offer_beli2.jpg"></div><div class="spk" style="left:110px;top:520px;transform:scale(0.8)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="spk" style="left:920px;top:970px;transform:scale(0.9)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="t tags" style="left:60px;top:1060px;width:900px;text-align:center"><span>2 × Serum 15ml</span>·<span>1 unit Night Spa 5g</span></div><div class="t body" style="left:90px;width:840px;top:1120px;text-align:center">Beli 2 Intelligence Serum 15ml,<br>percuma <b>1 unit Advance Night Spa 5g</b>.</div></div>
+<div id="Ss2" class="crim" style="position:absolute;inset:0"><div class="bg-crim"></div><div class="rays"></div><div class="glow" style="left:40px;top:310px;width:1000px;height:1000px"></div><div class="t kick c" style="left:60px;width:900px;top:200px">Set promo</div><div class="t hl" style="left:60px;width:900px;top:250px;text-align:center;font-size:100px;white-space:nowrap">Serum + <i>Night Spa</i></div><div class="t photo kbp" style="left:120px;top:560px;width:840px"><img src="assets/img/offer_beli2.jpg"></div><div class="spk" style="left:110px;top:520px;transform:scale(0.8)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="spk" style="left:920px;top:970px;transform:scale(0.9)"><svg viewBox="0 0 64 64"><path d="M32 2l5 25 25 5-25 5-5 25-5-25-25-5 25-5z" fill="#FFF1C4"/></svg></div><div class="t tags" style="left:60px;top:1060px;width:900px;text-align:center"><span>2 × Serum 15ml</span>·<span>1 unit Night Spa 5g</span></div><div class="t body" style="left:90px;width:840px;top:1120px;text-align:center">Beli 2 Intelligence Serum 15ml,<br>percuma <b>1 unit Advance Night Spa 5g</b>.</div></div>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });

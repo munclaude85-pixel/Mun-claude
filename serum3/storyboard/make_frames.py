@@ -1,6 +1,6 @@
 """Storyboard frames for CHARMS Intelligence Serum, 3 conversion videos (~10 s each) - design v2 "Editorial Luxe".
 No glass boxes: big editorial type straight on the picture, gold hairlines, letter-spaced labels.
-One colour theme per video, matching its cover: V1 champagne, V2 espresso, V3 crimson.
+Client rule: all on-screen text is gold + white only (no dark/black, red or blue text). V1/V2 espresso, V3 crimson; footage scenes get a dark scrim.
 Writes frames.html: one 1080x1920 frame per scene (final state of its animation)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -45,16 +45,22 @@ CSS = """@font-face{font-family:'CG';src:url('assets/fonts/Cormorant.ttf');font-
 .spk{position:absolute;width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(255,236,190,.9))}
 .sweep{position:absolute;top:-300px;left:-700px;width:420px;height:2600px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,244,214,0),rgba(255,244,214,.38),rgba(255,244,214,0))}
 .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrimL{position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,15,5,.8) 0%,rgba(26,15,5,.55) 55%,rgba(26,15,5,.15) 100%)}
 .scrimT{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(20,12,4,.72) 0%,rgba(20,12,4,.35) 55%,rgba(20,12,4,0) 100%)}
 .promo .pk{font-weight:700;font-size:25px;letter-spacing:.36em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
 .promo .ph{font-family:'CG';font-weight:700;line-height:.9;color:var(--ink);white-space:nowrap;margin-top:10px}
 .promo .ph i{font-family:'CGI';font-weight:700;color:var(--gold)}
 .esp .promo .ph i,.crim .promo .ph i{background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ps{font-weight:800;font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:14px;margin-top:18px}
-.ps:before{content:"";width:12px;height:12px;border-radius:50%;background:#FE2C55;box-shadow:0 0 0 6px rgba(254,44,85,.25)}
+.ps:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(232,194,122,.25)}
 .big{font-weight:900;line-height:.86;letter-spacing:-.02em;text-align:center}
 .big .a{display:block;font-size:230px;color:#fff;text-shadow:0 10px 30px rgba(0,0,0,.35)}
 .big .b{display:block;font-size:128px;white-space:nowrap;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+/* client choice (Dec 2026): headlines in Montserrat ExtraBold instead of Cormorant serif */
+@font-face{font-family:'HL';src:url('assets/fonts/Montserrat.ttf');font-weight:100 900;size-adjust:80%}
+.hl,.hl i,.promo .ph,.promo .ph i,.num{font-family:'HL',sans-serif!important;font-weight:800!important;font-style:normal!important;letter-spacing:-.02em}
+.hl,.promo .ph{line-height:1.02}
+.num{font-size-adjust:none}
 """
 
 
@@ -82,7 +88,7 @@ def promo(left, top, size, width=None, center=False, hl='Beli 2,<br><i>percuma 1
 def footage_text(kick, hl, body, lab, tags=None, y=860):
     """Clip A full-bleed (cream macro): dark type in the empty cream band, left-aligned, no box."""
     tg = tagline(tags, 66, y + 360) if tags else ''
-    return (f'<div class="t kick" style="left:66px;top:{y}px">{kick}</div>'
+    return (f'<div class="scrimL"></div><div class="t kick" style="left:66px;top:{y}px">{kick}</div>'
             f'<div class="t hl" style="left:62px;top:{y + 48}px;width:720px;font-size:104px">{hl}</div>'
             f'<div class="t body" style="left:66px;top:{y + 260}px;width:540px;font-size:31px">{body}</div>{tg}'
             f'<div class="t lab" style="left:66px;top:{y + (410 if tags else 330)}px">{lab}</div>')
@@ -94,7 +100,7 @@ def product_hero(img, kick, hl, body, tags, pos='50% 50%'):
             f'<div class="sweep"></div>'
             + sparks([(820, 980, .9), (150, 1240, .7), (900, 1400, .6)]) +
             f'<div class="t kick" style="left:66px;top:200px">{kick}</div>'
-            f'<div class="t hl" style="left:62px;top:250px;width:880px;font-size:124px">{hl}</div>'
+            f'<div class="t hl" style="left:62px;top:250px;width:880px;font-size:104px">{hl}</div>'
             f'<div class="t body" style="left:66px;top:390px;width:880px">{body}</div>'
             + tagline(tags, 66, 456))
 
@@ -128,7 +134,7 @@ def offer_cta(theme, hl, img, w, note, top=600):
     h = round(w * H_OF[img])
     return (f'<div class="bg-{theme}"></div>{rays}<div class="glow" style="left:40px;top:{top - 200}px;width:1000px;height:1000px"></div>'
             f'<div class="t kick c" style="left:60px;width:900px;top:200px">Promo 12.12</div>'
-            f'<div class="t hl" style="left:60px;width:900px;top:250px;text-align:center;font-size:128px">{hl}</div>'
+            f'<div class="t hl" style="left:60px;width:900px;top:250px;text-align:center;font-size:96px;white-space:nowrap">{hl}</div>'
             f'<div class="t body" style="left:90px;width:840px;top:{top - 150}px;text-align:center;font-size:31px">{OFFER}</div>'
             f'<div class="t photo kbp" style="left:{540 - w // 2}px;top:{top}px;width:{w}px"><img src="assets/img/{img}"></div>'
             + sparks([(110, top - 30, .8), (900, top + h - 40, .9), (930, top + 20, .6)]) +
@@ -150,7 +156,7 @@ def poster_show(theme, kick, hl, img, w, tags, top=560):
     h = round(w * H_OF[img])
     return (f'<div class="bg-{theme}"></div><div class="rays"></div><div class="glow" style="left:40px;top:{top - 250}px;width:1000px;height:1000px"></div>'
             f'<div class="t kick c" style="left:60px;width:900px;top:200px">{kick}</div>'
-            f'<div class="t hl" style="left:60px;width:900px;top:250px;text-align:center;font-size:120px">{hl}</div>'
+            f'<div class="t hl" style="left:60px;width:900px;top:250px;text-align:center;font-size:100px;white-space:nowrap">{hl}</div>'
             f'<div class="t photo kbp" style="left:{540 - w // 2}px;top:{top}px;width:{w}px"><img src="assets/img/{img}"></div>'
             + sparks([(110, top - 40, .8), (920, top + h - 30, .9)]) +
             tagline(tags, 60, top + h + 60, 'width:900px;text-align:center') +
@@ -178,22 +184,22 @@ def cta_end():
 # (frame id, clip A still or None, theme, body html)
 V = {
  1: [
-  ('v1f1', 'A', 'champ', promo(66, 190, 94) + footage_text('Intelligence Serum', 'Kulit nampak<br><i>kusam?</i>', 'Cuba <b>serum 5% Vitamin C</b> ini.', 'Anti-penuaan')),
+  ('v1f1', 'A', 'esp', footage_text('Intelligence Serum', 'Kulit nampak<br><i>kusam?</i>', 'Cuba <b>serum 5% Vitamin C</b> ini.', 'Anti-penuaan') + promo(66, 190, 94)),
   ('v1f2', None, 'esp', product_hero('flatlay.jpg', 'CHARMS', 'Intelligence <i>Serum</i>', '5% Derivatif Vitamin C · <b>2.5% Niacinamide</b>', ('Cerah', 'Antioksidan', 'Daya tahan'), '40% 50%')),
-  ('v1f3', None, 'champ', art_scene('champ', 'Hasil', 'Bantu kulit nampak<br><i>lebih cerah</i>', 'Dengan penjagaan antioksidan setiap hari.', BRIGHT_ART)),
-  ('v1f4', None, 'champ', offer_cta('champ', 'Beli 2, <i>percuma 1!</i>', 'offer_beli2.jpg', 840, 'Intelligence Serum 15ml + Advance Night Spa 5g')),
+  ('v1f3', None, 'esp', art_scene('esp', 'Hasil', 'Bantu kulit nampak<br><i>lebih cerah</i>', 'Dengan penjagaan antioksidan setiap hari.', BRIGHT_ART)),
+  ('v1f4', None, 'esp', offer_cta('esp', 'Beli 2, <i>percuma 1!</i>', 'offer_beli2.jpg', 840, 'Intelligence Serum 15ml + Advance Night Spa 5g')),
  ],
  2: [
   ('v2f1', None, 'esp', sale_hero()),
   ('v2f2', None, 'esp', numbers_scene()),
-  ('v2f3', 'A', 'champ', footage_text('Tekstur', 'Jernih &amp;<br><i>ringan</i>', 'Dengan penjagaan antioksidan.', 'Hidrasi tinggi', ('Serum', 'Berseri', 'Antioksidan'))),
+  ('v2f3', 'A', 'esp', footage_text('Tekstur', 'Jernih &amp;<br><i>ringan</i>', 'Dengan penjagaan antioksidan.', 'Hidrasi tinggi', ('Serum', 'Berseri', 'Antioksidan'))),
   ('v2f4', None, 'esp', offer_cta('esp', 'Beli 2, <i>percuma 1!</i>', 'offer_beli2.jpg', 840, 'Intelligence Serum 15ml + Advance Night Spa 5g')),
  ],
  3: [
   ('v3f1', None, 'crim', kinetic()),
   ('v3f2', None, 'crim', poster_show('crim', 'Set promo', 'Serum + <i>Night Spa</i>', 'offer_beli2.jpg', 840, ('2 × Serum 15ml', '1 unit Night Spa 5g'))),
   ('v3f3', None, 'crim', art_scene('crim', 'Perlindungan', 'Penjagaan<br><i>antioksidan</i>', 'Bantu sokong daya tahan kulit.', SHIELD_ART)),
-  ('v3f4', 'A', 'champ', footage_text('Glow', 'Kulit nampak<br><i>lebih berseri</i>', '5% Vitamin C + 2.5% Niacinamide', 'Bahan berprestasi tinggi', y=830)),
+  ('v3f4', 'A', 'esp', footage_text('Glow', 'Kulit nampak<br><i>lebih berseri</i>', '5% Vitamin C + 2.5% Niacinamide', 'Bahan berprestasi tinggi', y=830)),
   ('v3f5', None, 'crim', cta_end()),
  ],
 }

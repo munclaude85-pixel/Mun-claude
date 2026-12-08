@@ -12,6 +12,8 @@ Language for all on-screen text and captions: Bahasa Melayu (correct spelling an
 
 ## Visual
 - No boxes or panels behind text. Use an editorial style: big type straight on the picture.
+- Headline font: Montserrat ExtraBold (client chose it over the Cormorant serif).
+- Text colours: gold and white only. No black/dark, red or blue text; put a dark scrim over light footage so white text reads.
 - No bottle-in-hand shots.
 - Everything must sit inside the TikTok/Reels safe zone.
 
