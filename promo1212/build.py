@@ -101,6 +101,7 @@ def sfx_for(kind, first):
     if kind == 'cta': fx += [('pop', 0.34, 0.32), ('sparkle', 1.2, 0.3)]
     return fx
 
+DROP_SFX = {(2, 'sparkle', 2.15), (3, 'sparkle', 4.35)}   # owner asked: no first (product-reveal) sparkle in V2, V3
 SFX_LEN = {'click-soft': 0.36, 'pop': 0.72, 'sparkle': 1.8, 'whoosh-short': 0.57, 'whoosh': 0.57, 'key-press': 0.3}
 COMP_CSS = mf.CSS + """
 .p{box-sizing:border-box;left:96px;width:816px}
@@ -149,7 +150,7 @@ def build(v):
         cid = f'{sid}-{kind}'
         open(f'{d}/compositions/{cid}.html', 'w').write(comp(cid, f'<div id="S{sid}" style="position:absolute;inset:0">{html}</div>', tweens(sid, kind), dur))
         hosts.append(f'<div id="h{i}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{st:.3f}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:5"></div>')
-        fx += [(n, round(st + o, 3), vol) for n, o, vol in sfx_for(kind, i == 1)]
+        fx += [(n, round(st + o, 3), vol) for n, o, vol in sfx_for(kind, i == 1) if (v, n, round(st + o, 3)) not in DROP_SFX]
     # captions: founder's words, one chunk at a time
     caps = CAPS[pl['clip']]; body, js = '', ''
     for j, c in enumerate(caps):
