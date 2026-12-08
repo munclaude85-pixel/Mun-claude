@@ -18,9 +18,10 @@ PLAN = {
      ('v1f1', 0.0, 2.2, 0.0, 'hook'), ('v1f2', 2.2, 4.6, None, 'prod'), ('v1f3', 4.6, 6.4, None, 'art'), ('v1f4', 6.4, 10.0, None, 'offer')]),
  2: dict(name='DuaBahanAktif', total=10.6, scenes=[
      ('v2f1', 0.0, 2.0, None, 'sale'), ('v2f2', 2.0, 4.4, None, 'numbers'), ('v2f3', 4.4, 6.8, 2.3, 'text'), ('v2f4', 6.8, 10.6, None, 'offer')]),
- 3: dict(name='Beli2Percuma1', total=10.8, scenes=[
-     ('v3f1', 0.0, 2.0, None, 'kinetic'), ('v3f2', 2.0, 4.0, None, 'poster'), ('v3f3', 4.0, 5.8, None, 'art'),
-     ('v3f4', 5.8, 8.8, 5.0, 'text'), ('v3f5', 8.8, 10.8, None, 'end')]),
+ 3: dict(name='Beli2Percuma1', total=9.2, scenes=[
+     # client: the kinetic 'BELI 2 PERCUMA 1' opener repeated scene 2, so V3 now opens on the offer poster
+     ('v3f2', 0.0, 2.4, None, 'poster'), ('v3f3', 2.4, 4.2, None, 'art'),
+     ('v3f4', 4.2, 7.2, 5.0, 'text'), ('v3f5', 7.2, 9.2, None, 'end')]),
 }
 BODY = {fid: (theme, body) for v in mf.V.values() for fid, _, theme, body in v}
 
