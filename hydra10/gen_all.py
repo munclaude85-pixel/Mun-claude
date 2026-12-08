@@ -79,7 +79,7 @@ def T_hook(sid, pos, y, title, sub, fs=72, kick='CHARMS HYDRA FRESH'):
     fs = int(fs * 1.15)  # Playfair is narrower than Cinzel: same spec sizes read bigger
     h = (f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}">{K(sid, kick)}<div id="{sid}-h" class="h" style="font-size:{fs}px">{title}</div>'
          f'<div id="{sid}-s" class="s" style="font-size:34px">{sub}</div></div>')
-    return h, reveal(sid), [('whoosh', 0.02, 0.4)]
+    return h, reveal(sid), [('sparkle', 0.1, 0.4)]
 
 def T_text(sid, pos, y, title, sub, icons=(), fs=56, kick=None):
     fs = int(fs * 1.15)  # Playfair is narrower than Cinzel: same spec sizes read bigger
@@ -333,13 +333,13 @@ window.__timelines["{sid}"] = tl;
 </template>
 ''')
         hosts.append(f'<div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{t:.2f}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>')
-        if i > 1 and kind != 'hook': fx = [('whoosh-short', -0.03, 0.4)] + fx
+        if not any(rt < 0.5 for _, rt, _ in fx): fx = [('sparkle', 0.1, 0.4)] + fx  # every text reveal gets a 'ting'
         sfx += [(n, round(t + rt, 2), v) for n, rt, v in fx]
         t += dur
     total = round(t, 2)
     sfx = [x for x in sfx if not x[0].startswith('whoosh')]  # no whoosh ('zass') SFX, per user request
     DUR = {'click-soft': 0.36, 'pop': 0.72, 'sparkle': 1.8, 'whoosh-short': 0.57, 'whoosh': 0.57}
-    lanes = {2: -1, 3: -1, 4: -1, 5: -1}; auds = []
+    lanes = {2: -1, 3: -1, 4: -1, 5: -1, 7: -1, 8: -1, 9: -1}; auds = []
     for j, (n, s, v) in enumerate(sorted(sfx, key=lambda x: x[1]), 1):
         s = max(0, s); dd = min(DUR[n], round(total - s, 2))
         ln = next(k for k, e in lanes.items() if e <= s); lanes[ln] = s + dd
