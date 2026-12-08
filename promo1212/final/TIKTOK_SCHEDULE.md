@@ -1,0 +1,9 @@
+# Promo 12.12: jadual TikTok (@cikmurnicharms, melalui Zernio)
+
+| Video | Masa (MYT) | Post ID Zernio | Cover | Lagu CML (volum 10, suara 100) |
+|---|---|---|---|---|
+| V1 Beli 2 Percuma 1 (Hydra Fresh) | 8 Dis 2026, 4:00 ptg | 6b179150017e95c6235de0e8 | covers/cover_V1.jpg | Product Review (Sean AS) |
+| V2 Promo Dah Berlangsung (Hydra Fresh) | 9 Dis 2026, 8:00 pg | 6b17915a7bc5520130f176ba | covers/cover_V2.jpg | Pretty soft electro house (前田剛) |
+| V3 Diskaun + Hadiah (Advance Night Spa) | 10 Dis 2026, 7:00 pg | 6b17915f2ee3ac5e7f222beb | covers/cover_V3.jpg | Little Things (Adrián Berenguer) |
+
+Semua: Public, komen/duet/stitch dibenarkan, disclosure kandungan komersial = Your Brand (brand_organic).
