@@ -22,7 +22,7 @@ Kulit nampak kusam? ✨
 
 Intelligence Serum dengan 5% Vitamin C + 2.5% Niacinamide, bantu kulit nampak lebih cerah.
 
-PROMO 12.12: Beli 2, PERCUMA 1 Advance Night Spa 5g 🎁
+PROMO 12.12: Beli 2, PERCUMA 1 Advance Night Spa 5g, sementara stok masih ada 🎁
 Checkout di bakul kuning!
 
 #charmscosmeticskincare #charmslover #charmshalaljakim #intelligenceserum #kulitkusam
@@ -36,7 +36,7 @@ Serum vitamin C dengan 2 bahan aktif 💛
 
 5% Sodium Ascorbyl Phosphate + 2.5% Niacinamide. Tekstur jernih & ringan untuk kulit nampak lebih cerah.
 
-Promo 12.12: Beli 2 serum, percuma 1 Advance Night Spa 5g.
+Promo 12.12: Beli 2 serum, percuma 1 Advance Night Spa 5g, sementara stok masih ada.
 Tekan bakul kuning 🛒
 
 #charmscosmeticskincare #charmslover #charmshalaljakim #intelligenceserum #kulitkusam
@@ -51,7 +51,7 @@ BELI 2 PERCUMA 1 🎁
 Beli 2 Intelligence Serum 15ml, dapat PERCUMA 1 unit Advance Night Spa 5g.
 Penjagaan antioksidan untuk kulit nampak lebih berseri ✨
 
-Promo 12.12 terhad. Checkout di bakul kuning sekarang!
+Promo 12.12, sementara stok masih ada. Checkout di bakul kuning sekarang!
 
 #charmscosmeticskincare #charmslover #charmshalaljakim #intelligenceserum #kulitkusam
 ```

@@ -55,6 +55,10 @@ def tweens(sid, kind, dur):
     a(f'tl.fromTo("{P} .tags:not(.n1 .tags):not(.n2 .tags)",{{opacity:0,x:-24}},{{opacity:1,x:0,duration:0.45,ease:"power2.out"}},{1.15 if late else 0.55});')
     a(f'tl.fromTo("{P} .lab",{{opacity:0,x:-24}},{{opacity:1,x:0,duration:0.4,ease:"back.out(1.6)"}},0.7);')
     a(f'tl.fromTo("{P} .rule",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"power2.inOut",transformOrigin:"0% 50%"}},0.55);')
+    # opening offer line (Beli 2 Percuma 1 + sementara stok masih ada)
+    a(f'tl.fromTo("{P} .promo",{{opacity:0,y:-30,scale:0.92}},{{opacity:1,y:0,scale:1,duration:0.5,ease:"back.out(1.6)",transformOrigin:"0% 50%"}},0.02);')
+    a(f'tl.fromTo("{P} .ps",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:0.4,ease:"power2.out"}},0.5);')
+    a(f'tl.to("{P} .ps",{{scale:1.05,duration:0.3,yoyo:true,repeat:3,ease:"sine.inOut",transformOrigin:"50% 50%"}},0.95);')
     # numbers
     a(f'tl.fromTo("{P} .n1",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.55,ease:"power3.out"}},0.1);')
     a(f'tl.fromTo("{P} .n2",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.55,ease:"power3.out"}},0.8);')

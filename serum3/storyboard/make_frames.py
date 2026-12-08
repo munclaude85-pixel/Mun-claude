@@ -46,6 +46,12 @@ CSS = """@font-face{font-family:'CG';src:url('assets/fonts/Cormorant.ttf');font-
 .sweep{position:absolute;top:-300px;left:-700px;width:420px;height:2600px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,244,214,0),rgba(255,244,214,.38),rgba(255,244,214,0))}
 .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scrimT{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(20,12,4,.72) 0%,rgba(20,12,4,.35) 55%,rgba(20,12,4,0) 100%)}
+.promo .pk{font-weight:700;font-size:25px;letter-spacing:.36em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.promo .ph{font-family:'CG';font-weight:700;line-height:.9;color:var(--ink);white-space:nowrap;margin-top:10px}
+.promo .ph i{font-family:'CGI';font-weight:700;color:var(--gold)}
+.esp .promo .ph i,.crim .promo .ph i{background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ps{font-weight:800;font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:14px;margin-top:18px}
+.ps:before{content:"";width:12px;height:12px;border-radius:50%;background:#FE2C55;box-shadow:0 0 0 6px rgba(254,44,85,.25)}
 .big{font-weight:900;line-height:.86;letter-spacing:-.02em;text-align:center}
 .big .a{display:block;font-size:230px;color:#fff;text-shadow:0 10px 30px rgba(0,0,0,.35)}
 .big .b{display:block;font-size:128px;white-space:nowrap;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 55%,#C99232 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
@@ -63,6 +69,14 @@ H_OF = {'offer_beli2.jpg': 377 / 720, 'sale_vitc.jpg': 645 / 720}
 def tagline(items, left=66, top=0, extra=''):
     inner = '·'.join(f'<span{" style=\"margin-left:0\"" if k == 0 and not extra else ""}>{x}</span>' for k, x in enumerate(items))
     return f'<div class="t tags" style="left:{left}px;top:{top}px;{extra}">{inner}</div>'
+
+
+def promo(left, top, size, width=None, center=False, hl='Beli 2,<br><i>percuma 1!</i>'):
+    """Opening offer line: Beli 2 Percuma 1 + 'sementara stok masih ada' (first seconds of every video)."""
+    al = f'width:{width}px;text-align:center;' if center else ''
+    ps_al = 'justify-content:center;' if center else ''
+    return (f'<div class="t promo" style="left:{left}px;top:{top}px;{al}"><div class="pk">Promo 12.12</div>'
+            f'<div class="ph" style="font-size:{size}px">{hl}</div><div class="ps" style="{ps_al}">Sementara stok masih ada</div></div>')
 
 
 def footage_text(kick, hl, body, lab, tags=None, y=860):
@@ -128,6 +142,7 @@ def kinetic():
             '<div class="t big" style="left:60px;width:900px;top:380px"><span class="a">BELI 2</span><span class="b">PERCUMA 1</span></div>'
             f'<div class="t gift" style="left:440px;top:800px;width:200px;height:200px">{GIFT}</div>'
             '<div class="t body" style="left:90px;width:840px;top:1050px;text-align:center">Beli 2 <b>Intelligence Serum 15ml</b>,<br>percuma <b>1 unit Advance Night Spa 5g</b>.</div>'
+            '<div class="t ps" style="left:60px;width:900px;top:1170px;justify-content:center">Sementara stok masih ada</div>'
             + sparks([(140, 420, .9), (880, 760, 1.0), (170, 960, .7), (860, 1240, .6)]))
 
 
@@ -144,11 +159,10 @@ def poster_show(theme, kick, hl, img, w, tags, top=560):
 
 def sale_hero():
     return ('<div class="bg-esp"></div><div class="rays"></div><div class="glow" style="left:40px;top:500px;width:1000px;height:1000px"></div>'
-            '<div class="t kick c" style="left:60px;width:900px;top:200px">CHARMS Intelligence Serum</div>'
-            '<div class="t hl" style="left:60px;width:900px;top:250px;text-align:center;font-size:118px">Serum cerah,<br><i>2 bahan aktif</i></div>'
+            + promo(60, 190, 112, 900, True, 'Beli 2, <i>percuma 1!</i>') +
             '<div class="t photo kbp" style="left:130px;top:540px;width:820px"><img src="assets/img/sale_vitc.jpg"></div>'
             + sparks([(90, 520, .8), (930, 1300, .9), (950, 600, .6)]) +
-            '<div class="t tags" style="left:60px;width:900px;top:1380px;text-align:center">Serum 15ml · Promo 12.12</div>')
+            '<div class="t tags" style="left:60px;width:900px;top:1380px;text-align:center">Intelligence Serum · 2 bahan aktif</div>')
 
 
 def cta_end():
@@ -164,7 +178,7 @@ def cta_end():
 # (frame id, clip A still or None, theme, body html)
 V = {
  1: [
-  ('v1f1', 'A', 'champ', footage_text('Intelligence Serum', 'Kulit nampak<br><i>kusam?</i>', 'Cuba <b>serum 5% Vitamin C</b> ini.', 'Anti-penuaan')),
+  ('v1f1', 'A', 'champ', promo(66, 190, 94) + footage_text('Intelligence Serum', 'Kulit nampak<br><i>kusam?</i>', 'Cuba <b>serum 5% Vitamin C</b> ini.', 'Anti-penuaan')),
   ('v1f2', None, 'esp', product_hero('flatlay.jpg', 'CHARMS', 'Intelligence <i>Serum</i>', '5% Derivatif Vitamin C · <b>2.5% Niacinamide</b>', ('Cerah', 'Antioksidan', 'Daya tahan'), '40% 50%')),
   ('v1f3', None, 'champ', art_scene('champ', 'Hasil', 'Bantu kulit nampak<br><i>lebih cerah</i>', 'Dengan penjagaan antioksidan setiap hari.', BRIGHT_ART)),
   ('v1f4', None, 'champ', offer_cta('champ', 'Beli 2, <i>percuma 1!</i>', 'offer_beli2.jpg', 840, 'Intelligence Serum 15ml + Advance Night Spa 5g')),
