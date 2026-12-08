@@ -86,16 +86,16 @@ def tweens(sid, kind, dur):
 
 def sfx_for(kind, first):
     """(name, offset, volume) - a sound on every text/visual entrance, kept tasteful."""
-    fx = [('whoosh' if first else 'whoosh-short', 0.0, 0.35)]
+    fx = []  # client rule: never use whoosh SFX (too loud)
     fx += {
-        'hook': [('sparkle', 0.15, 0.34), ('click-soft', 0.7, 0.5)],
+        'hook': [('sparkle', 0.15, 0.2), ('click-soft', 0.7, 0.5)],
         'prod': [('sparkle', 0.5, 0.34), ('pop', 0.6, 0.24)],
         'art': [('sparkle', 0.35, 0.34)],
         'offer': [('pop', 0.3, 0.3), ('chime', 0.95, 0.3)],
-        'sale': [('pop', 0.3, 0.3), ('sparkle', 0.5, 0.32)],
+        'sale': [('pop', 0.3, 0.22), ('sparkle', 0.5, 0.2)],
         'numbers': [('pop', 0.12, 0.32), ('pop', 0.82, 0.32)],
         'text': [('click-soft', 0.14, 0.5), ('pop', 0.6, 0.24)],
-        'kinetic': [('pop', 0.06, 0.38), ('pop', 0.36, 0.34), ('chime', 0.62, 0.26)],
+        'kinetic': [('pop', 0.06, 0.24), ('pop', 0.36, 0.22), ('chime', 0.62, 0.2)],
         'poster': [('pop', 0.25, 0.3), ('sparkle', 0.5, 0.32)],
         'end': [('pop', 0.7, 0.36), ('chime', 1.15, 0.32)],
     }[kind]
