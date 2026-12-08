@@ -34,10 +34,10 @@ def masks():
         bd = Image.new('RGBA', (520, 900), (0, 0, 0, 0)); ImageDraw.Draw(bd).rounded_rectangle((1, 1, 518, 898), 30, outline=(232, 194, 122, 255), width=4); bd.save(b)
     return m, b
 
-CLEAN = 'hflip,fps=30,scale=1080:1920:flags=lanczos,hqdn3d=1.2:1.2:4:4,unsharp=5:5:0.8:3:3:0.3'
+CLEAN = 'fps=30,scale=1080:1920:flags=lanczos,hqdn3d=1.2:1.2:4:4,unsharp=5:5:0.8:3:3:0.3'
 
 def seg(src, ss, dur, out, mode, hold=0.0):
-    """Cut [ss, ss+dur) from the take (mirror fixed, upscaled, 30 fps, no audio); hold = freeze last frame."""
+    """Cut [ss, ss+dur) from the take (original orientation, upscaled, 30 fps, no audio); hold = freeze last frame."""
     nf = round((dur + hold) * FPS)
     tp = f',tpad=stop_mode=clone:stop_duration={hold}' if hold else ''
     if mode == 'full':
