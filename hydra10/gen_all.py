@@ -371,7 +371,7 @@ VIDEOS = {
    ('prod', 2.2, ('I', 4.5, 1.6), 'top', dict(_y=250, _zoom=(1.35, 1.45, '12% 62%'))),
    ('text', 2.0, ('I', 8.2, 1.9), 'top', dict(_y=240, _zoom=(1.45, 1.55, '15% 64%'), title='Lembap, lindung <span class="g">&amp; tint</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=46)),
    ('cert', 3.4, None, 'top', dict(img='journal.jpg', off=0.15, org='0% 62%', sc=1.3, title='Tona sekata, <span class="g">ada kajian</span>', sub='Jurnal saintifik tentang CHARMS & tona kulit, 2025.')),
-   ('cta', 3.4, ('I', 10.2, 3.0), 'top', dict(cta(17, 'Ringan &amp; sekata,', 'setiap hari.'), _zoom=(1.3, 1.42, '15% 60%'))),
+   ('cta', 3.4, ('I', 10.2, 3.0), 'top', dict(cta(17, 'Ringan &amp; sekata,', 'setiap hari.'), _zoom=(1.45, 1.55, '5% 60%'))),
  ]),
 }
 
