@@ -281,7 +281,7 @@ VIDEOS = {
    ('prod', 2.4, ('A', 4.7, 2.4), 'top', dict()),
    ('text', 2.2, ('F', 8.2, 2.2), 'top', dict(title='Sekali <span class="g">sapu</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=60)),
    ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
-   ('cta', 2.8, ('C', 9.0, 2.8), 'top', cta(11, 'Halal, lembap', '&amp; SPF50+ PA++++.')),
+   ('cta', 2.8, ('O', 5.0, 2.8), 'top', cta(11, 'Halal, lembap', '&amp; SPF50+ PA++++.')),
  ]),
 }
 
@@ -348,7 +348,7 @@ def build(vid, keep_footage=False):
             if seg[0] in FLIP and pos == 'top' and kind != 'cta':
                 log.append(f'  s{i} {seg[:3]} faces(top,bottom)={face_top(fp)} panel y={Y}')
             if vid in CLEAN:
-                clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>')
+                clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 68%;z-index:1"></video>')
                 if seg[0] not in 'EN':  # product footage: slow push-in
                     zoom.append(f'tl.fromTo("#v{i}",{{scale:1.0}},{{scale:1.22,duration:{dur},ease:"none"}},{t:.2f});')
             elif kind == 'cta':
