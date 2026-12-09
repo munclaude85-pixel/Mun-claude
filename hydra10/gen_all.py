@@ -342,9 +342,9 @@ VIDEOS = {
    ('cta', 2.8, ('I', 2.2, 2.2), 'top', dict(cta(13, 'Lembap, tint', '&amp; SPF50+ PA++++.'), _zoom=(1.5, 1.6, '5% 58%'))),
  ]),
  'video14': ('Kulit Kering Tak Sempat Skincare', 420, [
+   ('prod', 2.2, ('O', 0.0, 2.2), 'top', dict(_y=250, _zoom=(1.0, 1.15, '50% 60%'))),
    ('hook', 2.4, ('E', 1.8, 2.4), 'top', dict(_y=240, _dzo='40% 0%', _dsc=(1.6, 1.75), kick='POV: KULIT KERING', title='Tak sempat <span class="g">skincare</span> berlapis?', sub='Satu langkah je pagi ni.', fs=52)),
    ('step', 2.2, ('E', 4.2, 2.2), 'top', dict(_y=240, _dzo='25% 0%', _dsc=(1.7, 1.8), n=1, lab='CALIT &amp; RATAKAN', title='Siap, terus gerak', sub='Lembap, lindung &amp; tint.', fs=50)),
-   ('prod', 2.2, ('O', 0.0, 2.2), 'top', dict(_y=250, _zoom=(1.0, 1.15, '50% 60%'))),
    ('text', 2.0, ('R', 2.6, 2.0), 'top', dict(_y=240, _zoom=(1.0, 1.08, '50% 60%'), title='Sekali <span class="g">sapu</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=60)),
    ('halal', 3.4, None, 'top', dict(title='Pilihan <span class="g">halal</span>', sub='Untuk mak-mak. Disahkan Halal JAKIM.')),
    ('cta', 2.8, ('O', 6.4, 2.8), 'top', dict(cta(14, 'Ringkas untuk', 'mak-mak sibuk.'), _zoom=(1.3, 1.5, '50% 70%'))),
