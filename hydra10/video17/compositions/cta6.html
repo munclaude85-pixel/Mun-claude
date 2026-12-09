@@ -1,0 +1,48 @@
+<template>
+<style>
+@font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel.ttf');font-weight:400 900}
+@font-face{font-family:'PF';src:url('assets/fonts/Playfair.ttf');font-weight:400 900}
+@font-face{font-family:'PFI';src:url('assets/fonts/PlayfairDisplay-Italic.ttf');font-style:italic;font-weight:400 900}
+@font-face{font-family:'InterV';src:url('assets/fonts/Inter.ttf');font-weight:100 900}
+@font-face{font-family:'Mont';src:url('assets/fonts/Montserrat.woff2') format('woff2');font-weight:100 900}
+#root{position:absolute;inset:0;font-family:'Mont',sans-serif;color:#fff;font-variant-numeric:lining-nums}
+.h,.g,.ln2{font-variant-numeric:lining-nums}
+.p{position:absolute;left:120px;width:768px;text-align:center;color:#fff;padding:30px 36px 34px;border-radius:40px;
+ background:linear-gradient(160deg,rgba(74,48,20,.50),rgba(36,22,8,.40));backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
+ border:2px solid rgba(255,236,190,.55);box-shadow:0 24px 60px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.k{display:inline-block;font-family:'Mont',sans-serif;font-style:normal;font-weight:800;font-size:28px;letter-spacing:.06em;padding:8px 26px 10px;border-radius:14px;background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);border:1.5px solid rgba(255,240,200,.8);color:#2A1A0C;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.h{font-family:'Mont',sans-serif;font-weight:800;line-height:1.12;letter-spacing:-.01em;color:#fff;text-shadow:0 3px 0 rgba(30,18,6,.55),0 6px 18px rgba(0,0,0,.45)}
+.g{font-family:'Mont',sans-serif;font-style:normal;font-weight:800;background:linear-gradient(180deg,#FFE7A6 0%,#F5B54A 55%,#E08A2A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(40,20,4,.7)) drop-shadow(0 5px 10px rgba(0,0,0,.4))}
+.s{font-size:33px;font-weight:500;line-height:1.35;margin-top:12px;color:#FFF7E8;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.chips{display:flex;gap:14px;margin-top:18px;justify-content:center;flex-wrap:wrap}
+.chip{padding:10px 26px;border-radius:40px;background:linear-gradient(180deg,#F6DC93,#D9A441);color:#2A1A0C;font-weight:800;font-size:28px}
+.ib2{display:inline-flex;align-items:center;gap:10px;padding:8px 22px 8px 12px;border-radius:40px;background:rgba(255,250,240,.95);color:#2A1A0C;font-weight:800;font-size:29px}
+.ib2 svg{width:40px;height:40px}
+.card{position:absolute;background:#fff;border:6px solid #fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden}
+.card img{width:100%;display:block}
+.tag{position:absolute;background:linear-gradient(180deg,#F6DC93,#D9A441);color:#2A1A0C;font-weight:800;font-size:28px;padding:10px 26px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:16px 34px 16px 22px;border-radius:60px;background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);color:#2A1A0C;font-weight:900;font-size:33px;margin-top:20px;box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+.pill svg{width:50px;height:50px;flex:none}
+.ln2{font-family:'Mont',sans-serif;font-style:normal;font-weight:600;font-size:32px;color:#FFF1D0;margin-top:14px}
+.ing{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.ing div{display:flex;align-items:center;gap:12px;background:rgba(255,250,240,.95);color:#2A1A0C;border-radius:18px;padding:12px 16px;font-weight:800;font-size:29px;text-align:left}
+.ing svg{width:52px;height:52px;flex:none}
+.studio{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#8A6430 0%,#5A3C18 38%,#2A1A0C 100%)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.45) 0%,rgba(255,220,140,0) 70%)}
+.ring{position:absolute;border:3px solid rgba(240,205,130,.45);border-radius:50%}
+.p{background:none!important;border:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.s,.ln2{text-shadow:0 2px 4px rgba(0,0,0,.7),0 0 14px rgba(0,0,0,.55)}
+.scrim{position:absolute;left:0;width:1080px;pointer-events:none}
+.scrim.top{top:0;height:1000px;background:linear-gradient(180deg,rgba(20,12,4,.78) 0%,rgba(20,12,4,.55) 60%,rgba(20,12,4,0) 100%)}
+.scrim.bot{bottom:0;height:1150px;background:linear-gradient(0deg,rgba(20,12,4,.68) 0%,rgba(20,12,4,.45) 55%,rgba(20,12,4,0) 100%)}
+.studio2{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#7A5628 0%,#4A3014 45%,#22150A 100%)}
+</style>
+<div id="root" data-composition-id="cta6" data-width="1080" data-height="1920">
+<div class="scrim top"></div><div id="cta6-p" class="p" style="top:360px;padding:26px 30px 28px"><div id="cta6-h" class="h" style="font-size:46px">Ringan &amp; sekata,<br><span class="g" style="font-size:52px">setiap hari.</span></div><div id="cta6-b" class="pill"><svg viewBox="0 0 64 64"><path d="M8 24h48l-6 32H14z" fill="#FFD21F" stroke="#2A1A0C" stroke-width="3" stroke-linejoin="round"/><path d="M20 24l8-14M44 24l-8-14" fill="none" stroke="#2A1A0C" stroke-width="4" stroke-linecap="round"/><path d="M22 34v14M32 34v14M42 34v14" stroke="#2A1A0C" stroke-width="3" stroke-linecap="round"/></svg>Jenguk bakul kuning</div><div id="cta6-s" class="ln2">Mungkin ada harga yang sesuai.</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cta6-p",{opacity:0,y:30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.45,ease:"power3.out"},0);tl.fromTo("#cta6-h",{clipPath:"inset(0% 0% 100% 0%)",y:18},{clipPath:"inset(0% 0% 0% 0%)",y:0,duration:0.5,ease:"power3.out"},0.1);tl.fromTo("#cta6-b",{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)"},0.3);tl.fromTo("#cta6-s",{opacity:0,y:12},{opacity:1,y:0,duration:0.35,ease:"power2.out"},0.5);tl.to("#cta6-b",{scale:1.06,duration:0.3,yoyo:true,repeat:1,ease:"sine.inOut"},1.4);tl.fromTo("#cta6-b svg",{rotation:0},{rotation:-12,duration:0.15,yoyo:true,repeat:3,ease:"sine.inOut"},1.45);
+window.__timelines["cta6"] = tl;
+</script>
+</template>
