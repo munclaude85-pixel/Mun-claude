@@ -29,14 +29,14 @@
 .rw span{display:block;font-size:30px;font-weight:500;color:#3A2E1A;margin-top:4px}
 </style>
 <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
-<video id="s1-vid" class="clip" data-start="0" data-duration="3" data-media-start="6.0" data-playback-rate="0.6" muted playsinline src="assets/media/clipA.mp4" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="s1-vid" class="clip" data-start="0" data-duration="2.75" data-media-start="6.0" data-playback-rate="0.6" muted playsinline src="assets/media/clipA.mp4" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
 <div id="s1-pn" class="pn"><div class="tag">Kulit kering & kendur</div><div class="h" id="s1-h"><span class="w">Kulit</span> <span class="w">kering</span> <span class="w">dan</span> <span class="w">nampak</span> <span class="w g">kendur?</span></div></div>
 
 </div>
 <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-tl.fromTo("#s1-vid",{scale:1.0,transformOrigin:"48% 45%"},{scale:1.35,transformOrigin:"48% 45%",duration:3,ease:"power1.inOut"},0);
+tl.fromTo("#s1-vid",{scale:1.0,transformOrigin:"48% 45%"},{scale:1.35,transformOrigin:"48% 45%",duration:2.75,ease:"power1.inOut"},0);
 tl.fromTo("#s1-pn",{y:30},{y:0,duration:.5,ease:"power3.out"},0);
 tl.fromTo("#s1-h .w",{opacity:0,y:24},{opacity:1,y:0,duration:.34,stagger:.08,ease:"power3.out"},0.05);
 
