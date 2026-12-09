@@ -29,25 +29,23 @@
 .rw span{display:block;font-size:30px;font-weight:500;color:#3A2E1A;margin-top:4px}
 </style>
 <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
-<div class="fill" style="background:radial-gradient(ellipse at 50% 30%,#FBF6EA 0%,#F1E4C8 70%,#E6D4AE 100%)"></div><div id="s5-pn" class="pn dk" style="background:transparent;box-shadow:none;padding-left:0;top:310px"><div class="tag">Advance Night Spa</div><div class="h"><span class="w">Cuba</span> <span class="w g">sendiri</span> <span class="w g">malam</span> <span class="w g">ini</span></div></div>
-<div id="s5-card" style="position:absolute;left:120px;width:768px;top:620px;height:200px;border-radius:40px;background:#fff;box-shadow:0 14px 40px rgba(90,60,10,.28);font-family:Poppins,sans-serif;display:flex;align-items:center;padding:0 36px;box-sizing:border-box;gap:28px"><div id="s5-bag"><svg viewBox="0 0 100 100" width="110" height="110"><path d="M30 38 C30 12 70 12 70 38" fill="none" stroke="#B07A12" stroke-width="7" stroke-linecap="round"/><path d="M14 36 H86 L92 88 Q92 94 86 94 H14 Q8 94 8 88 Z" fill="#F8C21E" stroke="#B07A12" stroke-width="4" stroke-linejoin="round"/><path d="M26 62 Q50 82 74 62" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></svg></div><div style="flex:1"><div style="font-weight:700;font-size:38px;color:#2E2210;line-height:1.2">Advance Night Spa</div><div style="font-weight:600;font-size:32px;color:#B07A12;margin-top:6px">Tekan beg kuning</div></div></div>
-<div id="s5-r1" style="position:absolute;left:120px;width:768px;top:620px;height:200px;border-radius:40px;border:8px solid #F8C21E;opacity:0"></div>
-<svg id="s5-c0" width="120" height="70" viewBox="0 0 120 70" style="position:absolute;left:480px;top:900px"><path d="M10 10 L60 58 L110 10" fill="none" stroke="#C48E0E" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg><svg id="s5-c1" width="120" height="70" viewBox="0 0 120 70" style="position:absolute;left:480px;top:970px"><path d="M10 10 L60 58 L110 10" fill="none" stroke="#C48E0E" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg><svg id="s5-c2" width="120" height="70" viewBox="0 0 120 70" style="position:absolute;left:480px;top:1040px"><path d="M10 10 L60 58 L110 10" fill="none" stroke="#C48E0E" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<img id="s5-bd" src="assets/media/badges.png" style="position:absolute;left:140px;top:1140px;width:520px;height:181px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.3)">
+<video id="s5-vid" class="clip" data-start="0" data-duration="2.75" data-media-start="1.7" data-playback-rate="0.6" muted playsinline src="assets/media/clipA.mp4" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<div id="s5-pn" class="pn"><div class="tag">Advance Night Spa</div><div class="h" id="s5-h"><span class="w">Dapatkan</span> <span class="w g">sekarang</span></div></div>
+<div id="s5-st" style="position:absolute;left:120px;width:700px;top:1010px;height:150px;border-radius:999px;background:linear-gradient(180deg,#F8C21E,#E2A915);box-shadow:0 10px 0 #A87B0A,0 18px 34px rgba(0,0,0,.25);display:flex;align-items:center;gap:22px;padding-left:34px;box-sizing:border-box;font-family:Poppins,sans-serif"><div id="s5-bg2"><svg viewBox="0 0 100 100" width="96" height="96"><path d="M30 38 C30 12 70 12 70 38" fill="none" stroke="#7A5208" stroke-width="7" stroke-linecap="round"/><path d="M14 36 H86 L92 88 Q92 94 86 94 H14 Q8 94 8 88 Z" fill="#fff" stroke="#7A5208" stroke-width="4" stroke-linejoin="round"/><path d="M26 62 Q50 82 74 62" fill="none" stroke="#F8C21E" stroke-width="7" stroke-linecap="round"/></svg></div><div style="font-weight:700;font-size:44px;color:#2E2210;line-height:1.1">Tekan beg kuning<br><span style="font-size:30px;font-weight:600">di sebelah kiri bawah</span></div></div>
+<svg id="s5-ar" width="110" height="140" viewBox="0 0 110 140" style="position:absolute;left:130px;top:1190px"><path d="M55 8 V100 M20 70 L55 118 L90 70" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
 <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-tl.fromTo("#s5-pn .w",{opacity:0,y:24},{opacity:1,y:0,duration:.34,stagger:.08},0.05);
-tl.fromTo("#s5-card",{opacity:0,y:60,scale:.9},{opacity:1,y:0,scale:1,duration:.5,ease:"back.out(1.7)"},0.4);
-tl.to("#s5-bag",{rotation:-10,duration:.18,yoyo:true,repeat:5,ease:"sine.inOut"},0.9);
-tl.fromTo("#s5-r1",{opacity:.9,scale:1},{opacity:0,scale:1.12,duration:.7,ease:"power2.out"},0.95);
-tl.fromTo("#s5-r1",{opacity:.9,scale:1},{opacity:0,scale:1.12,duration:.7,ease:"power2.out"},1.6);
-tl.fromTo("#s5-c0",{opacity:0,y:-20},{opacity:1,y:0,duration:.25},0.9);
-tl.fromTo("#s5-c1",{opacity:0,y:-20},{opacity:1,y:0,duration:.25},1.05);
-tl.fromTo("#s5-c2",{opacity:0,y:-20},{opacity:1,y:0,duration:.25},1.2);
-tl.to("#s5-c0,#s5-c1,#s5-c2",{y:18,duration:.3,yoyo:true,repeat:3,ease:"sine.inOut",stagger:.08},1.5);
-tl.fromTo("#s5-bd",{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:"back.out(1.4)"},0.7);
+tl.fromTo("#s5-vid",{scale:1.15,transformOrigin:"40% 45%"},{scale:1.3,transformOrigin:"40% 45%",duration:2.75,ease:"power1.inOut"},0);
+tl.fromTo("#s5-pn",{y:30},{y:0,duration:.5,ease:"power3.out"},0);
+tl.fromTo("#s5-h .w",{opacity:0,y:24},{opacity:1,y:0,duration:.34,stagger:.08,ease:"power3.out"},0.05);
+
+tl.fromTo("#s5-st",{opacity:0,y:50,scale:.9},{opacity:1,y:0,scale:1,duration:.45,ease:"back.out(1.7)"},0.5);
+tl.to("#s5-bg2",{rotation:-12,duration:.16,yoyo:true,repeat:5,ease:"sine.inOut"},1.0);
+tl.fromTo("#s5-ar",{opacity:0,y:-20},{opacity:1,y:0,duration:.3},0.9);
+tl.to("#s5-ar",{y:22,duration:.28,yoyo:true,repeat:5,ease:"sine.inOut"},1.2);
+tl.to("#s5-st",{scale:.96,duration:.1,yoyo:true,repeat:1},1.7);
 window.__timelines["s5"] = tl;
 </script>
 </template>
