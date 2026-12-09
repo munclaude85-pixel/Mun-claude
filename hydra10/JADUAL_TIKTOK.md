@@ -14,3 +14,6 @@ cover sendiri (covers/cover_Vxx.jpg), lagu CML volume 80, bunyi asal video 70.
 
 V13 ditangguh (tunggu video tekstur bekas 30g).
 V16 ditangguh: pengguna nak edit lain. Post Zernio ditukar jadi draf. Caption lama masih ada "jemur kain", kena buang bila jadualkan semula.
+
+Kemas kini 9 Dis, 3:35 ptg: V12, V14, V15 dalam Zernio ditukar ke video dan cover terbaru
+(V12 Demo 3 + spatula 15g; V14 bekas 15g di tangan + tekstur Hydra5; V15 bekas 15g atas bunga).
