@@ -12,7 +12,7 @@ SH = f'{ROOT}/_shared'
 FT = '/tmp/claude-0/s/987036156507/scratchpad/ft'   # source footage (downloaded from Drive)
 CLIPS = {f.split('_')[0]: f for f in os.listdir(FT)} if os.path.isdir(FT) else {}
 FLIP = set()                                # never mirror the user's footage (user request)
-CROP = {'D': 'crop=316:562:43:39', 'P': 'crop=360:500:0:0'}  # P: cut the bottom so the jar in her other hand stays out         # D has a black bar on the left
+CROP = {'D': 'crop=316:562:43:39', 'P': 'crop=360:500:0:0', 'S': 'crop=360:530:0:0'}  # P: cut the bottom so the jar in her other hand stays out         # D has a black bar on the left
 # Jar size per clip (one size per video, except video8 which shows all 3):
 #   squat jar, white liner (same jars/session): A, C, F, E   tall frosted jar: G, H 0-11.2, I   talent jar: B, D
 #   small 5g (clear glass): H 11.2-15, L, M     J: lineup of all 3 sizes
@@ -358,8 +358,8 @@ VIDEOS = {
    ('cta', 2.8, ('A', 4.4, 2.8), 'top', dict(cta(15, 'Nampak sekata,', 'tetap ringan.'), _zoom=(1.05, 1.18, '30% 75%'))),
  ]),
  'video16': ('Jeragat dan Panas Matahari', 420, [
-   ('hook', 2.4, ('B', 5.2, 2.4), 'top', dict(_y=230, _dzo='50% 0%', kick='JERAGAT &amp; PANAS', title='Selalu kena <span class="g">panas</span> matahari?', sub='Hantar anak, pasar, jemur kain.', fs=52)),
-   ('step', 2.2, ('B', 7.6, 2.2), 'top', dict(_y=230, _dzo='50% 0%', n=1, lab='LINDUNG SETIAP PAGI', title='SPF50+ PA++++', sub='Bantu lindungi daripada UVA &amp; UVB.', fs=50)),
+   ('hook', 2.4, ('S', 7.0, 2.4), 'top', dict(_y=230, _zoom=(1.0, 1.04, '50% 40%'), kick='JERAGAT &amp; PANAS', title='Selalu kena <span class="g">panas</span> matahari?', sub='Hantar anak, pasar, jemur kain.', fs=52)),
+   ('step', 2.2, ('S', 3.0, 2.2), 'top', dict(_y=230, _zoom=(1.0, 1.04, '50% 40%'), n=1, lab='LINDUNG SETIAP PAGI', title='SPF50+ PA++++', sub='Bantu lindungi daripada UVA &amp; UVB.', fs=50)),
    ('prod', 2.2, ('H', 0.3, 1.65), 'top', dict(_y=250, _zoom=(1.0, 1.15, '50% 30%'))),
    ('text', 2.0, ('H', 2.0, 1.5), 'top', dict(_y=240, _zoom=(1.3, 1.45, '40% 55%'), title='Sekali <span class="g">sapu</span>', sub='', icons=[(SUN, 'Lindung'), (DROP, 'Lembap'), (TINT, 'Tint')], fs=60)),
    ('cert', 3.4, None, 'top', dict(img='spf.jpg', org='5% 66%', sc=1.4, title='Diuji sekat <span class="g">UVA &amp; UVB</span>', sub='Laporan ujian SPF di makmal.')),
@@ -398,9 +398,9 @@ def make_seg(dst, clip, ss, sd, out, mode=None):
     if speed < 0.97:
         vf += [f'setpts=PTS/{speed:.4f}', 'minterpolate=fps=30:mi_mode=blend']
     if clip in FLIP: vf.append('hflip')
-    if clip in ('D', 'P'):  # D is a tight close-up: show it smaller over a soft blurred fill so the face isn't too near (user request)
+    if clip in ('D', 'P', 'S'):  # D is a tight close-up: show it smaller over a soft blurred fill so the face isn't too near (user request)
         vf += ['split[a][b]', '[a]scale=1080:1920,gblur=sigma=40,eq=brightness=-0.12[bg]', '[b]scale=860:-2:flags=lanczos,unsharp=5:5:0.5,format=yuva420p,geq=lum=lum(X\\,Y):cb=cb(X\\,Y):cr=cr(X\\,Y):a=255*min(1\\,min(min(X\\,W-X)\\,min(Y\\,H-Y))/90)[fg]',
-               f"[bg][fg]overlay=(W-w)/2:(H-h)/2+{120 if clip == 'P' else 40}"]
+               f"[bg][fg]overlay=(W-w)/2:(H-h)/2+{ {'P': 120, 'S': 60}.get(clip, 40)}"]
     else:
         vf += ['scale=1080:1920:flags=lanczos', f"scale=w='1080*(1+0.06*t/{out})':h=-2:eval=frame:flags=lanczos",
                'crop=1080:1920', 'unsharp=5:5:0.5']
