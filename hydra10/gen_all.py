@@ -358,7 +358,7 @@ VIDEOS = {
    ('cta', 2.8, ('A', 4.4, 2.8), 'top', dict(cta(15, 'Nampak sekata,', 'tetap ringan.'), _zoom=(1.05, 1.18, '30% 75%'))),
  ]),
  'video16': ('Jeragat dan Panas Matahari', 420, [
-   ('hook', 2.4, ('S', 3.75, 2.4), 'top', dict(_y=230, _zoom=(1.0, 1.04, '50% 40%'), kick='JERAGAT &amp; PANAS', title='Selalu kena <span class="g">panas</span> matahari?', sub='Hantar anak, pasar, jemur kain.', fs=52)),
+   ('hook', 2.4, ('S', 3.85, 1.0), 'top', dict(_y=230, _zoom=(1.0, 1.04, '50% 40%'), kick='JERAGAT &amp; PANAS', title='Selalu kena <span class="g">panas</span> matahari?', sub='Hantar anak, pasar, jemur kain.', fs=52)),
    ('step', 2.2, ('S', 8.0, 2.2), 'top', dict(_y=230, _zoom=(1.0, 1.04, '50% 40%'), n=1, lab='LINDUNG SETIAP PAGI', title='SPF50+ PA++++', sub='Bantu lindungi daripada UVA &amp; UVB.', fs=50)),
    ('prod', 2.2, ('H', 0.3, 1.65), 'top', dict(_y=250, _zoom=(1.0, 1.15, '50% 30%'))),
    ('text', 2.0, ('H', 2.0, 1.5), 'top', dict(_y=240, _zoom=(1.3, 1.45, '40% 55%'), title='Sekali <span class="g">sapu</span>', sub='', icons=[(SUN, 'Lindung'), (DROP, 'Lembap'), (TINT, 'Tint')], fs=60)),
