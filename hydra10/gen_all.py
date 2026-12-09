@@ -154,7 +154,25 @@ def T_cta(sid, pos, y, l1, l2, btn, line):
           f'tl.fromTo("#{sid}-b svg",{{rotation:0}},{{rotation:-12,duration:0.15,yoyo:true,repeat:3,ease:"sine.inOut"}},1.45);')
     return h, tw, [('pop', 0.32, 0.5), ('sparkle', 1.4, 0.35)]
 
-T = dict(hook=T_hook, text=T_text, step=T_step, prod=T_prod, bukti=T_bukti, ingr=T_ingr, cta=T_cta)
+def T_halal(sid, pos, y, title, sub, tag='Sijil Pengesahan Halal Malaysia'):
+    """Halal certificate shown big, then a slow push-in on the Hydra Fresh line, highlighted."""
+    W = 880; H = int(W * 1031 / 1280); k = W / 1280; top0 = y + 250
+    hl = (int(262 * k), int(576 * k), int(472 * k), int(34 * k))  # 'CHARMS HYDRA FRESH TINTED MOISTURISER' row in image px
+    h = STUDIO + (f'<div id="{sid}-p" class="p" style="top:{y}px"><div id="{sid}-h" class="h" style="font-size:56px">{title}</div>'
+                  f'<div id="{sid}-s" class="s" style="font-size:31px">{sub}</div></div>'
+                  f'<div id="{sid}-c0" class="card" style="left:{540 - W // 2}px;top:{top0}px;width:{W}px;height:{H}px">'
+                  f'<div id="{sid}-z" style="position:absolute;inset:0;transform-origin:39% 57%">'
+                  f'<img src="assets/img/halal_full.jpg" alt="Sijil Halal" style="width:{W}px;display:block">'
+                  f'<div id="{sid}-hl" style="position:absolute;left:{hl[0]}px;top:{hl[1]}px;width:{hl[2]}px;height:{hl[3]}px;'
+                  f'background:rgba(240,204,117,.45);border:3px solid #D9A441;border-radius:6px"></div></div></div>'
+                  )
+    tw = reveal(sid, True, False)
+    tw += (f'tl.fromTo("#{sid}-c0",{{y:120,opacity:0}},{{y:0,opacity:1,duration:0.5,ease:"power3.out"}},0.15);'
+           f'tl.fromTo("#{sid}-z",{{scale:1}},{{scale:1.55,duration:1.3,ease:"power2.inOut"}},0.8);'
+           f'tl.fromTo("#{sid}-hl",{{opacity:0,scaleX:0.2}},{{opacity:1,scaleX:1,duration:0.35,ease:"power2.out"}},1.5);')
+    return h, tw, [('sparkle', 0.1, 0.4), ('pop', 1.5, 0.45)]
+
+T = dict(hook=T_hook, text=T_text, step=T_step, prod=T_prod, bukti=T_bukti, ingr=T_ingr, cta=T_cta, halal=T_halal)
 
 # ---------- specs ----------
 # scene: (kind, out_dur, seg or None, pos, args)  seg = (clip, src_start, src_dur[, 'blur'])
@@ -216,7 +234,7 @@ VIDEOS = {
    ('prod', 2.2, ('M', 2.0, 2.2), 'top', dict()),
    ('bukti', 2.2, None, 'top', dict(title='Ujian DNA <span class="g">halal</span>', sub='Diuji oleh penyelidik UTHM.', cards=[('jhpr.jpg', 'Jurnal JHPR, 2023')])),
    ('text', 2.8, ('M', 4.2, 2.2), 'top', dict(title='<span class="g">Keputusannya?</span>', sub='Tiada DNA babi dikesan dalam produk CHARMS yang diuji.', fs=56)),
-   ('bukti', 2.2, None, 'top', dict(title='Turut <span class="g">dikaji</span>', sub='Kajian kulit CHARMS diterbitkan dalam jurnal.', cards=[('journal.jpg', 'Jurnal saintifik, 2025')])),
+   ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
    ('text', 2.0, ('L', 0.0, 2.0), 'top', dict(title='Formula <span class="g">3 dalam 1</span>', sub='Lembap, lindung &amp; tint.', fs=50)),
    ('cta', 2.6, ('M', 6.4, 2.1), 'top', cta(7, 'Halal &amp;', 'berasaskan kajian.')),
  ]),
@@ -317,6 +335,7 @@ def build(vid, keep_footage=False):
             else:
                 clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>')
         for img, _ in args.get('cards', []): shutil.copy(f'{SH}/img/{img}', f'{d}/assets/img/')
+        if kind == 'halal': shutil.copy(f'{SH}/img/halal_full.jpg', f'{d}/assets/img/')
         html, tw, fx = T[kind](sid, pos, Y, **args)
         open(f'{d}/compositions/{sid}.html', 'w').write(f'''<template>
 <style>
