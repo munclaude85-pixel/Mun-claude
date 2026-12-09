@@ -29,9 +29,15 @@
 .studio{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#8A6430 0%,#5A3C18 38%,#2A1A0C 100%)}
 .glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.45) 0%,rgba(255,220,140,0) 70%)}
 .ring{position:absolute;border:3px solid rgba(240,205,130,.45);border-radius:50%}
+.p{background:none!important;border:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.s,.ln2{text-shadow:0 2px 4px rgba(0,0,0,.7),0 0 14px rgba(0,0,0,.55)}
+.scrim{position:absolute;left:0;width:1080px;pointer-events:none}
+.scrim.top{top:0;height:1000px;background:linear-gradient(180deg,rgba(20,12,4,.78) 0%,rgba(20,12,4,.55) 60%,rgba(20,12,4,0) 100%)}
+.scrim.bot{bottom:0;height:1150px;background:linear-gradient(0deg,rgba(20,12,4,.68) 0%,rgba(20,12,4,.45) 55%,rgba(20,12,4,0) 100%)}
+.studio2{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#7A5628 0%,#4A3014 45%,#22150A 100%)}
 </style>
 <div id="root" data-composition-id="step2" data-width="1080" data-height="1920">
-<div id="step2-p" class="p" style="top:auto;bottom:712px;width:660px;padding:24px 28px 28px"><div id="step2-k" class="k">LANGKAH 1</div><br><div id="step2-h" class="h" style="font-size:52px"><span class="g">Titik sikit</span></div><div id="step2-s" class="s" style="font-size:32px">Ambil sedikit, titik di muka.</div></div>
+<div class="scrim bot"></div><div id="step2-p" class="p" style="top:auto;bottom:712px;width:660px;padding:24px 28px 28px"><div id="step2-k" class="k">CALIT &amp; RATAKAN</div><br><div id="step2-h" class="h" style="font-size:57px"><span class="g">Sekata, ringan</span></div><div id="step2-s" class="s" style="font-size:32px">Sapu perlahan di seluruh muka.</div></div>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });

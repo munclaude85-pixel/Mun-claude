@@ -48,6 +48,14 @@ CSS = """@font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel.ttf');font
 .glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.45) 0%,rgba(255,220,140,0) 70%)}
 .ring{position:absolute;border:3px solid rgba(240,205,130,.45);border-radius:50%}"""
 
+CLEAN = {'video11'}  # no boxes/frames: text straight on full-screen footage, product shots push in
+CLEAN_CSS = """.p{background:none!important;border:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.s,.ln2{text-shadow:0 2px 4px rgba(0,0,0,.7),0 0 14px rgba(0,0,0,.55)}
+.scrim{position:absolute;left:0;width:1080px;pointer-events:none}
+.scrim.top{top:0;height:1000px;background:linear-gradient(180deg,rgba(20,12,4,.78) 0%,rgba(20,12,4,.55) 60%,rgba(20,12,4,0) 100%)}
+.scrim.bot{bottom:0;height:1150px;background:linear-gradient(0deg,rgba(20,12,4,.68) 0%,rgba(20,12,4,.45) 55%,rgba(20,12,4,0) 100%)}
+.studio2{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#7A5628 0%,#4A3014 45%,#22150A 100%)}"""
+
 DROP = '<svg viewBox="0 0 64 64"><path d="M32 6C22 22 14 31 14 41a18 18 0 0 0 36 0C50 31 42 22 32 6z" fill="#E8C27A" stroke="#B8862B" stroke-width="3"/></svg>'
 SUN = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="12" fill="#E8C27A" stroke="#B8862B" stroke-width="3"/><g stroke="#B8862B" stroke-width="4" stroke-linecap="round"><path d="M32 4v9M32 51v9M4 32h9M51 32h9M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g></svg>'
 TINT = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#E9C3A0" stroke="#B8862B" stroke-width="3"/><circle cx="24" cy="26" r="6" fill="#F6DEC6"/></svg>'
@@ -154,13 +162,14 @@ def T_cta(sid, pos, y, l1, l2, btn, line):
           f'tl.fromTo("#{sid}-b svg",{{rotation:0}},{{rotation:-12,duration:0.15,yoyo:true,repeat:3,ease:"sine.inOut"}},1.45);')
     return h, tw, [('pop', 0.32, 0.5), ('ting', 1.4, 0.35)]
 
-def T_halal(sid, pos, y, title, sub, tag='Sijil Pengesahan Halal Malaysia'):
+def T_halal(sid, pos, y, title, sub, tag='Sijil Pengesahan Halal Malaysia', clean=False):
     """Halal certificate shown big, then a slow push-in on the Hydra Fresh line, highlighted."""
-    W = 880; H = int(W * 1031 / 1280); k = W / 1280; top0 = y + 250
+    W = 1000 if clean else 880; H = int(W * 1031 / 1280); k = W / 1280; top0 = y + 250
     hl = (int(262 * k), int(576 * k), int(472 * k), int(34 * k))  # 'CHARMS HYDRA FRESH TINTED MOISTURISER' row in image px
-    h = STUDIO + (f'<div id="{sid}-p" class="p" style="top:{y}px"><div id="{sid}-h" class="h" style="font-size:56px">{title}</div>'
-                  f'<div id="{sid}-s" class="s" style="font-size:31px">{sub}</div></div>'
-                  f'<div id="{sid}-c0" class="card" style="left:{540 - W // 2}px;top:{top0}px;width:{W}px;height:{H}px">'
+    box = (f'position:absolute;overflow:hidden;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.6)' if clean else '')
+    h = ('<div class="studio2"></div>' if clean else STUDIO) + (f'<div id="{sid}-p" class="p" style="top:{y}px"><div id="{sid}-h" class="h" style="font-size:{72 if clean else 56}px">{title}</div>'
+                  f'<div id="{sid}-s" class="s" style="font-size:{34 if clean else 31}px">{sub}</div></div>'
+                  f'<div id="{sid}-c0" class="{"" if clean else "card"}" style="{box};left:{540 - W // 2}px;top:{top0}px;width:{W}px;height:{H}px">'
                   f'<div id="{sid}-z" style="position:absolute;inset:0;transform-origin:39% 57%">'
                   f'<img src="assets/img/halal_full.jpg" alt="Sijil Halal" style="width:{W}px;display:block">'
                   f'<div id="{sid}-hl" style="position:absolute;left:{hl[0]}px;top:{hl[1]}px;width:{hl[2]}px;height:{hl[3]}px;'
@@ -267,13 +276,12 @@ VIDEOS = {
    ('cta', 2.8, ('M', 14.5, 2.8), 'top', cta(10, 'Lindung setiap hari,', 'di mana pun anda.')),
  ]),
  'video11': ('Demo, Produk & Sijil Halal', 420, [
-   ('hook', 2.0, ('E', 0.3, 2.0), 'bot', dict(title='Cara saya <span class="g">pakai</span>', sub='Hydra Fresh setiap pagi.', fs=52)),
-   ('step', 2.4, ('E', 2.3, 2.4), 'bot', dict(n=1, title='Titik sikit', sub='Ambil sedikit, titik di muka.', fs=46)),
-   ('step', 2.2, ('E', 4.7, 2.2), 'bot', dict(n=2, title='Ratakan', sub='Sapu perlahan hingga sekata.', fs=46)),
-   ('text', 1.8, ('E', 8.6, 1.75), 'bot', dict(title='Siap, <span class="g">nampak segar</span>', sub='Lembap, lindung &amp; tint.', fs=46)),
-   ('prod', 2.2, ('A', 4.7, 2.2), 'top', dict()),
+   ('hook', 1.8, ('E', 1.8, 1.8), 'bot', dict(title='Cara saya <span class="g">pakai</span>', sub='Hydra Fresh setiap pagi.', fs=56)),
+   ('step', 2.0, ('E', 3.6, 2.0), 'bot', dict(n=1, lab='CALIT &amp; RATAKAN', title='Sekata, ringan', sub='Sapu perlahan di seluruh muka.', fs=50)),
+   ('prod', 2.4, ('A', 4.7, 2.4), 'top', dict()),
+   ('text', 2.2, ('F', 8.2, 2.2), 'top', dict(title='Sekali <span class="g">sapu</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=60)),
    ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
-   ('cta', 2.8, ('F', 8.2, 2.25), 'top', cta(11, 'Halal, lembap', '&amp; SPF50+ PA++++.')),
+   ('cta', 2.8, ('C', 9.0, 2.8), 'top', cta(11, 'Halal, lembap', '&amp; SPF50+ PA++++.')),
  ]),
 }
 
@@ -282,13 +290,13 @@ def check_overlaps():
     for vid, (_, _, scenes) in VIDEOS.items():
         for sc in scenes:
             if sc[2]:
-                c, s, d = sc[2][:3]; used.append((c, s, s + d, vid))
+                c, s, d = sc[2][:3]; used.append((vid, c, s, s + d))
                 for cut in CUTS.get(c, []):
                     assert not (s < cut < s + d), f'{vid} {c} {s}+{d} spans cut {cut}'
     used.sort()
     for a, b in zip(used, used[1:]):
-        if a[0] == b[0]: assert b[1] >= a[2] - 1e-6, f'overlap {a} {b}'
-    print('footage: no overlaps, no cuts spanned;', len(used), 'segments')
+        if a[:2] == b[:2]: assert b[2] >= a[3] - 1e-6, f'overlap {a} {b}'
+    print('footage: no repeats within a video, no cuts spanned;', len(used), 'segments')
 
 def make_seg(dst, clip, ss, sd, out, mode=None):
     speed = sd / out
@@ -330,7 +338,7 @@ def build(vid, keep_footage=False):
     json.dump({'id': vid, 'name': f'CHARMS Hydra Fresh - {title}'}, open(f'{d}/meta.json', 'w'), indent=2)
     for stale in ['build_gen.py']:
         if os.path.exists(f'{d}/{stale}'): os.remove(f'{d}/{stale}')
-    clips, hosts, sfx, log = [], [], [], []
+    clips, hosts, sfx, log, zoom = [], [], [], [], []
     t = 0.0
     for i, (kind, dur, seg, pos, args) in enumerate(scenes, 1):
         sid = f'{kind}{i}'
@@ -339,17 +347,24 @@ def build(vid, keep_footage=False):
             if not (keep_footage and os.path.exists(fp)): make_seg(fp, *seg[:3], dur, *(seg[3:] or [None]))
             if seg[0] in FLIP and pos == 'top' and kind != 'cta':
                 log.append(f'  s{i} {seg[:3]} faces(top,bottom)={face_top(fp)} panel y={Y}')
-            if kind == 'cta':
+            if vid in CLEAN:
+                clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>')
+                if seg[0] != 'E':  # product footage: slow push-in
+                    zoom.append(f'tl.fromTo("#v{i}",{{scale:1.0}},{{scale:1.22,duration:{dur},ease:"none"}},{t:.2f});')
+            elif kind == 'cta':
                 clips.append(f'<div id="ctabg" class="clip" data-start="{t:.2f}" data-duration="{dur}" data-track-index="6" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 40%,#8A6430 0%,#5A3C18 40%,#2A1A0C 100%);z-index:1"></div>')
                 clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:230px;top:{CTA_Y + 380}px;width:620px;height:1102px;object-fit:cover;border-radius:30px;border:4px solid #E8C27A;box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:2"></video>')
             else:
                 clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>')
         for img, _ in args.get('cards', []): shutil.copy(f'{SH}/img/{img}', f'{d}/assets/img/')
         if kind == 'halal': shutil.copy(f'{SH}/img/halal_full.jpg', f'{d}/assets/img/')
+        if vid in CLEAN and kind == 'halal': args = dict(args, clean=True)
         html, tw, fx = T[kind](sid, pos, Y, **args)
+        if vid in CLEAN and seg: html = f'<div class="scrim {"bot" if pos == "bot" else "top"}"></div>' + html
         open(f'{d}/compositions/{sid}.html', 'w').write(f'''<template>
 <style>
 {CSS}
+{CLEAN_CSS if vid in CLEAN else ''}
 </style>
 <div id="root" data-composition-id="{sid}" data-width="1080" data-height="1920">
 {html}
@@ -393,6 +408,7 @@ html,body{{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}}
 </div>
 <script>
 const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(zoom)}
 window.__timelines["main"] = tl;
 </script>
 </body>
