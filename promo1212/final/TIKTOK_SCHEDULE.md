@@ -18,3 +18,6 @@ Semua: Public, komen/duet/stitch dibenarkan, disclosure kandungan komersial = Yo
 
 ## Update 9 Dis 2026, 00:26 MYT
 - V2 dan V3: video ditukar kepada versi bunyi tap lembut (tiada sparkle, tiada whoosh). Lagu, cover, caption dan masa kekal.
+
+## Update 9 Dis 2026, 08:14 MYT
+- Cover: tajuk diletak di tengah. V3 (10 Dis 07:00) dikemas kini dengan cover baharu. V2 sudah tersiar 08:00 dengan cover lama.

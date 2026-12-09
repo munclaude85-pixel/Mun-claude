@@ -5,3 +5,4 @@
 - Never mirror/flip the founder's footage; keep the original orientation.
 - Promo videos: no certificate visuals.
 - Keep the founder's own voice.
+- Cover title box: centred vertically and horizontally on the cover.
