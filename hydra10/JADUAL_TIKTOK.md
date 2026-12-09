@@ -11,7 +11,7 @@ cover sendiri (covers/cover_Vxx.jpg), lagu CML volume 80, bunyi asal video 70.
 | V15 Jeragat Tak Yakin | 11 Dis 2026, 7:00 pagi | Little Things | 15g | #jeragat | 6b18f06637cc860ba70950a0 |
 | V16 Jeragat Panas | DITANGGUH (draf dalam Zernio, tak akan post) | Run / seaside / early morning | 30g | #jeragat | 6b18f06ac42457f5bc3c162b |
 | V17 Jeragat Sekata | 12 Dis 2026, 7:00 pagi | Little Things | 30g | #jeragat | 6b18f06ec1e27c2353816f04 |
-| V7 Halal Bukti Sains | 13 Dis 2026, 7:00 pagi | Run / seaside / early morning | (sahkan saiz bekas) | #kulitkering | 6b194c2dfb611852858a8ac8 |
+| V7 Halal Bukti Sains | 9 Dis 2026, 9:00 malam | Run / seaside / early morning | (sahkan saiz bekas) | #kulitkering | 6b194c2dfb611852858a8ac8 |
 
 V13 ditangguh (tunggu video tekstur bekas 30g).
 V16 ditangguh: pengguna nak edit lain. Post Zernio ditukar jadi draf. Caption lama masih ada "jemur kain", kena buang bila jadualkan semula.
