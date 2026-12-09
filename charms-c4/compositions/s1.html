@@ -31,7 +31,7 @@
 <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
 <video id="s1-vid" class="clip" data-start="0" data-duration="2.0" data-media-start="0.0" data-playback-rate="0.01" muted playsinline src="assets/media/clipC.mp4" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
 <div id="s1-pn" class="pn"><div class="tag">Advance Night Spa</div><div class="h" id="s1-h" style="font-size:104px"><span class="w">Kulit</span> <span class="w">kusam</span> <span class="w">dan</span> <span class="w g">jeragat?</span></div></div>
-<div id="s1-bn" style="position:absolute;left:120px;top:1560px;padding:22px 44px;border-radius:999px;background:linear-gradient(180deg,#F8C21E,#E2A915);box-shadow:0 10px 0 #A87B0A,0 16px 30px rgba(0,0,0,.25);font-family:Poppins,sans-serif;font-weight:700;font-size:44px;color:#2E2210">Tonton sampai habis &nbsp;➜</div>
+
 </div>
 <script>
 window.__timelines = window.__timelines || {};
@@ -40,7 +40,7 @@ tl.fromTo("#s1-vid",{scale:1.1,transformOrigin:"50% 80%"},{scale:1.1,transformOr
 tl.fromTo("#s1-pn",{y:30},{y:0,duration:.5,ease:"power3.out"},0);
 tl.fromTo("#s1-h .w",{opacity:0,y:24},{opacity:1,y:0,duration:.34,stagger:.08,ease:"power3.out"},0.05);
 
-tl.fromTo("#s1-bn",{opacity:0,y:30},{opacity:1,y:0,duration:.3},0.5);
+
 window.__timelines["s1"] = tl;
 </script>
 </template>
