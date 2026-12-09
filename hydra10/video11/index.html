@@ -37,9 +37,9 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
-tl.fromTo("#v3",{scale:1.0},{scale:1.22,duration:2.4,ease:"none"},3.80);
-tl.fromTo("#v4",{scale:1.0},{scale:1.22,duration:2.2,ease:"none"},6.20);
-tl.fromTo("#v6",{scale:1.0},{scale:1.22,duration:2.8,ease:"none"},11.40);
+tl.fromTo("#v3",{scale:1.0,transformOrigin:"50% 68%"},{scale:1.22,duration:2.4,ease:"none"},3.80);
+tl.fromTo("#v4",{scale:1.0,transformOrigin:"50% 68%"},{scale:1.22,duration:2.2,ease:"none"},6.20);
+tl.fromTo("#v6",{scale:1.25,transformOrigin:"50% 72%"},{scale:1.45,duration:2.8,ease:"none"},11.40);
 window.__timelines["main"] = tl;
 </script>
 </body>

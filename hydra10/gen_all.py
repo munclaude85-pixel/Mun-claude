@@ -281,7 +281,7 @@ VIDEOS = {
    ('prod', 2.4, ('A', 4.7, 2.4), 'top', dict()),
    ('text', 2.2, ('F', 8.2, 2.2), 'top', dict(title='Sekali <span class="g">sapu</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=60)),
    ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
-   ('cta', 2.8, ('O', 5.0, 2.8), 'top', cta(11, 'Halal, lembap', '&amp; SPF50+ PA++++.')),
+   ('cta', 2.8, ('O', 6.4, 2.8), 'top', dict(cta(11, 'Halal, lembap', '&amp; SPF50+ PA++++.'), _zoom=(1.25, 1.45, '50% 72%'))),
  ]),
 }
 
@@ -350,7 +350,8 @@ def build(vid, keep_footage=False):
             if vid in CLEAN:
                 clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 68%;z-index:1"></video>')
                 if seg[0] not in 'EN':  # product footage: slow push-in
-                    zoom.append(f'tl.fromTo("#v{i}",{{scale:1.0}},{{scale:1.22,duration:{dur},ease:"none"}},{t:.2f});')
+                    z0, z1, zo = args.get('_zoom', (1.0, 1.22, '50% 68%'))
+                    zoom.append(f'tl.fromTo("#v{i}",{{scale:{z0},transformOrigin:"{zo}"}},{{scale:{z1},duration:{dur},ease:"none"}},{t:.2f});')
             elif kind == 'cta':
                 clips.append(f'<div id="ctabg" class="clip" data-start="{t:.2f}" data-duration="{dur}" data-track-index="6" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 40%,#8A6430 0%,#5A3C18 40%,#2A1A0C 100%);z-index:1"></div>')
                 clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:230px;top:{CTA_Y + 380}px;width:620px;height:1102px;object-fit:cover;border-radius:30px;border:4px solid #E8C27A;box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:2"></video>')
@@ -359,7 +360,7 @@ def build(vid, keep_footage=False):
         for img, _ in args.get('cards', []): shutil.copy(f'{SH}/img/{img}', f'{d}/assets/img/')
         if kind == 'halal': shutil.copy(f'{SH}/img/halal_full.jpg', f'{d}/assets/img/')
         if vid in CLEAN and kind == 'halal': args = dict(args, clean=True)
-        args = dict(args); y_ = args.pop('_y', Y)  # optional per-scene panel top
+        args = dict(args); y_ = args.pop('_y', Y); args.pop('_zoom', None)  # optional per-scene panel top
         html, tw, fx = T[kind](sid, pos, y_, **args)
         if vid in CLEAN and seg: html = f'<div class="scrim {"bot" if pos == "bot" else "top"}"></div>' + html
         open(f'{d}/compositions/{sid}.html', 'w').write(f'''<template>
