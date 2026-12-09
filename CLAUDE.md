@@ -6,3 +6,4 @@
 - Promo videos: no certificate visuals.
 - Keep the founder's own voice.
 - Cover title box: centred vertically and horizontally on the cover.
+- Cover style: cream rounded card, small spaced orange kicker, heavy dark-brown Montserrat headline (like the "KULIT KERING? Muka rasa tegang pagi-pagi?" cover). Different wording on every cover.
