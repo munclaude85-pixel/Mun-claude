@@ -21,3 +21,6 @@ Semua: Public, komen/duet/stitch dibenarkan, disclosure kandungan komersial = Yo
 
 ## Update 9 Dis 2026, 08:14 MYT
 - Cover: tajuk diletak di tengah. V3 (10 Dis 07:00) dikemas kini dengan cover baharu. V2 sudah tersiar 08:00 dengan cover lama.
+
+## Update 9 Dis 2026, 15:41 MYT
+- V3 (10 Dis 07:00): cover baharu gaya kad krim, "ADVANCE NIGHT SPA / Beli 2, percuma 1!".
