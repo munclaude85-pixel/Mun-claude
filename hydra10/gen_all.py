@@ -1,3 +1,4 @@
+import re
 """Generator for CHARMS Hydra Fresh videos 1-10 (HyperFrames projects), style v2.
 Usage: python3 gen_all.py [video1 video2 ...]   (default: all)
 Shared files (fonts, sfx, certificate images, project boilerplate) live in hydra10/_shared.
@@ -184,6 +185,21 @@ def T_halal(sid, pos, y, title, sub, tag='Sijil Pengesahan Halal Malaysia', clea
            f'tl.fromTo("#{sid}-hl",{{opacity:0,scaleX:0.2}},{{opacity:1,scaleX:1,duration:0.35,ease:"power2.out"}},1.5);')
     return h, tw, [('ting', 0.1, 0.4), ('pop', 1.5, 0.45)]
 
+CERT = {'spf.jpg': (1161, 1280), 'rise_cert.jpg': (1320, 1784), 'uthm_news.jpg': (1290, 2104), 'journal.jpg': (1320, 2236)}
+def T_cert(sid, pos, y, title, sub, img, off=0.0, org='50% 50%', sc=1.4):
+    """A proof document (lab report, award, news, journal) shown big, then a push-in on the part the line talks about."""
+    iw, ih = CERT[img]; W = 1000; Hc = 1000; y = 240; top0 = y + 220
+    op = off * 100 * ih / max(1, ih - Hc * iw / W)
+    h = ('<div class="studio2"></div>' + f'<div id="{sid}-p" class="p" style="top:{y}px"><div id="{sid}-h" class="h" style="font-size:64px">{title}</div>'
+         f'<div id="{sid}-s" class="s" style="font-size:32px">{sub}</div></div>'
+         f'<div id="{sid}-c0" style="position:absolute;overflow:hidden;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.6);left:{540 - W // 2}px;top:{top0}px;width:{W}px;height:{Hc}px;background:#fff">'
+         f'<div id="{sid}-z" style="position:absolute;inset:0;transform-origin:{org}">'
+         f'<img src="assets/img/{img}" alt="{re.sub('<[^>]+>', '', title)}" style="width:{W}px;height:{Hc}px;display:block;object-fit:cover;object-position:50% {op:.1f}%"></div></div>')
+    tw = reveal(sid, True, False)
+    tw += (f'tl.fromTo("#{sid}-c0",{{y:120,opacity:0}},{{y:0,opacity:1,duration:0.5,ease:"power3.out"}},0.15);'
+           f'tl.fromTo("#{sid}-z",{{scale:1}},{{scale:{sc},duration:1.2,ease:"power2.inOut"}},0.7);')
+    return h, tw, [('ting', 0.1, 0.4), ('pop', 1.2, 0.45)]
+
 def T_dna(sid, pos, y, title, sub):
     """JHPR porcine-DNA paper (UTHM, 2023): page shown, then push-in on its title, highlighted."""
     W = 940; Hc = 760; k = W / 896; top0 = y + 250
@@ -201,7 +217,7 @@ def T_dna(sid, pos, y, title, sub):
            f'tl.fromTo("#{sid}-hl",{{opacity:0,scaleX:0.2}},{{opacity:1,scaleX:1,duration:0.35,ease:"power2.out"}},1.5);')
     return h, tw, [('ting', 0.1, 0.4), ('pop', 1.5, 0.45)]
 
-T = dict(hook=T_hook, text=T_text, step=T_step, prod=T_prod, bukti=T_bukti, ingr=T_ingr, cta=T_cta, halal=T_halal, dna=T_dna)
+T = dict(hook=T_hook, text=T_text, step=T_step, prod=T_prod, bukti=T_bukti, ingr=T_ingr, cta=T_cta, halal=T_halal, dna=T_dna, cert=T_cert)
 
 # ---------- specs ----------
 # scene: (kind, out_dur, seg or None, pos, args)  seg = (clip, src_start, src_dur[, 'blur'])
@@ -314,7 +330,7 @@ VIDEOS = {
    ('step', 2.2, ('N', 2.6, 2.2), 'top', dict(_y=240, n=1, lab='CALIT &amp; RATAKAN', title='Lembap &amp; ringan', sub='Tekstur mudah diratakan.', fs=60)),
    ('prod', 2.4, ('A', 0.2, 2.4), 'top', dict(_y=250)),
    ('text', 2.2, ('Q', 0.2, 2.2), 'low', dict(_zoom=(1.12, 1.32, '50% 30%'), title='Lembap sambil <span class="g">dilindungi</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=54)),
-   ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
+   ('cert', 3.0, None, 'top', dict(img='spf.jpg', org='5% 95%', sc=1.4, title='Lindungan <span class="g">SPF diuji</span>', sub='Laporan ujian SPF di makmal.')),
    ('cta', 3.0, ('G', 2.2, 3.0), 'top', dict(cta(12, 'Kulit kering?', 'Mula dengan lembap.'), _zoom=(1.25, 1.4, '50% 66%'))),
  ]),
  'video13': ('Kulit Kering Make Up Bertompok', 420, [
@@ -322,7 +338,7 @@ VIDEOS = {
    ('step', 2.2, ('B', 2.7, 2.2), 'top', dict(_y=230, _dzo='50% 0%', n=1, lab='LEMBAPKAN DULU', title='Sapu nipis', sub='Ratakan di seluruh muka.', fs=56)),
    ('prod', 2.4, ('A', 2.6, 2.4), 'top', dict(_y=250)),
    ('text', 2.2, ('O', 2.2, 2.2), 'top', dict(_y=240, title='Satu balang, <span class="g">3 fungsi</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=54)),
-   ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
+   ('cert', 3.0, None, 'top', dict(img='uthm_news.jpg', off=0.2, org='0% 82%', sc=1.3, title='Dikaji bersama <span class="g">UTHM</span>', sub='Kerjasama kajian produk CHARMS.')),
    ('cta', 3.0, ('H', 0.3, 3.0), 'top', dict(cta(13, 'Lembap, tint', '&amp; SPF50+ PA++++.'), _zoom=(1.0, 1.15, '50% 0%'))),
  ]),
  'video14': ('Kulit Kering Tak Sempat Skincare', 420, [
@@ -330,7 +346,7 @@ VIDEOS = {
    ('step', 2.2, ('E', 4.2, 2.2), 'bot', dict(n=1, lab='CALIT &amp; RATAKAN', title='Siap, terus gerak', sub='Lembap, lindung &amp; tint.', fs=50)),
    ('prod', 2.4, ('A', 5.0, 2.4), 'top', dict(_y=250)),
    ('text', 2.2, ('Q', 2.6, 2.2), 'low', dict(_zoom=(1.12, 1.32, '50% 30%'), title='Sekali <span class="g">sapu</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=60)),
-   ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
+   ('halal', 3.0, None, 'top', dict(title='Pilihan <span class="g">halal</span>', sub='Untuk mak-mak. Disahkan Halal JAKIM.')),
    ('cta', 3.0, ('G', 5.4, 3.0), 'top', dict(cta(14, 'Ringkas untuk', 'mak-mak sibuk.'), _zoom=(1.25, 1.4, '50% 66%'))),
  ]),
  'video15': ('Jeragat Tak Yakin', 420, [
@@ -338,7 +354,7 @@ VIDEOS = {
    ('step', 2.2, ('D', 2.7, 2.2), 'top', dict(_y=230, _dzo='0% 0%', n=1, lab='CALIT &amp; RATAKAN', title='Tint yang ringan', sub='Tona kulit nampak lebih sekata.', fs=54)),
    ('prod', 2.4, ('H', 5.65, 2.4), 'top', dict(_y=250, _zoom=(1.0, 1.15, '50% 0%'))),
    ('text', 2.2, ('O', 4.4, 2.2), 'top', dict(_y=240, title='Tint + <span class="g">SPF50+</span>', sub='', icons=[(TINT, 'Tint'), (SUN, 'Lindung'), (DROP, 'Lembap')], fs=60)),
-   ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
+   ('cert', 3.0, None, 'top', dict(img='rise_cert.jpg', off=0.04, org='50% 50%', sc=1.4, title='Tona kulit: <span class="g">menang anugerah</span>', sub='RISE 2023, projek CHARMS untuk tona kulit.')),
    ('cta', 3.0, ('O', 6.6, 2.6), 'top', dict(cta(15, 'Nampak sekata,', 'tetap ringan.'), _zoom=(1.3, 1.5, '50% 70%'))),
  ]),
  'video16': ('Jeragat dan Panas Matahari', 420, [
@@ -346,7 +362,7 @@ VIDEOS = {
    ('step', 2.2, ('B', 7.6, 2.2), 'top', dict(_y=230, _dzo='50% 0%', n=1, lab='LINDUNG SETIAP PAGI', title='SPF50+ PA++++', sub='Bantu lindungi daripada UVA &amp; UVB.', fs=50)),
    ('prod', 2.4, ('G', 9.0, 2.4), 'top', dict(_y=250, _zoom=(1.0, 1.15, '50% 0%'))),
    ('text', 2.2, ('Q', 5.0, 2.2), 'low', dict(_zoom=(1.12, 1.32, '50% 30%'), title='Sekali <span class="g">sapu</span>', sub='', icons=[(SUN, 'Lindung'), (DROP, 'Lembap'), (TINT, 'Tint')], fs=60)),
-   ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
+   ('cert', 3.0, None, 'top', dict(img='spf.jpg', org='5% 66%', sc=1.4, title='Diuji sekat <span class="g">UVA &amp; UVB</span>', sub='Laporan ujian SPF di makmal.')),
    ('cta', 3.0, ('H', 8.1, 3.0), 'top', dict(cta(16, 'Lindung setiap pagi,', 'walau sibuk.'), _zoom=(1.0, 1.15, '50% 0%'))),
  ]),
  'video17': ('Jeragat Tanpa Make Up Tebal', 420, [
@@ -354,7 +370,7 @@ VIDEOS = {
    ('step', 1.8, ('N', 7.0, 1.8), 'top', dict(_y=240, _dzo='12% 35%', n=1, lab='SAPU NIPIS', title='Ratakan perlahan', sub='Tint ringan, tak berat.', fs=56)),
    ('prod', 2.4, ('O', 0.0, 2.2), 'top', dict(_y=250, _zoom=(1.0, 1.15, '50% 0%'))),
    ('text', 2.2, ('Q', 7.6, 2.2), 'low', dict(_zoom=(1.12, 1.32, '50% 30%'), title='Lembap, lindung <span class="g">&amp; tint</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=46)),
-   ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
+   ('cert', 3.0, None, 'top', dict(img='journal.jpg', off=0.15, org='0% 62%', sc=1.3, title='Tona sekata, <span class="g">ada kajian</span>', sub='Jurnal saintifik tentang CHARMS & tona kulit, 2025.')),
    ('cta', 3.4, ('I', 0.3, 3.4), 'top', dict(cta(17, 'Ringan &amp; sekata,', 'setiap hari.'), _zoom=(1.3, 1.45, '45% 58%'))),
  ]),
 }
@@ -382,8 +398,12 @@ def make_seg(dst, clip, ss, sd, out, mode=None):
     if speed < 0.97:
         vf += [f'setpts=PTS/{speed:.4f}', 'minterpolate=fps=30:mi_mode=blend']
     if clip in FLIP: vf.append('hflip')
-    vf += ['scale=1080:1920:flags=lanczos', f"scale=w='1080*(1+0.06*t/{out})':h=-2:eval=frame:flags=lanczos",
-           'crop=1080:1920', 'unsharp=5:5:0.5']
+    if clip == 'D':  # D is a tight close-up: show it smaller over a soft blurred fill so the face isn't too near (user request)
+        vf += ['split[a][b]', '[a]scale=1080:1920,gblur=sigma=40,eq=brightness=-0.12[bg]', '[b]scale=860:-2:flags=lanczos,unsharp=5:5:0.5,format=yuva420p,geq=lum=lum(X\\,Y):cb=cb(X\\,Y):cr=cr(X\\,Y):a=255*min(1\\,min(min(X\\,W-X)\\,min(Y\\,H-Y))/90)[fg]',
+               '[bg][fg]overlay=(W-w)/2:(H-h)/2+40']
+    else:
+        vf += ['scale=1080:1920:flags=lanczos', f"scale=w='1080*(1+0.06*t/{out})':h=-2:eval=frame:flags=lanczos",
+               'crop=1080:1920', 'unsharp=5:5:0.5']
     if mode == 'blur': vf += ['gblur=sigma=28', 'eq=brightness=-0.18']
     vf += ['fps=30', 'format=yuv420p']
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-t', str(sd), '-i', f'{FT}/{CLIPS[clip]}', '-an',
@@ -429,7 +449,7 @@ def build(vid, keep_footage=False):
                 clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 68%;z-index:1"></video>')
                 if seg[0] in 'ENPBD' and vid != 'video11':  # demo: closer framing, gentle push-in, origin keeps the face clear of the text
                     zo = args.get('_dzo') or {'N': '32% 35%', 'P': '50% 78%', 'E': '50% 82%', 'B': '50% 95%', 'D': '50% 95%'}[seg[0]]
-                    zoom.append(f'tl.fromTo("#v{i}",{{scale:{args.get('_dsc',(1.15,1.25))[0]},transformOrigin:"{zo}"}},{{scale:{args.get('_dsc',(1.15,1.25))[1]},duration:{dur},ease:"none"}},{t:.2f});')
+                    zoom.append(f'tl.fromTo("#v{i}",{{scale:{args.get('_dsc',(1.0,1.06) if seg[0] in 'BD' else (1.15,1.25))[0]},transformOrigin:"{zo}"}},{{scale:{args.get('_dsc',(1.0,1.06) if seg[0] in 'BD' else (1.15,1.25))[1]},duration:{dur},ease:"none"}},{t:.2f});')
                 if seg[0] not in 'ENPBD':  # product footage: slow push-in
                     z0, z1, zo = args.get('_zoom', (1.0, 1.22, '50% 68%'))
                     zoom.append(f'tl.fromTo("#v{i}",{{scale:{z0},transformOrigin:"{zo}"}},{{scale:{z1},duration:{dur},ease:"none"}},{t:.2f});')
@@ -441,6 +461,7 @@ def build(vid, keep_footage=False):
         for img, _ in args.get('cards', []): shutil.copy(f'{SH}/img/{img}', f'{d}/assets/img/')
         if kind == 'halal': shutil.copy(f'{SH}/img/halal_full.jpg', f'{d}/assets/img/')
         if kind == 'dna': shutil.copy(f'{SH}/img/jhpr.jpg', f'{d}/assets/img/')
+        if kind == 'cert': shutil.copy(f'{SH}/img/{args["img"]}', f'{d}/assets/img/')
         if vid in CLEAN and kind == 'halal': args = dict(args, clean=True)
         args = dict(args); y_ = args.pop('_y', Y); args.pop('_zoom', None); args.pop('_dzo', None); args.pop('_dsc', None)  # optional per-scene panel top
         html, tw, fx = T[kind](sid, pos, y_, **args)
