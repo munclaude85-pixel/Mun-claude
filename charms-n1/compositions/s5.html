@@ -29,23 +29,30 @@
 .rw span{display:block;font-size:30px;font-weight:500;color:#3A2E1A;margin-top:4px}
 </style>
 <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
-<div class="fill" style="background:radial-gradient(ellipse at 50% 30%,#FBF6EA 0%,#F1E4C8 70%,#E6D4AE 100%)"></div><div id="s5-pn" class="pn dk" style="background:transparent;box-shadow:none;padding-left:0;top:380px"><div class="tag">Advance Night Spa</div><div class="h"><span class="w">Dapatkan</span> <span class="w g">sekarang</span></div></div>
-<img id="s5-bd" src="assets/media/badges.png" style="position:absolute;left:140px;top:620px;width:520px;height:181px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.3)">
-<div id="s5-rip" style="position:absolute;left:730px;top:850px;width:120px;height:120px;border-radius:50%;border:6px solid #B07A12;opacity:0"></div>
-<div id="s5-cta" style="position:absolute;left:120px;width:768px;top:840px;height:140px;border-radius:999px;overflow:hidden;background:linear-gradient(180deg,#B8851C 0%,#8A5F0C 100%);box-shadow:0 10px 0 #6B4A08,0 18px 34px rgba(90,60,10,.35);font-family:Poppins,sans-serif"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:46px;color:#fff;letter-spacing:.02em">Klik pautan di bio &nbsp;➜</div><div id="s5-shine" style="position:absolute;top:0;left:-200px;width:120px;height:140px;background:rgba(255,255,255,.45);transform:skewX(-20deg)"></div></div>
-<svg id="s5-cur" width="84" height="84" viewBox="0 0 24 24" style="position:absolute;left:790px;top:905px"><path d="M5 3l14 9-6 1.5L16 20l-3 1-3-6.5L5 18z" fill="#fff" stroke="#2E2210" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div class="fill" style="background:radial-gradient(ellipse at 50% 30%,#FBF6EA 0%,#F1E4C8 70%,#E6D4AE 100%)"></div><div id="s5-pn" class="pn dk" style="background:transparent;box-shadow:none;padding-left:0;top:310px"><div class="tag">Advance Night Spa</div><div class="h"><span class="w">Tekan</span> <span class="w g">beg</span> <span class="w">kuning*</span></div></div>
+<div id="s5-r1" style="position:absolute;left:425px;top:610px;width:230px;height:230px;border-radius:50%;border:8px solid #F8C21E;opacity:0"></div>
+<div id="s5-r2" style="position:absolute;left:425px;top:610px;width:230px;height:230px;border-radius:50%;border:8px solid #F8C21E;opacity:0"></div>
+<div id="s5-bag" style="position:absolute;left:425px;top:610px;width:230px;height:230px"><svg viewBox="0 0 100 100" width="230" height="230"><path d="M30 38 C30 12 70 12 70 38" fill="none" stroke="#B07A12" stroke-width="7" stroke-linecap="round"/><path d="M14 36 H86 L92 88 Q92 94 86 94 H14 Q8 94 8 88 Z" fill="#F8C21E" stroke="#B07A12" stroke-width="4" stroke-linejoin="round"/><circle cx="34" cy="38" r="4.5" fill="#B07A12"/><circle cx="66" cy="38" r="4.5" fill="#B07A12"/><path d="M26 62 Q50 82 74 62" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></svg></div>
+<img id="s5-bd" src="assets/media/badges.png" style="position:absolute;left:140px;top:890px;width:520px;height:181px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.3)">
+<div id="s5-rip" style="position:absolute;left:730px;top:1070px;width:120px;height:120px;border-radius:50%;border:6px solid #B07A12;opacity:0"></div>
+<div id="s5-cta" style="position:absolute;left:120px;width:768px;top:1070px;height:130px;border-radius:999px;overflow:hidden;background:linear-gradient(180deg,#F8C21E 0%,#D9A010 100%);box-shadow:0 10px 0 #A87B0A,0 18px 34px rgba(90,60,10,.35);font-family:Poppins,sans-serif"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:46px;color:#2E2210;letter-spacing:.01em">Tekan beg kuning &nbsp;➜</div><div id="s5-shine" style="position:absolute;top:0;left:-200px;width:120px;height:130px;background:rgba(255,255,255,.55);transform:skewX(-20deg)"></div></div>
+<svg id="s5-cur" width="84" height="84" viewBox="0 0 24 24" style="position:absolute;left:790px;top:1120px"><path d="M5 3l14 9-6 1.5L16 20l-3 1-3-6.5L5 18z" fill="#fff" stroke="#2E2210" stroke-width="1.4" stroke-linejoin="round"/></svg>
 </div>
 <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-tl.fromTo("#s5-pn .w",{opacity:0,y:24},{opacity:1,y:0,duration:.34,stagger:.08},0.05);tl.fromTo("#s5-bd",{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:"back.out(1.4)"},0.4);
-tl.fromTo("#s5-cta",{opacity:0,y:40,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.6)"},0.5);
-tl.fromTo("#s5-shine",{x:0},{x:1100,duration:.7,ease:"power1.inOut"},0.9);
-tl.fromTo("#s5-cur",{opacity:0,x:140,y:90},{opacity:1,x:0,y:0,duration:.5,ease:"power2.out"},0.7);
-tl.to("#s5-cur",{scale:.85,duration:.1,yoyo:true,repeat:1},1.25);
-tl.to("#s5-cta",{scale:.95,y:6,duration:.1,yoyo:true,repeat:1,ease:"power1.in"},1.25);
-tl.fromTo("#s5-rip",{opacity:.7,scale:.3},{opacity:0,scale:3.2,duration:.7,ease:"power2.out"},1.28);
-tl.to("#s5-cta",{scale:1.03,duration:.3,yoyo:true,repeat:1,ease:"sine.inOut"},1.9);
+tl.fromTo("#s5-pn .w",{opacity:0,y:24},{opacity:1,y:0,duration:.34,stagger:.08},0.05);
+tl.fromTo("#s5-bag",{opacity:0,y:-120,scale:.7},{opacity:1,y:0,scale:1,duration:.5,ease:"bounce.out"},0.35);
+tl.to("#s5-bag",{y:-16,duration:.25,yoyo:true,repeat:3,ease:"sine.inOut"},1.0);
+tl.fromTo("#s5-r1",{opacity:.8,scale:.8},{opacity:0,scale:1.7,duration:.8,ease:"power2.out"},0.85);
+tl.fromTo("#s5-r2",{opacity:.8,scale:.8},{opacity:0,scale:1.7,duration:.8,ease:"power2.out"},1.45);
+tl.fromTo("#s5-bd",{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:"back.out(1.4)"},0.7);
+tl.fromTo("#s5-cta",{opacity:0,y:40,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.6)"},0.45);
+tl.fromTo("#s5-shine",{x:0},{x:1100,duration:.7,ease:"power1.inOut"},1.2);
+tl.fromTo("#s5-cur",{opacity:0,x:140,y:90},{opacity:1,x:0,y:0,duration:.45,ease:"power2.out"},0.9);
+tl.to("#s5-cur",{scale:.85,duration:.1,yoyo:true,repeat:1},1.55);
+tl.to("#s5-cta",{scale:.95,y:6,duration:.1,yoyo:true,repeat:1,ease:"power1.in"},1.55);
+tl.fromTo("#s5-rip",{opacity:.7,scale:.3},{opacity:0,scale:3.2,duration:.7,ease:"power2.out"},1.58);
 window.__timelines["s5"] = tl;
 </script>
 </template>
