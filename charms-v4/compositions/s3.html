@@ -1,0 +1,26 @@
+<template>
+<style>
+@font-face{font-family:'Jost';font-weight:400;src:url('assets/fonts/92zPtBhPNqw79Ij1E865zBUv7myjJQVG.ttf')}
+@font-face{font-family:'Jost';font-weight:500;src:url('assets/fonts/92zPtBhPNqw79Ij1E865zBUv7myRJQVG.ttf')}
+@font-face{font-family:'Jost';font-weight:600;src:url('assets/fonts/92zPtBhPNqw79Ij1E865zBUv7mx9IgVG.ttf')}
+@font-face{font-family:'Marcellus';font-weight:400;src:url('assets/fonts/wEO_EBrOk8hQLDvIAF8FUQ.ttf')}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Jost',sans-serif;background:#F6EFE4}
+.fill{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.hd{position:absolute;left:120px;width:720px;font-family:'Marcellus',serif;color:#F2D58A;line-height:1.12;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.hd.dark{color:#8A6416;text-shadow:none}
+.sb{position:absolute;left:120px;width:660px;font-weight:500;color:#fff;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+.sb.dark{color:#2B2118;text-shadow:none}
+.w{display:inline-block}
+.pill{position:absolute;left:120px;width:720px;box-sizing:border-box;border-radius:999px;text-align:center;font-weight:600}
+</style>
+<div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+<div class="fill" style="background:radial-gradient(ellipse at 50% 30%,#FBF6EA 0%,#F1E4C8 70%,#E6D4AE 100%)"></div><div id="s3-hd" class="hd dark" style="top:450px;font-size:76px"><span class="w">Kulit</span> <span class="w">perlukan</span> <span class="w">masa</span> <span class="w">dan</span> <span class="w">konsisten.</span></div><div id="s3-sb" class="sb dark" style="top:800px;font-size:36px">Hidrat, lembapkan, lindungi.</div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s3-hd .w",{opacity:0,y:30},{opacity:1,y:0,duration:.38,stagger:.09,ease:"power3.out"},0.05);tl.fromTo("#s3-sb",{opacity:0,y:20},{opacity:1,y:0,duration:.4},0.8);
+window.__timelines["s3"] = tl;
+</script>
+</template>
