@@ -22,14 +22,15 @@ CSS = """@font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel.ttf');font
 @font-face{font-family:'PF';src:url('assets/fonts/Playfair.ttf');font-weight:400 900}
 @font-face{font-family:'PFI';src:url('assets/fonts/PlayfairDisplay-Italic.ttf');font-style:italic;font-weight:400 900}
 @font-face{font-family:'InterV';src:url('assets/fonts/Inter.ttf');font-weight:100 900}
-#root{position:absolute;inset:0;font-family:'InterV',sans-serif;color:#fff;font-variant-numeric:lining-nums}
+@font-face{font-family:'Mont';src:url('assets/fonts/Montserrat.woff2') format('woff2');font-weight:100 900}
+#root{position:absolute;inset:0;font-family:'Mont',sans-serif;color:#fff;font-variant-numeric:lining-nums}
 .h,.g,.ln2{font-variant-numeric:lining-nums}
 .p{position:absolute;left:120px;width:768px;text-align:center;color:#fff;padding:30px 36px 34px;border-radius:40px;
  background:linear-gradient(160deg,rgba(74,48,20,.50),rgba(36,22,8,.40));backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
  border:2px solid rgba(255,236,190,.55);box-shadow:0 24px 60px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35)}
-.k{display:inline-block;font-family:'PFI',serif;font-style:italic;font-weight:900;font-size:32px;letter-spacing:.01em;padding:8px 26px 10px;border-radius:14px;background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);border:1.5px solid rgba(255,240,200,.8);color:#2A1A0C;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.h{font-family:'PF',serif;font-weight:900;line-height:1.06;color:#fff;text-shadow:0 3px 0 rgba(30,18,6,.55),0 6px 18px rgba(0,0,0,.45)}
-.g{font-family:'PF',serif;font-style:normal;font-weight:900;background:linear-gradient(180deg,#FFE7A6 0%,#F5B54A 55%,#E08A2A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(40,20,4,.7)) drop-shadow(0 5px 10px rgba(0,0,0,.4))}
+.k{display:inline-block;font-family:'Mont',sans-serif;font-style:normal;font-weight:800;font-size:28px;letter-spacing:.06em;padding:8px 26px 10px;border-radius:14px;background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);border:1.5px solid rgba(255,240,200,.8);color:#2A1A0C;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.h{font-family:'Mont',sans-serif;font-weight:800;line-height:1.12;letter-spacing:-.01em;color:#fff;text-shadow:0 3px 0 rgba(30,18,6,.55),0 6px 18px rgba(0,0,0,.45)}
+.g{font-family:'Mont',sans-serif;font-style:normal;font-weight:800;background:linear-gradient(180deg,#FFE7A6 0%,#F5B54A 55%,#E08A2A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(40,20,4,.7)) drop-shadow(0 5px 10px rgba(0,0,0,.4))}
 .s{font-size:33px;font-weight:500;line-height:1.35;margin-top:12px;color:#FFF7E8;text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .chips{display:flex;gap:14px;margin-top:18px;justify-content:center;flex-wrap:wrap}
 .chip{padding:10px 26px;border-radius:40px;background:linear-gradient(180deg,#F6DC93,#D9A441);color:#2A1A0C;font-weight:800;font-size:28px}
@@ -40,7 +41,7 @@ CSS = """@font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel.ttf');font
 .tag{position:absolute;background:linear-gradient(180deg,#F6DC93,#D9A441);color:#2A1A0C;font-weight:800;font-size:28px;padding:10px 26px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .pill{display:inline-flex;align-items:center;gap:12px;padding:16px 34px 16px 22px;border-radius:60px;background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);color:#2A1A0C;font-weight:900;font-size:33px;margin-top:20px;box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8)}
 .pill svg{width:50px;height:50px;flex:none}
-.ln2{font-family:'PFI',serif;font-style:italic;font-weight:600;font-size:34px;color:#FFF1D0;margin-top:14px}
+.ln2{font-family:'Mont',sans-serif;font-style:normal;font-weight:600;font-size:32px;color:#FFF1D0;margin-top:14px}
 .ing{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .ing div{display:flex;align-items:center;gap:12px;background:rgba(255,250,240,.95);color:#2A1A0C;border-radius:18px;padding:12px 16px;font-weight:800;font-size:29px;text-align:left}
 .ing svg{width:52px;height:52px;flex:none}
@@ -84,13 +85,13 @@ def K(sid, text): return f'<div id="{sid}-k" class="k">{text}</div><br>'
 
 # ---------- scene templates: (sid, pos, y, **args) -> (html, tweens, sfx[(name, t, vol)]) ----------
 def T_hook(sid, pos, y, title, sub, fs=72, kick='CHARMS HYDRA FRESH'):
-    fs = int(fs * 1.15)  # Playfair is narrower than Cinzel: same spec sizes read bigger
+    fs = int(fs * 1.0)  # Montserrat is wide: use spec sizes as given
     h = (f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}">{K(sid, kick)}<div id="{sid}-h" class="h" style="font-size:{fs}px">{title}</div>'
          f'<div id="{sid}-s" class="s" style="font-size:34px">{sub}</div></div>')
     return h, reveal(sid), [('ting', 0.1, 0.4)]
 
 def T_text(sid, pos, y, title, sub, icons=(), fs=56, kick=None):
-    fs = int(fs * 1.15)  # Playfair is narrower than Cinzel: same spec sizes read bigger
+    fs = int(fs * 1.0)  # Montserrat is wide: use spec sizes as given
     chips = ''
     if icons:
         chips = '<div class="chips">' + ''.join(f'<span id="{sid}-i{k}" class="ib2">{ic}{lb}</span>' for k, (ic, lb) in enumerate(icons)) + '</div>'
@@ -102,7 +103,7 @@ def T_text(sid, pos, y, title, sub, icons=(), fs=56, kick=None):
     return h, tw, fx
 
 def T_step(sid, pos, y, n, title, sub, fs=60, lab=None):
-    fs = int(fs * 1.15)  # Playfair is narrower than Cinzel: same spec sizes read bigger
+    fs = int(fs * 1.0)  # Montserrat is wide: use spec sizes as given
     lab = lab or f'LANGKAH {n}'
     h = (f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}">{K(sid, lab)}'
          f'<div id="{sid}-h" class="h" style="font-size:{fs}px"><span class="g">{title}</span></div><div id="{sid}-s" class="s" style="font-size:32px">{sub}</div></div>')
@@ -276,8 +277,8 @@ VIDEOS = {
    ('cta', 2.8, ('M', 14.5, 2.8), 'top', cta(10, 'Lindung setiap hari,', 'di mana pun anda.')),
  ]),
  'video11': ('Demo, Produk & Sijil Halal', 420, [
-   ('hook', 1.8, ('N', 1.0, 1.8), 'top', dict(_y=150, title='Cara saya <span class="g">pakai</span>', sub='Hydra Fresh setiap pagi.', fs=56)),
-   ('step', 2.0, ('N', 2.8, 2.0), 'top', dict(_y=150, n=1, lab='CALIT &amp; RATAKAN', title='Sekata, ringan', sub='', fs=56)),
+   ('hook', 1.8, ('N', 1.0, 1.8), 'top', dict(_y=240, kick='MAK-MAK MUDA', title='Malas nak <span class="g">make up?</span>', sub='Rutin pagi saya yang ringkas.', fs=60)),
+   ('step', 2.0, ('N', 2.8, 2.0), 'top', dict(_y=240, n=1, lab='CALIT &amp; RATAKAN', title='Cepat &amp; ringkas', sub='Sempat sebelum hantar anak.', fs=60)),
    ('prod', 2.4, ('A', 4.7, 2.4), 'top', dict()),
    ('text', 2.2, ('F', 8.2, 2.2), 'top', dict(title='Sekali <span class="g">sapu</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=60)),
    ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
