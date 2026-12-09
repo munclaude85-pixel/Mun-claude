@@ -50,7 +50,7 @@ CSS = """@font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel.ttf');font
 .glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.45) 0%,rgba(255,220,140,0) 70%)}
 .ring{position:absolute;border:3px solid rgba(240,205,130,.45);border-radius:50%}"""
 
-CLEAN = {'video11', 'video12', 'video13', 'video14', 'video15', 'video16', 'video17'}  # no boxes/frames: text straight on full-screen footage, product shots push in
+CLEAN = {'video7', 'video11', 'video12', 'video13', 'video14', 'video15', 'video16', 'video17'}  # no boxes/frames: text straight on full-screen footage, product shots push in
 CLEAN_CSS = """.p{background:none!important;border:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
 .s,.ln2{text-shadow:0 2px 4px rgba(0,0,0,.7),0 0 14px rgba(0,0,0,.55)}
 .scrim{position:absolute;left:0;width:1080px;pointer-events:none}
@@ -166,7 +166,7 @@ def T_cta(sid, pos, y, l1, l2, btn, line):
           f'tl.fromTo("#{sid}-b svg",{{rotation:0}},{{rotation:-12,duration:0.15,yoyo:true,repeat:3,ease:"sine.inOut"}},1.45);')
     return h, tw, [('pop', 0.32, 0.5), ('ting', 1.4, 0.35)]
 
-def T_halal(sid, pos, y, title, sub, tag='Sijil Pengesahan Halal Malaysia', clean=False):
+def T_halal(sid, pos, y, title, sub, tag='Sijil Pengesahan Halal Malaysia', clean=False, zsc=1.55):
     """Halal certificate shown big, then a slow push-in on the Hydra Fresh line, highlighted."""
     W = 1000 if clean else 880; H = int(W * 1031 / 1280); k = W / 1280; top0 = y + 250
     hl = (int(262 * k), int(576 * k), int(472 * k), int(34 * k))  # 'CHARMS HYDRA FRESH TINTED MOISTURISER' row in image px
@@ -181,7 +181,7 @@ def T_halal(sid, pos, y, title, sub, tag='Sijil Pengesahan Halal Malaysia', clea
                   )
     tw = reveal(sid, True, False)
     tw += (f'tl.fromTo("#{sid}-c0",{{y:120,opacity:0}},{{y:0,opacity:1,duration:0.5,ease:"power3.out"}},0.15);'
-           f'tl.fromTo("#{sid}-z",{{scale:1}},{{scale:1.55,duration:1.3,ease:"power2.inOut"}},0.8);'
+           f'tl.fromTo("#{sid}-z",{{scale:1}},{{scale:{zsc},duration:1.3,ease:"power2.inOut"}},0.8);'
            f'tl.fromTo("#{sid}-hl",{{opacity:0,scaleX:0.2}},{{opacity:1,scaleX:1,duration:0.35,ease:"power2.out"}},1.5);')
     return h, tw, [('ting', 0.1, 0.4), ('pop', 1.5, 0.45)]
 
@@ -282,13 +282,11 @@ VIDEOS = {
    ('cta', 2.6, ('G', 5.4, 2.6), 'top', cta(4, 'Lindung UVA &amp; UVB,', 'setiap pagi.')),
  ]),
  'video7': ('Halal dan Bukti Sains', 420, [
-   ('hook', 2.0, ('M', 0.0, 2.0), 'top', dict(title='Halal ke produk ni?', sub='Ini buktinya.', fs=56)),
-   ('prod', 2.2, ('M', 2.0, 2.2), 'top', dict()),
-   ('bukti', 2.2, None, 'top', dict(title='Ujian DNA <span class="g">halal</span>', sub='Diuji oleh penyelidik UTHM.', cards=[('jhpr.jpg', 'Jurnal JHPR, 2023')])),
-   ('text', 2.8, ('M', 4.2, 2.2), 'top', dict(title='<span class="g">Keputusannya?</span>', sub='Tiada DNA babi dikesan dalam produk CHARMS yang diuji.', fs=56)),
-   ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
-   ('text', 2.0, ('L', 0.0, 2.0), 'top', dict(title='Formula <span class="g">3 dalam 1</span>', sub='Lembap, lindung &amp; tint.', fs=50)),
-   ('cta', 2.6, ('M', 6.4, 2.1), 'top', cta(7, 'Halal &amp;', 'berasaskan kajian.')),
+   ('hook', 2.4, ('M', 3.0, 2.4), 'top', dict(_y=240, _zoom=(1.3, 1.4, '45% 45%'), kick='MAK-MAK TANYA', title='Halal ke <span class="g">produk ni?</span>', sub='Ini buktinya.', fs=58)),
+   ('prod', 2.2, ('M', 5.6, 2.2), 'top', dict(_y=250, _zoom=(1.35, 1.45, '55% 45%'))),
+   ('halal', 3.4, None, 'top', dict(zsc=2.2, title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
+   ('cert', 3.4, None, 'top', dict(img='journal.jpg', off=0.15, org='0% 62%', sc=1.5, title='Ada <span class="g">kajian saintifik</span>', sub='Jurnal saintifik tentang produk CHARMS.')),
+   ('cta', 3.6, ('M', 8.6, 3.6), 'top', dict(cta(7, 'Halal &amp;', 'berasaskan kajian.'), _zoom=(1.3, 1.4, '35% 55%'))),
  ]),
  'video8': ('Pilih Saiz', 400, [
    ('hook', 2.0, ('J', 0.0, 2.0), 'top', dict(title='Saiz mana <span class="g">sesuai?</span>', sub='Ada 3 pilihan.', fs=58)),
