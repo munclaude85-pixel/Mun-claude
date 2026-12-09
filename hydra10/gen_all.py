@@ -277,8 +277,8 @@ VIDEOS = {
    ('cta', 2.8, ('M', 14.5, 2.8), 'top', cta(10, 'Lindung setiap hari,', 'di mana pun anda.')),
  ]),
  'video11': ('Demo, Produk & Sijil Halal', 420, [
-   ('hook', 1.8, ('N', 1.0, 1.8), 'top', dict(_y=240, kick='MAK-MAK MUDA', title='Malas nak <span class="g">make up?</span>', sub='Rutin pagi saya yang ringkas.', fs=60)),
-   ('step', 2.0, ('N', 2.8, 2.0), 'top', dict(_y=240, n=1, lab='CALIT &amp; RATAKAN', title='Cepat &amp; ringkas', sub='Sempat sebelum hantar anak.', fs=60)),
+   ('hook', 1.8, ('N', 1.0, 1.8), 'top', dict(_y=240, kick='POV: MAK-MAK SIBUK', title='Tak sempat <span class="g">bersiap</span> pagi-pagi?', sub='Anak dah tunggu dalam kereta.', fs=60)),
+   ('step', 2.0, ('N', 2.8, 2.0), 'top', dict(_y=240, n=1, lab='CALIT &amp; RATAKAN', title='Cepat &amp; ringkas', sub='Calit, ratakan, terus gerak.', fs=60)),
    ('prod', 2.4, ('A', 4.7, 2.4), 'top', dict()),
    ('text', 2.2, ('F', 8.2, 2.2), 'top', dict(title='Sekali <span class="g">sapu</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=60)),
    ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
