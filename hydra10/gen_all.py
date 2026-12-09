@@ -337,9 +337,9 @@ VIDEOS = {
    ('hook', 2.4, ('B', 0.3, 2.4), 'top', dict(_y=230, _dzo='50% 0%', kick='MAK-MAK', title='Make up selalu <span class="g">bertompok?</span>', sub='Mungkin kulit tengah kering.', fs=54)),
    ('step', 2.2, ('B', 2.7, 2.2), 'top', dict(_y=230, _dzo='50% 0%', n=1, lab='LEMBAPKAN DULU', title='Sapu nipis', sub='Ratakan di seluruh muka.', fs=56)),
    ('prod', 2.2, ('I', 0.3, 1.8), 'top', dict(_y=250, _zoom=(1.35, 1.45, '12% 62%'))),
-   ('text', 2.0, ('I', 2.2, 1.6), 'top', dict(_y=240, _zoom=(1.5, 1.6, '12% 62%'), title='Satu balang, <span class="g">3 fungsi</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=54)),
+   ('text', 2.0, ('I', 6.3, 1.8), 'top', dict(_y=240, _zoom=(1.45, 1.55, '15% 64%'), title='Satu balang, <span class="g">3 fungsi</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=54)),
    ('cert', 3.4, None, 'top', dict(img='uthm_news.jpg', off=0.2, org='0% 82%', sc=1.3, title='Dikaji bersama <span class="g">UTHM</span>', sub='Kerjasama kajian produk CHARMS.')),
-   ('cta', 2.8, ('I', 3.9, 2.2), 'top', dict(cta(13, 'Lembap, tint', '&amp; SPF50+ PA++++.'), _zoom=(1.5, 1.6, '5% 58%'))),
+   ('cta', 2.8, ('I', 2.2, 2.2), 'top', dict(cta(13, 'Lembap, tint', '&amp; SPF50+ PA++++.'), _zoom=(1.5, 1.6, '5% 58%'))),
  ]),
  'video14': ('Kulit Kering Tak Sempat Skincare', 420, [
    ('hook', 2.4, ('E', 1.8, 2.4), 'top', dict(_y=240, _dzo='40% 0%', _dsc=(1.6, 1.75), kick='POV: KULIT KERING', title='Tak sempat <span class="g">skincare</span> berlapis?', sub='Satu langkah je pagi ni.', fs=52)),
@@ -368,8 +368,8 @@ VIDEOS = {
  'video17': ('Jeragat Tanpa Make Up Tebal', 420, [
    ('hook', 2.2, ('N', 4.8, 2.2), 'top', dict(_y=240, _dzo='15% 55%', _dsc=(1.55, 1.7), kick='POV: MAK-MAK', title='Nak nampak <span class="g">sekata</span> tanpa make up tebal?', sub='Untuk yang ada jeragat.', fs=54)),
    ('step', 1.8, ('N', 7.0, 1.8), 'top', dict(_y=240, _dzo='12% 35%', n=1, lab='SAPU NIPIS', title='Ratakan perlahan', sub='Tint ringan, tak berat.', fs=56)),
-   ('prod', 2.2, ('I', 6.3, 2.0), 'top', dict(_y=250, _zoom=(1.3, 1.4, '15% 62%'))),
-   ('text', 2.0, ('I', 8.35, 1.8), 'top', dict(_y=240, _zoom=(1.45, 1.55, '15% 64%'), title='Lembap, lindung <span class="g">&amp; tint</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=46)),
+   ('prod', 2.2, ('I', 4.5, 1.6), 'top', dict(_y=250, _zoom=(1.35, 1.45, '12% 62%'))),
+   ('text', 2.0, ('I', 8.2, 1.9), 'top', dict(_y=240, _zoom=(1.45, 1.55, '15% 64%'), title='Lembap, lindung <span class="g">&amp; tint</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=46)),
    ('cert', 3.4, None, 'top', dict(img='journal.jpg', off=0.15, org='0% 62%', sc=1.3, title='Tona sekata, <span class="g">ada kajian</span>', sub='Jurnal saintifik tentang CHARMS & tona kulit, 2025.')),
    ('cta', 3.4, ('I', 10.2, 3.0), 'top', dict(cta(17, 'Ringan &amp; sekata,', 'setiap hari.'), _zoom=(1.3, 1.42, '15% 60%'))),
  ]),
