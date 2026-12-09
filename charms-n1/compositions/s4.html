@@ -25,18 +25,12 @@
 .rw span{display:block;font-size:30px;font-weight:500;color:#3A2E1A;margin-top:4px}
 </style>
 <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
-<video id="s4-vid" class="clip" data-start="0" data-duration="4" data-media-start="0.0" data-playback-rate="1" muted playsinline src="assets/media/clipA.mp4" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
-<div id="s4-pn" class="pn"><div class="tag">Krim hidrasi malam</div><div class="h" id="s4-h"><span class="w">CHARMS</span> <span class="w g">Advance</span> <span class="w">Night</span> <span class="w">Spa</span></div></div>
-
+<div class="fill" style="background:radial-gradient(ellipse at 50% 30%,#FBF6EA 0%,#F1E4C8 70%,#E6D4AE 100%)"></div><div id="s4-pn" class="pn" style="background:transparent;box-shadow:none;padding-left:0"><div class="tag">Dalam balang ini</div><div class="h"><span class="w">Tripeptide</span> <span class="w">dan</span> <span class="w g">Niacinamide</span></div></div><div id="s4-card" style="position:absolute;left:220px;top:590px;width:640px;height:520px;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(120,84,20,.28)"><img id="s4-img" src="assets/media/glow.jpg" style="width:640px;height:520px;object-fit:cover"></div><div id="s4-s" class="s" style="position:absolute;left:120px;width:660px;top:1134px;font-family:Poppins">Sokong kulit nampak lebih kenyal.</div>
 </div>
 <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-tl.fromTo("#s4-vid",{scale:1.0,transformOrigin:"22% 40%"},{scale:1.4,transformOrigin:"22% 40%",duration:4,ease:"power1.inOut"},0);
-tl.fromTo("#s4-pn",{y:30},{y:0,duration:.5,ease:"power3.out"},0);
-tl.fromTo("#s4-h .w",{opacity:0,y:24},{opacity:1,y:0,duration:.34,stagger:.08,ease:"power3.out"},0.05);
-
-
+tl.fromTo("#s4-pn .w",{opacity:0,y:24},{opacity:1,y:0,duration:.34,stagger:.08,ease:"power3.out"},0.05);tl.fromTo("#s4-card",{opacity:0,y:50,scale:.96},{opacity:1,y:0,scale:1,duration:.5,ease:"power3.out"},0.3);tl.fromTo("#s4-img",{scale:1},{scale:1.1,duration:3.5,ease:"none"},0);tl.fromTo("#s4-s",{opacity:0,y:16},{opacity:1,y:0,duration:.4},0.9);
 window.__timelines["s4"] = tl;
 </script>
 </template>
