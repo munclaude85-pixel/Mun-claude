@@ -337,7 +337,7 @@ VIDEOS = {
    ('hook', 2.4, ('B', 0.3, 2.4), 'top', dict(_y=230, _dzo='50% 0%', kick='MAK-MAK', title='Make up selalu <span class="g">bertompok?</span>', sub='Mungkin kulit tengah kering.', fs=54)),
    ('step', 2.2, ('B', 2.7, 2.2), 'top', dict(_y=230, _dzo='50% 0%', n=1, lab='LEMBAPKAN DULU', title='Sapu nipis', sub='Ratakan di seluruh muka.', fs=56)),
    ('prod', 2.2, ('I', 0.3, 1.8), 'top', dict(_y=250, _zoom=(1.35, 1.45, '12% 62%'))),
-   ('text', 2.0, ('I', 6.3, 1.8), 'top', dict(_y=240, _zoom=(1.45, 1.55, '15% 64%'), title='Satu balang, <span class="g">3 fungsi</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=54)),
+   ('text', 2.0, ('R', 2.6, 2.0), 'top', dict(_y=240, _zoom=(1.0, 1.08, '50% 60%'), title='Satu balang, <span class="g">3 fungsi</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=54)),
    ('cert', 3.4, None, 'top', dict(img='uthm_news.jpg', off=0.2, org='0% 82%', sc=1.3, title='Dikaji bersama <span class="g">UTHM</span>', sub='Kerjasama kajian produk CHARMS.')),
    ('cta', 2.8, ('I', 2.2, 2.2), 'top', dict(cta(13, 'Lembap, tint', '&amp; SPF50+ PA++++.'), _zoom=(1.5, 1.6, '5% 58%'))),
  ]),
@@ -387,7 +387,7 @@ def check_overlaps():
     for a, b in zip(used, used[1:]):
         if a[:2] == b[:2]: assert b[2] >= a[3] - 1e-6, f'overlap {a} {b}'
     prod = sorted((sc[2][0], sc[2][1], sc[2][1] + sc[2][2], v) for v in ['video12', 'video13', 'video14', 'video15', 'video16', 'video17'] if v in VIDEOS
-                  for sc in VIDEOS[v][2] if sc[2] and sc[2][0] in 'AOQGHI')
+                  for sc in VIDEOS[v][2] if sc[2] and sc[2][0] in 'AOQGHIR')
     for a, b in zip(prod, prod[1:]):
         if a[0] == b[0]: assert b[1] >= a[2] - 1e-6, f'product footage repeats across videos: {a} {b}'
     print('footage: no repeats within a video, no cuts spanned;', len(used), 'segments')
