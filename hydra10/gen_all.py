@@ -27,9 +27,9 @@ CSS = """@font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel.ttf');font
 .p{position:absolute;left:120px;width:768px;text-align:center;color:#fff;padding:30px 36px 34px;border-radius:40px;
  background:linear-gradient(160deg,rgba(74,48,20,.50),rgba(36,22,8,.40));backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
  border:2px solid rgba(255,236,190,.55);box-shadow:0 24px 60px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35)}
-.k{display:inline-block;font-weight:800;font-size:28px;letter-spacing:.22em;padding:8px 22px 8px 26px;border-radius:30px;background:rgba(42,26,12,.6);border:1.5px solid rgba(240,205,130,.7);color:#FFE9B8;margin-bottom:14px}
-.h{font-family:'PF',serif;font-weight:700;line-height:1.06;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.35)}
-.g{font-family:'PFI',serif;font-style:italic;font-weight:700;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 50%,#D9A441 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.k{display:inline-block;font-family:'PFI',serif;font-style:italic;font-weight:900;font-size:32px;letter-spacing:.01em;padding:8px 26px 10px;border-radius:14px;background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);border:1.5px solid rgba(255,240,200,.8);color:#2A1A0C;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.h{font-family:'PF',serif;font-weight:900;line-height:1.06;color:#fff;text-shadow:0 3px 0 rgba(30,18,6,.55),0 6px 18px rgba(0,0,0,.45)}
+.g{font-family:'PF',serif;font-style:normal;font-weight:900;background:linear-gradient(180deg,#FFE7A6 0%,#F5B54A 55%,#E08A2A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(40,20,4,.7)) drop-shadow(0 5px 10px rgba(0,0,0,.4))}
 .s{font-size:33px;font-weight:500;line-height:1.35;margin-top:12px;color:#FFF7E8;text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .chips{display:flex;gap:14px;margin-top:18px;justify-content:center;flex-wrap:wrap}
 .chip{padding:10px 26px;border-radius:40px;background:linear-gradient(180deg,#F6DC93,#D9A441);color:#2A1A0C;font-weight:800;font-size:28px}
@@ -79,7 +79,7 @@ def T_hook(sid, pos, y, title, sub, fs=72, kick='CHARMS HYDRA FRESH'):
     fs = int(fs * 1.15)  # Playfair is narrower than Cinzel: same spec sizes read bigger
     h = (f'<div id="{sid}-p" class="p" style="{pstyle(pos, y)}">{K(sid, kick)}<div id="{sid}-h" class="h" style="font-size:{fs}px">{title}</div>'
          f'<div id="{sid}-s" class="s" style="font-size:34px">{sub}</div></div>')
-    return h, reveal(sid), [('sparkle', 0.1, 0.4)]
+    return h, reveal(sid), [('ting', 0.1, 0.4)]
 
 def T_text(sid, pos, y, title, sub, icons=(), fs=56, kick=None):
     fs = int(fs * 1.15)  # Playfair is narrower than Cinzel: same spec sizes read bigger
@@ -107,7 +107,7 @@ def T_prod(sid, pos, y, note=None, chips=('Lembap', 'Lindung', 'Tint')):
          f'<div id="{sid}-h" class="h" style="font-size:{78 if pos == "top" else 64}px">Hydra <span class="g">Fresh</span></div>'
          f'<div id="{sid}-s" class="s" style="margin-top:8px;font-size:{31 if pos == "top" else 28}px">Tinted Moisturiser · <b>SPF50+ PA++++</b></div><div class="chips">{ch}</div>{nt}</div>')
     tw = reveal(sid) + ''.join(pop(f'#{sid}-c{k}', 0.45 + 0.12 * k) for k in range(len(chips)))
-    return h, tw, [('sparkle', 0.12, 0.4), ('pop', 0.45, 0.4)]
+    return h, tw, [('ting', 0.12, 0.4), ('pop', 0.45, 0.4)]
 
 def card_dims(img, maxw=480, maxh=440):
     w, h = Image.open(f'{SH}/img/{img}').size
@@ -152,7 +152,7 @@ def T_cta(sid, pos, y, l1, l2, btn, line):
           f'tl.fromTo("#{sid}-s",{{opacity:0,y:12}},{{opacity:1,y:0,duration:0.35,ease:"power2.out"}},0.5);'
           f'tl.to("#{sid}-b",{{scale:1.06,duration:0.3,yoyo:true,repeat:1,ease:"sine.inOut"}},1.4);'
           f'tl.fromTo("#{sid}-b svg",{{rotation:0}},{{rotation:-12,duration:0.15,yoyo:true,repeat:3,ease:"sine.inOut"}},1.45);')
-    return h, tw, [('pop', 0.32, 0.5), ('sparkle', 1.4, 0.35)]
+    return h, tw, [('pop', 0.32, 0.5), ('ting', 1.4, 0.35)]
 
 def T_halal(sid, pos, y, title, sub, tag='Sijil Pengesahan Halal Malaysia'):
     """Halal certificate shown big, then a slow push-in on the Hydra Fresh line, highlighted."""
@@ -170,7 +170,7 @@ def T_halal(sid, pos, y, title, sub, tag='Sijil Pengesahan Halal Malaysia'):
     tw += (f'tl.fromTo("#{sid}-c0",{{y:120,opacity:0}},{{y:0,opacity:1,duration:0.5,ease:"power3.out"}},0.15);'
            f'tl.fromTo("#{sid}-z",{{scale:1}},{{scale:1.55,duration:1.3,ease:"power2.inOut"}},0.8);'
            f'tl.fromTo("#{sid}-hl",{{opacity:0,scaleX:0.2}},{{opacity:1,scaleX:1,duration:0.35,ease:"power2.out"}},1.5);')
-    return h, tw, [('sparkle', 0.1, 0.4), ('pop', 1.5, 0.45)]
+    return h, tw, [('ting', 0.1, 0.4), ('pop', 1.5, 0.45)]
 
 T = dict(hook=T_hook, text=T_text, step=T_step, prod=T_prod, bukti=T_bukti, ingr=T_ingr, cta=T_cta, halal=T_halal)
 
@@ -187,6 +187,7 @@ C = {
  8: ('Tekan bakul kuning sekarang', 'Tengok harga setiap saiz.'),
  9: ('Cuba jenguk bakul kuning', 'Mana tahu ada harga yang sesuai.'),
  10: ('Cuba tengok bakul kuning sekarang', 'Tengok dulu, tak rugi.'),
+ 11: ('Tekan bakul kuning sekarang', 'Tengok dulu harga terkini.'),
 }
 def cta(n, l1, l2): return dict(l1=l1, l2=l2, btn=C[n][0], line=C[n][1])
 
@@ -264,6 +265,15 @@ VIDEOS = {
    ('text', 2.2, ('H', 11.25, 2.2), 'top', dict(title='Sekali <span class="g">sapu</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=56)),
    ('bukti', 2.2, None, 'top', dict(title='Hasil <span class="g">penyelidikan</span>', sub='Anugerah RISE 2023, UTHM.', cards=[('rise_cert.jpg', 'Sijil Anugerah RISE 2023')])),
    ('cta', 2.8, ('M', 14.5, 2.8), 'top', cta(10, 'Lindung setiap hari,', 'di mana pun anda.')),
+ ]),
+ 'video11': ('Demo, Produk & Sijil Halal', 420, [
+   ('hook', 2.0, ('E', 0.3, 2.0), 'bot', dict(title='Cara saya <span class="g">pakai</span>', sub='Hydra Fresh setiap pagi.', fs=52)),
+   ('step', 2.4, ('E', 2.3, 2.4), 'bot', dict(n=1, title='Titik sikit', sub='Ambil sedikit, titik di muka.', fs=46)),
+   ('step', 2.2, ('E', 4.7, 2.2), 'bot', dict(n=2, title='Ratakan', sub='Sapu perlahan hingga sekata.', fs=46)),
+   ('text', 1.8, ('E', 8.6, 1.75), 'bot', dict(title='Siap, <span class="g">nampak segar</span>', sub='Lembap, lindung &amp; tint.', fs=46)),
+   ('prod', 2.2, ('A', 4.7, 2.2), 'top', dict()),
+   ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
+   ('cta', 2.8, ('F', 8.2, 2.25), 'top', cta(11, 'Halal, lembap', '&amp; SPF50+ PA++++.')),
  ]),
 }
 
@@ -352,12 +362,12 @@ window.__timelines["{sid}"] = tl;
 </template>
 ''')
         hosts.append(f'<div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{t:.2f}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>')
-        if not any(rt < 0.5 for _, rt, _ in fx): fx = [('sparkle', 0.1, 0.4)] + fx  # every text reveal gets a 'ting'
+        if not any(rt < 0.5 for _, rt, _ in fx): fx = [('ting', 0.1, 0.4)] + fx  # every text reveal gets a 'ting'
         sfx += [(n, round(t + rt, 2), v) for n, rt, v in fx]
         t += dur
     total = round(t, 2)
     sfx = [x for x in sfx if not x[0].startswith('whoosh')]  # no whoosh ('zass') SFX, per user request
-    DUR = {'click-soft': 0.36, 'pop': 0.72, 'sparkle': 1.8, 'whoosh-short': 0.57, 'whoosh': 0.57}
+    DUR = {'ting': 0.35, 'click-soft': 0.36, 'pop': 0.72, 'whoosh-short': 0.57, 'whoosh': 0.57}
     lanes = {2: -1, 3: -1, 4: -1, 5: -1, 7: -1, 8: -1, 9: -1}; auds = []
     for j, (n, s, v) in enumerate(sorted(sfx, key=lambda x: x[1]), 1):
         s = max(0, s); dd = min(DUR[n], round(total - s, 2))
