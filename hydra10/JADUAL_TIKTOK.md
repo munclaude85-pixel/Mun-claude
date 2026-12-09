@@ -1,0 +1,15 @@
+# Jadual TikTok @cikmurnicharms (Hydra Fresh)
+
+Tetapan setiap post: Public, komen/duet/stitch dibuka, disclosure "Your Brand" ON,
+cover sendiri (covers/cover_Vxx.jpg), lagu CML volume 80, bunyi asal video 70.
+
+| Video | Masa (MYT) | Lagu | Saiz bakul kuning | Hashtag masalah | Zernio post ID |
+|---|---|---|---|---|---|
+| V11 Demo Produk Sijil | 9 Dis 2026, 2:07 ptg (dah publish) | Run / seaside / early morning | 15g | #kulitkering | 6b18f01f77009a77fa4986e9 |
+| V12 Kering Tegang | 10 Dis 2026, 7:00 pagi | Little Things | 15g | #kulitkering | 6b18f05b37cc860ba7095063 |
+| V14 Kering Tak Sempat | 11 Dis 2026, 7:00 pagi | Run / seaside / early morning | 15g | #kulitkering | 6b18f063c42457f5bc3c1611 |
+| V15 Jeragat Tak Yakin | 12 Dis 2026, 7:00 pagi | Little Things | 15g | #jeragat | 6b18f06637cc860ba70950a0 |
+| V16 Jeragat Panas | 13 Dis 2026, 7:00 pagi | Run / seaside / early morning | 30g | #jeragat | 6b18f06ac42457f5bc3c162b |
+| V17 Jeragat Sekata | 14 Dis 2026, 7:00 pagi | Little Things | 30g | #jeragat | 6b18f06ec1e27c2353816f04 |
+
+V13 ditangguh (tunggu video tekstur bekas 30g).
