@@ -12,7 +12,7 @@ SH = f'{ROOT}/_shared'
 FT = '/tmp/claude-0/s/987036156507/scratchpad/ft'   # source footage (downloaded from Drive)
 CLIPS = {f.split('_')[0]: f for f in os.listdir(FT)} if os.path.isdir(FT) else {}
 FLIP = set()                                # never mirror the user's footage (user request)
-CROP = {'D': 'crop=316:562:43:39'}         # D has a black bar on the left
+CROP = {'D': 'crop=316:562:43:39', 'P': 'crop=360:500:0:0'}  # P: cut the bottom so the jar in her other hand stays out         # D has a black bar on the left
 # Jar size per clip (one size per video, except video8 which shows all 3):
 #   squat jar, white liner (same jars/session): A, C, F, E   tall frosted jar: G, H 0-11.2, I   talent jar: B, D
 #   small 5g (clear glass): H 11.2-15, L, M     J: lineup of all 3 sizes
@@ -326,12 +326,12 @@ VIDEOS = {
    ('cta', 2.8, ('O', 6.4, 2.8), 'top', dict(cta(11, 'Halal, lembap', '&amp; SPF50+ PA++++.'), _zoom=(1.25, 1.45, '50% 72%'))),
  ]),
  'video12': ('Kulit Kering Tegang', 420, [
-   ('hook', 2.4, ('N', 0.2, 2.4), 'top', dict(_y=240, kick='KULIT KERING?', title='Muka rasa <span class="g">tegang</span> pagi-pagi?', sub='Ramai mak-mak alami.', fs=60)),
-   ('step', 2.2, ('N', 2.6, 2.2), 'top', dict(_y=240, n=1, lab='CALIT &amp; RATAKAN', title='Lembap &amp; ringan', sub='Tekstur mudah diratakan.', fs=60)),
-   ('prod', 2.2, ('A', 0.0, 2.2), 'top', dict(_y=250, _zoom=(1.0, 1.12, '50% 55%'))),
-   ('text', 2.0, ('A', 2.3, 2.0), 'top', dict(_y=240, _zoom=(1.3, 1.45, '45% 55%'), title='Lembap sambil <span class="g">dilindungi</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=54)),
+   ('hook', 2.4, ('P', 2.7, 2.4), 'top', dict(_y=240, _dzo='50% 50%', _dsc=(1.0, 1.04), kick='KULIT KERING?', title='Muka rasa <span class="g">tegang</span> pagi-pagi?', sub='Ramai mak-mak alami.', fs=60)),
+   ('step', 2.2, ('P', 5.2, 2.2), 'top', dict(_y=240, _dzo='50% 50%', _dsc=(1.0, 1.04), n=1, lab='CALIT &amp; RATAKAN', title='Lembap &amp; ringan', sub='Tekstur mudah diratakan.', fs=60)),
+   ('prod', 2.2, ('Q', 0.2, 2.2), 'top', dict(_y=250, _zoom=(1.0, 1.12, '50% 40%'))),
+   ('text', 2.0, ('Q', 3.0, 2.0), 'low', dict(_zoom=(1.2, 1.38, '50% 30%'), title='Lembap sambil <span class="g">dilindungi</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=54)),
    ('cert', 3.4, None, 'top', dict(img='spf.jpg', org='5% 95%', sc=1.4, title='Lindungan <span class="g">SPF diuji</span>', sub='Laporan ujian SPF di makmal.')),
-   ('cta', 2.8, ('A', 4.4, 2.8), 'top', dict(cta(12, 'Kulit kering?', 'Mula dengan lembap.'), _zoom=(1.05, 1.18, '30% 75%'))),
+   ('cta', 2.8, ('Q', 7.0, 2.8), 'top', dict(cta(12, 'Kulit kering?', 'Mula dengan lembap.'), _zoom=(1.15, 1.3, '50% 80%'))),
  ]),
  'video13': ('Kulit Kering Make Up Bertompok', 420, [
    ('hook', 2.4, ('B', 0.3, 2.4), 'top', dict(_y=230, _dzo='50% 0%', kick='MAK-MAK', title='Make up selalu <span class="g">bertompok?</span>', sub='Mungkin kulit tengah kering.', fs=54)),
@@ -343,11 +343,11 @@ VIDEOS = {
  ]),
  'video14': ('Kulit Kering Tak Sempat Skincare', 420, [
    ('hook', 2.4, ('E', 1.8, 2.4), 'top', dict(_y=240, _dzo='40% 0%', _dsc=(1.6, 1.75), kick='POV: KULIT KERING', title='Tak sempat <span class="g">skincare</span> berlapis?', sub='Satu langkah je pagi ni.', fs=52)),
-   ('step', 2.2, ('E', 4.2, 2.2), 'bot', dict(n=1, lab='CALIT &amp; RATAKAN', title='Siap, terus gerak', sub='Lembap, lindung &amp; tint.', fs=50)),
-   ('prod', 2.2, ('Q', 0.2, 2.2), 'top', dict(_y=250, _zoom=(1.0, 1.12, '50% 40%'))),
-   ('text', 2.0, ('Q', 3.0, 2.0), 'low', dict(_zoom=(1.2, 1.38, '50% 30%'), title='Sekali <span class="g">sapu</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=60)),
+   ('step', 2.2, ('E', 4.2, 2.2), 'top', dict(_y=240, _dzo='25% 0%', _dsc=(1.7, 1.8), n=1, lab='CALIT &amp; RATAKAN', title='Siap, terus gerak', sub='Lembap, lindung &amp; tint.', fs=50)),
+   ('prod', 2.2, ('A', 0.0, 2.2), 'top', dict(_y=250, _zoom=(1.0, 1.12, '50% 55%'))),
+   ('text', 2.0, ('A', 2.3, 2.0), 'top', dict(_y=240, _zoom=(1.3, 1.45, '45% 55%'), title='Sekali <span class="g">sapu</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=60)),
    ('halal', 3.4, None, 'top', dict(title='Pilihan <span class="g">halal</span>', sub='Untuk mak-mak. Disahkan Halal JAKIM.')),
-   ('cta', 2.8, ('Q', 7.0, 2.8), 'top', dict(cta(14, 'Ringkas untuk', 'mak-mak sibuk.'), _zoom=(1.15, 1.3, '50% 80%'))),
+   ('cta', 2.8, ('A', 4.4, 2.8), 'top', dict(cta(14, 'Ringkas untuk', 'mak-mak sibuk.'), _zoom=(1.05, 1.18, '30% 75%'))),
  ]),
  'video15': ('Jeragat Tak Yakin', 420, [
    ('hook', 2.4, ('D', 0.3, 2.4), 'top', dict(_y=230, _dzo='0% 0%', kick='ADA JERAGAT?', title='Rasa <span class="g">tak yakin</span> tanpa make up?', sub='Cuba rutin pagi ringkas ni.', fs=52)),
@@ -398,9 +398,9 @@ def make_seg(dst, clip, ss, sd, out, mode=None):
     if speed < 0.97:
         vf += [f'setpts=PTS/{speed:.4f}', 'minterpolate=fps=30:mi_mode=blend']
     if clip in FLIP: vf.append('hflip')
-    if clip == 'D':  # D is a tight close-up: show it smaller over a soft blurred fill so the face isn't too near (user request)
+    if clip in ('D', 'P'):  # D is a tight close-up: show it smaller over a soft blurred fill so the face isn't too near (user request)
         vf += ['split[a][b]', '[a]scale=1080:1920,gblur=sigma=40,eq=brightness=-0.12[bg]', '[b]scale=860:-2:flags=lanczos,unsharp=5:5:0.5,format=yuva420p,geq=lum=lum(X\\,Y):cb=cb(X\\,Y):cr=cr(X\\,Y):a=255*min(1\\,min(min(X\\,W-X)\\,min(Y\\,H-Y))/90)[fg]',
-               '[bg][fg]overlay=(W-w)/2:(H-h)/2+40']
+               f"[bg][fg]overlay=(W-w)/2:(H-h)/2+{120 if clip == 'P' else 40}"]
     else:
         vf += ['scale=1080:1920:flags=lanczos', f"scale=w='1080*(1+0.06*t/{out})':h=-2:eval=frame:flags=lanczos",
                'crop=1080:1920', 'unsharp=5:5:0.5']
