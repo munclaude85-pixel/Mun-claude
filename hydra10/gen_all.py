@@ -276,8 +276,8 @@ VIDEOS = {
    ('cta', 2.8, ('M', 14.5, 2.8), 'top', cta(10, 'Lindung setiap hari,', 'di mana pun anda.')),
  ]),
  'video11': ('Demo, Produk & Sijil Halal', 420, [
-   ('hook', 1.8, ('E', 1.8, 1.8), 'bot', dict(title='Cara saya <span class="g">pakai</span>', sub='Hydra Fresh setiap pagi.', fs=56)),
-   ('step', 2.0, ('E', 3.6, 2.0), 'bot', dict(n=1, lab='CALIT &amp; RATAKAN', title='Sekata, ringan', sub='Sapu perlahan di seluruh muka.', fs=50)),
+   ('hook', 1.8, ('N', 1.0, 1.8), 'top', dict(_y=150, title='Cara saya <span class="g">pakai</span>', sub='Hydra Fresh setiap pagi.', fs=56)),
+   ('step', 2.0, ('N', 2.8, 2.0), 'top', dict(_y=150, n=1, lab='CALIT &amp; RATAKAN', title='Sekata, ringan', sub='', fs=56)),
    ('prod', 2.4, ('A', 4.7, 2.4), 'top', dict()),
    ('text', 2.2, ('F', 8.2, 2.2), 'top', dict(title='Sekali <span class="g">sapu</span>', sub='', icons=[(DROP, 'Lembap'), (SUN, 'Lindung'), (TINT, 'Tint')], fs=60)),
    ('halal', 3.0, None, 'top', dict(title='Sijil <span class="g">Halal JAKIM</span>', sub='Hydra Fresh Tinted Moisturiser tersenarai.')),
@@ -349,7 +349,7 @@ def build(vid, keep_footage=False):
                 log.append(f'  s{i} {seg[:3]} faces(top,bottom)={face_top(fp)} panel y={Y}')
             if vid in CLEAN:
                 clips.append(f'<video id="v{i}" class="clip" src="assets/footage/s{i}.mp4" data-start="{t:.2f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>')
-                if seg[0] != 'E':  # product footage: slow push-in
+                if seg[0] not in 'EN':  # product footage: slow push-in
                     zoom.append(f'tl.fromTo("#v{i}",{{scale:1.0}},{{scale:1.22,duration:{dur},ease:"none"}},{t:.2f});')
             elif kind == 'cta':
                 clips.append(f'<div id="ctabg" class="clip" data-start="{t:.2f}" data-duration="{dur}" data-track-index="6" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 40%,#8A6430 0%,#5A3C18 40%,#2A1A0C 100%);z-index:1"></div>')
@@ -359,7 +359,8 @@ def build(vid, keep_footage=False):
         for img, _ in args.get('cards', []): shutil.copy(f'{SH}/img/{img}', f'{d}/assets/img/')
         if kind == 'halal': shutil.copy(f'{SH}/img/halal_full.jpg', f'{d}/assets/img/')
         if vid in CLEAN and kind == 'halal': args = dict(args, clean=True)
-        html, tw, fx = T[kind](sid, pos, Y, **args)
+        args = dict(args); y_ = args.pop('_y', Y)  # optional per-scene panel top
+        html, tw, fx = T[kind](sid, pos, y_, **args)
         if vid in CLEAN and seg: html = f'<div class="scrim {"bot" if pos == "bot" else "top"}"></div>' + html
         open(f'{d}/compositions/{sid}.html', 'w').write(f'''<template>
 <style>
