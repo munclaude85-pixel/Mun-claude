@@ -72,10 +72,12 @@ def card(kind, title, sub):
 def page(v, d):
     h = _page(v, d)
     if d.get('nocert'):
+        h = h.replace('data-duration="16"','data-duration="13.6"')
         h = "\n".join(l for l in h.split("\n") if 'id="b5"' not in l and 'show("#b5"' not in l)
     return h
 def _page(v, d):
     bt = BEATS_SKIN if v in SKINV else BEATS
+    if d.get('nocert'): bt = [0, 2.7, 5.4, 8.8, 11.4, 11.4, 13.6]
     du = lambda i: round(bt[i+1]-bt[i], 2)
     b3k = ',"#b3k"' if "b3c" in d else ""
     hl = len(d["hook"].replace('<span class="y">','').replace('</span>',''))
