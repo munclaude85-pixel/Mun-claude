@@ -5,7 +5,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = "/home/user/Mun-claude/hydra_videos"; SRC = "/tmp/claude-0/s/719554466114/scratchpad/footage"
 F = {"04":"2026-10-07-200058590.mp4","08":"2026-10-30-151554034.mp4","11":"2026-11-20-120303273.mp4","15":"VID_20261209_143939_217.mp4"}
-SFX_GAIN = 0.1   # quiet effects: voice-over goes on top later
+SFX_GAIN = 0.2   # quiet effects: voice-over goes on top later
 BT = [0, 3, 7, 11.5, 16, 20, 25]
 # (clip, src_start, src_len, cx, cy, z0, z1)  same hijab, same car, same gold jar
 # face+closed jar / face / OPEN jar / texture / application (calit) / face after / CLOSED jar held
