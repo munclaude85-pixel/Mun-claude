@@ -7,9 +7,10 @@ C=[("01","Kulit kering?","Dah pakai moisturiser, <span class=y>masih kering?</sp
 ("08","Umur 30-an","Kulit nampak <span class=y>letih?</span>"),
 ("09","Bajet RM100?","Mula dengan <span class=y>Protect</span>"),
 ("10","Halal · Diuji","Ramai <span class=y>percaya</span>")]
+POS={'01': 'top', '02': 'mid', '04': 'top', '05': 'bot', '08': 'bot', '09': 'mid', '10': 'top'}
 T=open(R+"/hydra_videos/build/cover_tpl.html").read()
 for n,p,h in C:
     d=f"{R}/hydra_videos/covers/c{n}"; os.makedirs(d+"/assets",exist_ok=True)
     for f in("package.json","hyperframes.json","meta.json"): shutil.copy(f"{R}/hydra_videos/p/v01/{f}",d)
     shutil.copy(f"{R}/hydra_videos/covers/frame_v{n}.png",d+"/assets/frame.png")
-    open(d+"/index.html","w").write(T.replace("@@P@@",p).replace("@@H@@",h))
+    open(d+"/index.html","w").write(T.replace("@@POS@@",POS[n]).replace("@@P@@",p).replace("@@H@@",h))
