@@ -22,7 +22,7 @@ V = {
  "v07": dict(pill="FOUNDATION PECAH", hook="Foundation pecah "+B("tengah hari?"), pp="PUNCA", prob="Kulit kurang lembap nampak "+B("kasar")+" di bawah makeup.",
       ep="CARA PAKAI", ev="Lembapkan dahulu,", ev2="tinted selepas itu", certs=[("doc:spf","Laporan SPF","SPF50+ PA++++"),("doc:halal","Sijil Halal","Hydra Fresh disenaraikan")], top="Lembap + tinted."),
  "v08": dict(pill="KULIT LETIH", hook="Umur 30-an, kulit "+B("nampak letih?"), pp="REALITI", prob="Kerja, keluarga, "+B("tidur tak cukup."),
-      ep="KAJIAN CHARMS × UTHM", ev="Antioksidan "+B("tertinggi"), ev2="TPC (kandungan fenolik) tertinggi antara produk CHARMS yang dikaji", certs=[("doc:mbr","Malaysia Book of Records",""),("doc:uthm","Kerjasama UTHM","")], top="Mulakan dengan lindungan harian."),
+      ep="KAJIAN CHARMS × UTHM", ev="Antioksidan "+B("tertinggi"), ev2="Antara produk CHARMS yang dikaji UTHM", certs=[("doc:mbr","Malaysia Book of Records",""),("doc:uthm","Kerjasama UTHM","")], top="Mulakan dengan lindungan harian."),
  "v09": dict(pill="BAJET RM100", hook="Bajet RM100? "+B("Mulakan dengan Protect."), pp="TIP", prob="Tak perlu beli "+B("semua sekali."),
       ep="KEUTAMAAN", ev="Protect dahulu,", ev2="kemudian Correct & Repair", b3c=("txt","Laporan SPF","SPF50+ PA++++"), certs=[("doc:spf","Laporan SPF","SPF50+ PA++++"),("txt","Finalis Top EC Merchant","Malaysia Top E-Commerce Merchant Awards 2025")], top="Mulakan yang paling penting."),
  "v10": dict(pill="HALAL • DIUJI", hook="Halal. Diuji. "+B("Dipercayai."), pp="KEPERCAYAAN", prob="Kepercayaan "+B("dibina,")+" bukan dijanjikan.",
