@@ -89,7 +89,7 @@ def page(v, d):
  <div id="b3" class="blk bot clip" data-start="{bt[2]}" data-duration="{du(2)}" data-track-index="2"><span class="pill" id="b3p">{d['ep']}</span><div class="h" id="b3h" style="font-size:56px">{d['ev']}</div><div class="sub" id="b3s">{d['ev2']}</div>{b3c}</div>
  <div id="b4" class="blk bot clip" data-start="{bt[3]}" data-duration="{du(3)}" data-track-index="2"><span class="pill" id="b4p">PRODUK</span><div class="h" id="b4h" style="font-size:60px">CHARMS {B('Hydra Fresh')}</div><div class="sub" id="b4s">Tinted Moisturiser SPF50+ PA++++</div></div>
  <div id="b5" class="blk bot clip" data-start="{bt[4]}" data-duration="{du(4)}" data-track-index="2"><span class="pill" id="b5p">DIPERCAYAI</span><div class="cards" id="b5c">{cards}</div></div>
- <div id="b6" class="blk bot clip" data-start="{bt[5]}" data-duration="{du(5)}" data-track-index="2"><div class="row"><div class="hl" id="b6l"><img src="assets/badges/halal.png" alt=""></div><div class="h" id="b6h" style="font-size:44px;margin-top:0">{d['top']}</div></div><div class="btn" id="b6b">Klik troli kuning sekarang</div></div>
+ <div id="b6" class="blk bot clip" data-start="{bt[5]}" data-duration="{du(5)}" data-track-index="2"><div class="row"><div class="hl" id="b6l"><img src="assets/badges/halal.png" alt=""></div><div class="h" id="b6h" style="font-size:44px;margin-top:0">{d['top']}</div></div><div class="btn" id="b6b">Tengok bakul kuning sekarang</div></div>
  <audio id="mix" class="clip" data-start="0" data-duration="16" data-track-index="3" src="assets/mix.wav"></audio>
 </div>
 <script>
@@ -126,7 +126,7 @@ def page_v02(v, d):
  <div id="p1" class="blk bot clip" data-start="2" data-duration="4" data-track-index="2"><span class="pill" id="p1p">{d['pp']}</span><div class="h" id="p1h" style="font-size:56px">{d['prob']}</div></div>
  <div id="e1" class="blk bot clip" data-start="6" data-duration="6" data-track-index="2"><span class="pill" id="e1p">{d['ep']}</span><div class="h" id="e1h" style="font-size:56px">{d['ev']}</div><div class="sub" id="e1s">{d['ev2']}</div>{spf}</div>
  <div id="c1" class="blk bot clip" data-start="12" data-duration="2.4" data-track-index="2"><span class="pill" id="c1p">DIPERCAYAI</span><div class="cards" id="c1c">{cards}</div></div>
- <div id="c2" class="blk bot clip" data-start="14.4" data-duration="2.6" data-track-index="2"><span class="pill" id="c2p">PRODUK</span><div class="h" id="c2h" style="font-size:60px">CHARMS {B('Hydra Fresh')}</div><div class="sub" id="c2s">Tinted Moisturiser SPF50+ PA++++</div><div class="btn" id="c2b">Klik troli kuning sekarang</div></div>
+ <div id="c2" class="blk bot clip" data-start="14.4" data-duration="2.6" data-track-index="2"><span class="pill" id="c2p">PRODUK</span><div class="h" id="c2h" style="font-size:60px">CHARMS {B('Hydra Fresh')}</div><div class="sub" id="c2s">Tinted Moisturiser SPF50+ PA++++</div><div class="btn" id="c2b">Tengok bakul kuning sekarang</div></div>
  <audio id="mix" class="clip" data-start="0" data-duration="17" data-track-index="3" src="assets/mix.wav"></audio>
 </div>
 <script>
