@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root{--y:#F5B73A;--ink:#fff;--dark:rgba(18,16,14,.80)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Poppins',sans-serif}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#base{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.scrim{position:absolute;left:0;width:1080px}
+#st{top:0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,.3) 60%,rgba(0,0,0,0))}
+#sb{bottom:0;height:1000px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))}
+.blk{position:absolute;left:120px;width:768px;opacity:0}
+.top{top:300px}
+.bot{top:300px;width:768px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.pill{display:inline-block;background:var(--dark);color:var(--y);font-weight:700;font-size:30px;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:999px}
+.h{color:var(--ink);font-weight:800;line-height:1.1;text-shadow:0 4px 20px rgba(0,0,0,.55);margin-top:22px}
+.bot .h{margin-top:0}
+.y{color:var(--y)}
+.sub{color:#fff;font-weight:600;font-size:34px;line-height:1.25;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.cards{display:flex;flex-direction:column;gap:14px;width:768px}
+.card{display:flex;align-items:center;gap:16px;background:var(--dark);border-radius:28px;padding:18px 18px}
+.ic{flex:none;width:92px;height:92px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ic img{width:74px;height:74px;object-fit:contain}
+.ic.ck{background:var(--y);color:#1b1713;font-size:52px;font-weight:800}
+.ct{color:#fff;font-weight:700;font-size:32px;line-height:1.15}
+.cs{color:var(--y);font-weight:600;font-size:28px;line-height:1.2;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:16px;background:var(--y);color:#1b1713;font-weight:800;font-size:36px;padding:20px 32px;border-radius:999px;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.hl{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hl img{width:80px;height:80px;object-fit:contain}
+.dcard{position:relative;width:768px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+.dcard img{display:block;width:768px;height:auto}
+.dt{position:absolute;left:12px;bottom:12px;background:var(--dark);color:#fff;font-weight:700;font-size:28px;line-height:1.2;padding:8px 18px;border-radius:999px}
+.dt span{color:var(--y);font-weight:600}
+.row{display:flex;align-items:center;gap:20px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
+ <video id="base" class="clip" data-start="0" data-duration="25" data-track-index="0" muted playsinline src="assets/base.mp4"></video>
+ <div id="st" class="scrim clip" data-start="0" data-duration="25" data-track-index="1"></div>
+ <div id="b1" class="blk top clip" data-start="0" data-duration="3" data-track-index="2"><span class="pill" id="b1p">JERAGAT?</span><div class="h" id="b1h" style="font-size:64px">Pilih sunscreen untuk <span class="y">jeragat?</span></div><div class="sub" id="b1s">Pastikan ada bahan ni.</div></div>
+<div id="b2" class="blk bot clip" data-start="3" data-duration="5.5" data-track-index="2"><span class="pill" id="b2p">BAHAN YANG PATUT TENGOK</span><div class="h" id="b2h" style="font-size:60px">Ada <span class="y">iron oxides</span></div><div class="sub" id="b2s">CI 77492 • CI 77491 • CI 77499</div></div>
+<div id="b3" class="blk bot clip" data-start="8.5" data-duration="6.0" data-track-index="2"><span class="pill" id="b3p">KENAPA PENTING</span><div class="h" id="b3h" style="font-size:50px">Bantu beri <span class="y">perlindungan tambahan</span></div><div class="sub" id="b3s">untuk kulit berjeragat.</div><div class="cards" id="b3c"><div class="card"><div class="ic ck">✓</div><div><div class="ct">Ada dalam Hydra Fresh</div><div class="cs">Tinted • SPF50+ PA++++</div></div></div></div></div>
+<div id="b4" class="blk bot clip" data-start="14.5" data-duration="6.0" data-track-index="2"><span class="pill" id="b4p">SPF50+ PA++++</span><div class="h" id="b4h" style="font-size:60px">Siap <span class="y">lindung UV</span></div><div class="sub" id="b4s">Hydra Fresh untuk pakai harian.</div><div class="cards" id="b4c"><div class="dcard"><img src="assets/certs/spf_full.jpg" alt=""></div></div></div>
+<div id="b5" class="blk bot clip" data-start="20.5" data-duration="4.5" data-track-index="2"><div class="h" id="b5h" style="font-size:46px;margin-top:0">Jeragat awak di <span class="y">mana?</span> Komen bawah.</div><div class="btn" id="b5b">Cuba tengok bakul kuning sekarang</div></div>
+ <audio id="mix" class="clip" data-start="0" data-duration="25" data-track-index="3" src="assets/mix.wav"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+function show(id, t0, t1, kids) {
+  tl.fromTo(id, {opacity:0,y:26}, {opacity:1,y:0,duration:.3,ease:"power3.out"}, t0);
+  (kids||[]).forEach((k,i)=>tl.fromTo(k, {opacity:0,y:20,scale:.96}, {opacity:1,y:0,scale:1,duration:.28,ease:"back.out(1.6)"}, t0+.06+i*.1));
+  tl.to(id, {opacity:0,duration:.14,ease:"power1.in"}, t1-.16);
+}
+show("#b1", 0, 3, ["#b1p","#b1h","#b1s"]);
+show("#b2", 3, 8.5, ["#b2p","#b2h","#b2s"]);
+show("#b3", 8.5, 14.5, ["#b3p","#b3h","#b3s","#b3c"]);
+show("#b4", 14.5, 20.5, ["#b4p","#b4h","#b4s","#b4c"]);
+tl.fromTo("#b5", {opacity:0,y:26}, {opacity:1,y:0,duration:.3,ease:"power3.out"}, 20.5);
+tl.fromTo("#b5b", {scale:.92}, {scale:1,duration:.45,ease:"back.out(2)"}, 20.85);
+tl.to("#b5b", {scale:1.04,duration:.5,yoyo:true,repeat:1,ease:"sine.inOut"}, 21.4);
+window.__timelines["main"] = tl;
+</script></body></html>

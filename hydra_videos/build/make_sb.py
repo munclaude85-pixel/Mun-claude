@@ -30,6 +30,16 @@ CFG = {
        ("bot","PAGI","Siapkan dengan "+B("Hydra Fresh"),56,"SPF50+ PA++++ untuk perlindungan harian.",[("raw:spf_full","","")]),
        ("cta","Rutin musim jerebu awak "+B("apa?")+" Komen bawah.",46)],
    cues=[(.25,"pop"),(3.25,"tap"),(8.75,"tick"),(9.3,"ping"),(14.75,"click"),(15.3,"chime"),(20.75,"ping"),(21.2,"click")]),
+ "sb11": dict(  # Video 11: kusam & bertompok -> pilih sunscreen yang ada kajian - cream hijab (face) + white open jar (hands)
+   BT=[0, 3, 8.5, 14.5, 20.5, 25], music="v05",
+   SEG=[("09",0.0,2.8,.50,.46,1.3,1.4),("09",2.8,4.5,.50,.36,1.3,1.4),("17",16.4,3.9,.50,.58,1.1,1.3),("17",20.3,3.9,.50,.58,1.2,1.45),("09",7.3,3.0,.50,.46,1.3,1.4)],
+   DS=[3.0,5.5,6.0,6.0,4.5],
+   BL=[("top","KUSAM & BERTOMPOK?","Pilih sunscreen yang "+B("ada kajian."),64,"",[]),
+       ("bot","KAJIAN CHARMS × UTHM","Dikaji bersama "+B("penyelidik UTHM"),52,"Set 7 produk • 20 sukarelawan • 4 minggu. Hasil boleh berbeza.",[("doc:uthm","Kerjasama CHARMS × UTHM","")]),
+       ("bot","UJIAN MAKMAL (IN VITRO)","Fenolik "+B("tertinggi")+" antara produk Charms yang diuji",44,"Ujian makmal, bukan bukti rawatan.",[("txt","Total Phenolic Content","Hydra Fresh: 324.14 mg GAE/g")]),
+       ("bot","SPF50+ PA++++","Siap "+B("lindung UV"),60,"Ada iron oxides untuk perlindungan tambahan.",[("raw:spf_full","","")]),
+       ("cta","Pilih yang "+B("ada kajian."),50)],
+   cues=[(.25,"pop"),(3.25,"tap"),(8.75,"tick"),(9.3,"ping"),(14.75,"click"),(15.3,"chime"),(20.75,"ping"),(21.2,"click")]),
  "sb12": dict(  # Video 12: apa yang buat Hydra Fresh lain - hands only, open jar
    BT=[0, 3, 9.5, 11.5, 14.5], music="v10",
    SEG=[("12",0.0,1.7,.50,.50,1.0,1.1),("12",1.7,3.3,.50,.50,1.15,1.35),("12",5.0,1.1,.50,.50,1.2,1.4),("12",6.1,1.4,.50,.50,1.0,1.1)],
