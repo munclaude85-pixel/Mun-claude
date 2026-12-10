@@ -56,7 +56,7 @@ def html():
     body = "\n ".join([
       blk(0,"top","MALAS RUTIN PANJANG?","Tak suka skincare "+B("berlapis-lapis?"),78),
       blk(1,"bot","PAGI MEMANG SIBUK","Rutin panjang tu "+B("memenatkan."),56,"Lagi-lagi waktu pagi."),
-      blk(2,"bot","SATU PRODUK","Hydra Fresh "+B("multifungsi"),56,"Protect • Hydrate • Support • Enhance"),
+      blk(2,"bot","SATU PRODUK","Hydra Fresh "+B("multifungsi"),56,"Lindung • Lembapkan • Sokong • Serlahkan"),
       f'<div id="b4" class="blk bot clip" data-start="{BT[3]}" data-duration="{du(3)}" data-track-index="2"><span class="pill" id="b4p">SPF50+ PA++++</span><div class="cards" id="b4c">{certs}</div></div>',
       blk(4,"bot","HASILNYA","Nampak lebih "+B("sekata")+" dan "+B("sihat"),56,"Untuk pakai harian."),
       f'<div id="b6" class="blk bot clip" data-start="{BT[5]}" data-duration="{du(5)}" data-track-index="2"><div class="h" id="b6h" style="font-size:50px;margin-top:0">Satu langkah je, '+B("siap lindung.")+f'</div><div class="btn" id="b6b">Cuba tengok bakul kuning sekarang</div></div>'])
