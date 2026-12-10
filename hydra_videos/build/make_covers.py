@@ -11,7 +11,7 @@ C=[("01","Kulit kering?","Dah pakai moisturiser, <span class=y>masih kering?</sp
 ("08","Umur 30-an","Kulit nampak <span class=y>letih?</span>"),
 ("09","Bajet RM100?","Mula dengan <span class=y>Protect</span>"),
 ("10","Halal · Diuji","Ramai <span class=y>percaya</span>")]
-POS={'01': 'top', '02': 'mid', '04': 'top', '05': 'bot', '08': 'bot', '09': 'mid', '10': 'top', '03': 'top', '06': 'top', '07': 'bot', '11': 'high'}
+POS={'01': 'top', '02': 'mid', '04': 'top', '05': 'bot', '08': 'bot', '09': 'mid', '10': 'top', '03': 'top', '06': 'top', '07': 'bot', '11': 'mid'}
 T=open(R+"/hydra_videos/build/cover_tpl.html").read()
 for n,p,h in C:
     d=f"{R}/hydra_videos/covers/c{n}"; os.makedirs(d+"/assets",exist_ok=True)
