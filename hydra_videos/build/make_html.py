@@ -20,7 +20,7 @@ V = {
  "v06": dict(pill="POV: MAK-MAK SIBUK", hook="Tak sempat "+B("bersiap?"), pp="MASALAH", prob="3 langkah "+B("makan masa."),
       ep="1 PRODUK, 3 FUNGSI", ev="SPF50+ PA++++", ev2="Melembapkan • Warna tinted", certs=[("doc:spf","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh"),("halal","Sijil Halal","CHARMS")], b3c=("txt","Laporan SPF","SPF50+ PA++++"), top="Siap dalam 1 langkah."),
  "v07": dict(pill="FOUNDATION PECAH", hook="Foundation pecah "+B("tengah hari?"), pp="PUNCA", prob="Kulit kurang lembap nampak "+B("kasar")+" di bawah makeup.",
-      ep="CARA PAKAI", ev="Lembapkan dahulu,", ev2="tinted selepas itu", certs=[("doc:halal","Sijil Halal","Hydra Fresh disenaraikan"),("derm","Diuji dermatologi","Hydra Fresh"),("txt","Notifikasi NPRA","Hydra Fresh")], top="Lembap + tinted."),
+      ep="CARA PAKAI", ev="Lembapkan dahulu,", ev2="tinted selepas itu", certs=[("doc:spf","Laporan SPF","SPF50+ PA++++"),("doc:halal","Sijil Halal","Hydra Fresh disenaraikan")], top="Lembap + tinted."),
  "v08": dict(pill="KULIT LETIH", hook="Umur 30-an, kulit "+B("nampak letih?"), pp="REALITI", prob="Kerja, keluarga, "+B("tidur tak cukup."),
       ep="KAJIAN CHARMS × UTHM", ev="Antioksidan "+B("tertinggi"), ev2="TPC (kandungan fenolik) tertinggi antara produk CHARMS yang dikaji", certs=[("doc:mbr","Malaysia Book of Records",""),("doc:uthm","Kerjasama UTHM","")], top="Mulakan dengan lindungan harian."),
  "v09": dict(pill="BAJET RM100", hook="Bajet RM100? "+B("Mulakan dengan Protect."), pp="TIP", prob="Tak perlu beli "+B("semua sekali."),
