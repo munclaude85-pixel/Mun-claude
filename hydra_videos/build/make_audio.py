@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Synthesise music bed + sound effects per video. No whoosh/swoosh/swipe sounds."""
 import numpy as np, wave, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from make_music import music_style
 SR = 44100
 OUT = "/home/user/Mun-claude/hydra_videos/audio"; os.makedirs(OUT, exist_ok=True)
 def t(d): return np.arange(int(SR*d))/SR
@@ -74,7 +76,7 @@ SKIN_WAV = "/tmp/claude-0/s/719554466114/scratchpad/skin/skin.wav"
 SKIN_AT = {"v02":(2.0,0.0,10.0)}   # (video time, clip start, length): original clip sound kept
 CUES_SKIN = [.25,.55,None,None,None,12.15,12.7,14.55,14.95]   # evidence cue dropped: real sound plays instead
 def build(name, seed, sfxset):
-    rng = np.random.default_rng(seed*7+1); y = music(seed)
+    rng = np.random.default_rng(seed*7+1); y = music_style(name, 17.0 if name == 'v02' else 16.0)
     sfx = np.zeros_like(y)
     cues = CUES_SKIN if name in SKIN_AT else CUES
     if name in SKIN_AT:
@@ -96,7 +98,7 @@ def build(name, seed, sfxset):
         s = int(cue*SR); e = min(len(y), s+len(p)); sfx[s:e] += p[:e-s]
     mix = y*1.0 + sfx
     mix = np.tanh(mix*1.2)/1.2
-    mix = mix/np.abs(mix).max()*.89
+    mix = mix/np.abs(mix).max()*.8
     st = np.stack([mix, mix], 1); pcm = (st*32767).astype("<i2")
     with wave.open(f"{OUT}/{name}.wav","wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
     print(name, "ok")
