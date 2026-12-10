@@ -1,0 +1,15 @@
+import os,shutil
+R=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
+C=[("01","Kulit kering?","Dah pakai moisturiser, <span class=y>masih kering?</span>"),
+("02","Jeragat?","Makin nampak lepas kena <span class=y>matahari?</span>"),
+("04","Halal ke?","Jom semak <span class=y>sampai DNA</span>"),
+("05","Tona tak sekata?","Lindung dulu <span class=y>visible light</span>"),
+("08","Umur 30-an","Kulit nampak <span class=y>letih?</span>"),
+("09","Bajet RM100?","Mula dengan <span class=y>Protect</span>"),
+("10","Halal · Diuji","Ramai <span class=y>percaya</span>")]
+T=open(R+"/hydra_videos/build/cover_tpl.html").read()
+for n,p,h in C:
+    d=f"{R}/hydra_videos/covers/c{n}"; os.makedirs(d+"/assets",exist_ok=True)
+    for f in("package.json","hyperframes.json","meta.json"): shutil.copy(f"{R}/hydra_videos/p/v01/{f}",d)
+    shutil.copy(f"{R}/hydra_videos/covers/frame_v{n}.png",d+"/assets/frame.png")
+    open(d+"/index.html","w").write(T.replace("@@P@@",p).replace("@@H@@",h))

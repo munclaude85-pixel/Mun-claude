@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Poppins',sans-serif}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#f{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#s{position:absolute;left:0;top:0;width:1080px;height:1000px;background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.5) 55%,rgba(0,0,0,0))}
+#b{position:absolute;left:0;width:1080px;top:330px;text-align:center}
+.pill{display:inline-block;background:rgba(40,28,10,.85);color:#F5B73A;font-weight:700;font-size:38px;letter-spacing:.05em;text-transform:uppercase;padding:14px 38px;border-radius:999px}
+.h{color:#fff;font-weight:800;font-size:88px;line-height:1.08;margin:30px 110px 0;text-shadow:0 4px 22px rgba(0,0,0,.6)}
+.y{color:#F5B73A}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+<img id="f" class="clip" data-start="0" data-duration="1" data-track-index="0" src="assets/frame.png">
+<div id="s" class="clip" data-start="0" data-duration="1" data-track-index="1"></div>
+<div id="b" class="clip" data-start="0" data-duration="1" data-track-index="2"><div class="pill">Jeragat?</div><div class="h">Makin nampak lepas kena <span class=y>matahari?</span></div></div>
+</div>
+<script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});tl.to({},{duration:1});window.__timelines["main"]=tl;</script>
+</body></html>
