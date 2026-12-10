@@ -77,6 +77,7 @@ SKIN_AT = {"v02":(2.0,0.0,10.0)}   # (video time, clip start, length): original 
 CUES_SKIN = [.25,.55,None,None,None,12.15,12.7,14.55,14.95]   # evidence cue dropped: real sound plays instead
 def build(name, seed, sfxset):
     rng = np.random.default_rng(seed*7+1); y = music_style(name, 17.0 if name == 'v02' else 16.0)
+    if os.environ.get('NOMUSIC'): y = y*0.0
     sfx = np.zeros_like(y)
     cues = CUES_SKIN if name in SKIN_AT else CUES
     if name in SKIN_AT:

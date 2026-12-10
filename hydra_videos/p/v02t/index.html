@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root{--y:#F5B73A;--ink:#fff;--dark:rgba(18,16,14,.80)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Poppins',sans-serif}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#base{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.scrim{position:absolute;left:0;width:1080px}
+#st{top:0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,.3) 60%,rgba(0,0,0,0))}
+#sb{bottom:0;height:1000px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))}
+.blk{position:absolute;left:120px;width:768px;opacity:0}
+.top{top:300px}
+.bot{top:300px;width:768px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.pill{display:inline-block;background:var(--dark);color:var(--y);font-weight:700;font-size:30px;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:999px}
+.h{color:var(--ink);font-weight:800;line-height:1.1;text-shadow:0 4px 20px rgba(0,0,0,.55);margin-top:22px}
+.bot .h{margin-top:0}
+.y{color:var(--y)}
+.sub{color:#fff;font-weight:600;font-size:34px;line-height:1.25;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.cards{display:flex;flex-direction:column;gap:14px;width:768px}
+.card{display:flex;align-items:center;gap:16px;background:var(--dark);border-radius:28px;padding:18px 18px}
+.ic{flex:none;width:92px;height:92px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ic img{width:74px;height:74px;object-fit:contain}
+.ic.ck{background:var(--y);color:#1b1713;font-size:52px;font-weight:800}
+.ct{color:#fff;font-weight:700;font-size:32px;line-height:1.15}
+.cs{color:var(--y);font-weight:600;font-size:28px;line-height:1.2;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:16px;background:var(--y);color:#1b1713;font-weight:800;font-size:36px;padding:20px 32px;border-radius:999px;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.hl{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hl img{width:80px;height:80px;object-fit:contain}
+.dcard{position:relative;width:768px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+.dcard img{display:block;width:768px;height:auto}
+.dt{position:absolute;left:12px;bottom:12px;background:var(--dark);color:#fff;font-weight:700;font-size:28px;line-height:1.2;padding:8px 18px;border-radius:999px}
+.dt span{color:var(--y);font-weight:600}
+.row{display:flex;align-items:center;gap:20px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17" data-width="1080" data-height="1920">
+ <video id="base" class="clip" data-start="0" data-duration="17" data-track-index="0" muted playsinline src="assets/base.mp4"></video>
+ <div id="st" class="scrim clip" data-start="0" data-duration="17" data-track-index="1"></div>
+ <div id="h1" class="blk top clip" data-start="0" data-duration="2" data-track-index="2"><span class="pill" id="h1p">JERAGAT?</span><div class="h" id="h1h" style="font-size:68px">Jeragat makin nampak <span class="y">lepas kena matahari?</span></div></div>
+ <div id="p1" class="blk bot clip" data-start="2" data-duration="4" data-track-index="2"><span class="pill" id="p1p">KENAPA YA</span><div class="h" id="p1h" style="font-size:56px">Sinaran <span class="y">UV</span> memang antara pencetusnya.</div></div>
+ <div id="e1" class="blk bot clip" data-start="6" data-duration="6" data-track-index="2"><span class="pill" id="e1p">TAPI BOLEH LINDUNG</span><div class="h" id="e1h" style="font-size:56px">Lindung kulit <span class="y">setiap hari</span></div><div class="sub" id="e1s">SPF50+ PA++++</div><div class="cards" id="e1k" style="margin-top:6px"><div class="card"><div class="ic ck">✓</div><div><div class="ct">Laporan SPF</div><div class="cs">SPF50+ PA++++</div></div></div></div></div>
+ <div id="c1" class="blk bot clip" data-start="12" data-duration="2.4" data-track-index="2"><span class="pill" id="c1p">DIPERCAYAI</span><div class="cards" id="c1c"><div class="dcard"><img src="assets/certs/spf.jpg" alt=""><div class="dt">✓ Laporan SPF <span>SPF50+ PA++++</span></div></div><div class="card"><div class="ic"><img src="assets/badges/derm.png" alt=""></div><div><div class="ct">Diuji dermatologi</div><div class="cs">Hydra Fresh</div></div></div></div></div>
+ <div id="c2" class="blk bot clip" data-start="14.4" data-duration="2.6" data-track-index="2"><span class="pill" id="c2p">PRODUK</span><div class="h" id="c2h" style="font-size:60px">CHARMS <span class="y">Hydra Fresh</span></div><div class="sub" id="c2s">Tinted Moisturiser SPF50+ PA++++</div><div class="btn" id="c2b">Cuba tengok bakul kuning sekarang</div></div>
+ <audio id="mix" class="clip" data-start="0" data-duration="17" data-track-index="3" src="assets/mix.wav"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+function show(id, t0, t1, kids, keep) {
+  tl.fromTo(id, {opacity:0,y:26}, {opacity:1,y:0,duration:.3,ease:"power3.out"}, t0);
+  (kids||[]).forEach((k,i)=>tl.fromTo(k, {opacity:0,y:20,scale:.96}, {opacity:1,y:0,scale:1,duration:.28,ease:"back.out(1.6)"}, t0+.06+i*.1));
+  if(!keep) tl.to(id, {opacity:0,duration:.14,ease:"power1.in"}, t1-.16);
+}
+show("#h1", 0, 2, ["#h1p","#h1h"]);
+show("#p1", 2, 6, ["#p1p","#p1h"]);
+show("#e1", 6, 12, ["#e1p","#e1h","#e1s","#e1k"]);
+show("#c1", 12, 14.4, ["#c1p","#c1c"]);
+show("#c2", 14.4, 17, ["#c2p","#c2h","#c2s","#c2b"], true);
+tl.to("#c2b", {scale:1.04,duration:.5,yoyo:true,repeat:1,ease:"sine.inOut"}, 15.5);
+window.__timelines["main"] = tl;
+</script></body></html>
