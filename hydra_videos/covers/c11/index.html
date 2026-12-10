@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Poppins',sans-serif}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#f{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#s{position:absolute;left:0;width:1080px;height:760px}
+.top #s,.high #s{top:0;background:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,.55) 60%,rgba(0,0,0,0))}
+.mid #s{top:480px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62) 30%,rgba(0,0,0,.62) 70%,rgba(0,0,0,0))}
+.bot #s{top:760px;height:1160px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.75) 45%,rgba(0,0,0,.8))}
+#b{position:absolute;left:0;width:1080px;text-align:center}
+.top #b{top:330px}.high #b{top:175px}.mid #b{top:735px}.bot #b{top:1110px}
+.pill{display:inline-block;background:rgba(40,28,10,.85);color:#F5B73A;font-weight:700;font-size:38px;letter-spacing:.05em;text-transform:uppercase;padding:14px 40px;border-radius:999px;border:2px solid #F5B73A}
+.h{color:#fff;font-weight:800;font-size:96px;line-height:1.08;margin:30px 90px 0;text-shadow:0 4px 22px rgba(0,0,0,.6)}
+.y{color:#F5B73A;text-shadow:0 4px 22px rgba(0,0,0,.7)}
+</style></head><body>
+<div id="root" class="high" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+<img id="f" class="clip" data-start="0" data-duration="1" data-track-index="0" src="assets/frame.png">
+<div id="s" class="clip" data-start="0" data-duration="1" data-track-index="1"></div>
+<div id="b" class="clip" data-start="0" data-duration="1" data-track-index="2"><div class="pill">Malas rutin panjang?</div><div class="h">Tak suka skincare <span class=y>berlapis-lapis?</span></div></div>
+</div>
+<script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});tl.to({},{duration:1});window.__timelines["main"]=tl;</script>
+</body></html>
