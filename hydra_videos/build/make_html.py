@@ -2,27 +2,29 @@
 """Generate one HyperFrames project per video: footage + yellow/white overlay text + audio."""
 import os, shutil, sys, html
 ROOT = "/home/user/Mun-claude/hydra_videos"
-BEATS = [0.0, 2.7, 5.4, 8.8, 11.6, 14.0, 16.0]
+BEATS = [0.0, 2.7, 5.4, 8.8, 11.6, 13.8, 16.0]
+BEATS_SKIN = [0.0, 2.2, 4.4, 9.4, 11.8, 13.8, 16.0]
+SKINV = ("v02", "v06")
 B = lambda s: f'<span class="y">{s}</span>'
 V = {
- "v01": dict(pill="KULIT KERING", hook="Kulit kering walaupun dah "+B("pakai moisturiser?"), pp="PUNCA", prob="Hidrasi mungkin "+B("tak cukup."),
-      ep="SATU LANGKAH", ev="Hidrasi + perlindungan UV", ev2="SPF50+ PA++++", certs=[("derm","Diuji dermatologi","Hydra Fresh")], top="Hidrasi + lindungan UV."),
+ "v01": dict(pill="KULIT KERING", hook="Kulit kering walaupun dah "+B("pakai moisturiser?"), pp="PUNCA", prob="Kelembapan mungkin "+B("tak cukup."),
+      ep="SATU LANGKAH", ev="Lembap + lindung UV", ev2="SPF50+ PA++++", certs=[("txt","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh")], b3c=("txt","Laporan SPF","SPF50+ PA++++"), top="Lembap + terlindung."),
  "v02": dict(pill="JERAGAT & MATAHARI", hook="Jeragat nampak makin jelas "+B("lepas kena matahari?"), pp="PUNCA", prob="Pendedahan "+B("UV")+" antara pencetusnya.",
-      ep="PERLINDUNGAN", ev="Perlindungan UV harian", ev2="SPF50+ PA++++", certs=[("txt","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh")], top="Lindung dahulu."),
+      ep="PERLINDUNGAN", ev="Perlindungan UV harian", ev2="SPF50+ PA++++", certs=[("txt","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh")], b3c=("txt","Laporan SPF","SPF50+ PA++++"), top="Lindung dahulu."),
  "v03": dict(pill="KULIT KUSAM", hook="Kulit kusam bukan sebab "+B("kurang produk."), pp="MASALAH", prob="Banyak produk, kulit "+B("tetap kusam?"),
       ep="KAJIAN CHARMS × UTHM", ev="Kecerahan kulit "+B("+3.23%"), ev2="Set 7 produk • 20 sukarelawan wanita • 4 minggu", certs=[("uthm","Kajian bersama UTHM","Set 7 produk"),("txt","Jurnal 2025","Dermatologic Science & Cosmetic Tech.")], top="Bina rutin yang bijak."),
  "v04": dict(pill="SOALAN HALAL", hook="Skincare ni halal ke? "+B("Semak sampai DNA."), pp="HALAL", prob="Halal bukan "+B("sekadar logo."),
       ep="SARINGAN DNA", ev="Saringan DNA babi", ev2="dalam produk skincare CHARMS", certs=[("halal","Sijil Halal","CHARMS"),("txt","DNA Halal Verification","Journal of Halal Product & Research 2023")], top="Halal by DNA."),
  "v05": dict(pill="TONA TAK SEKATA", hook="Tona kulit tak sekata? "+B("Cuba lindung dahulu."), pp="CAHAYA", prob=B("Visible light")+" sentiasa ada.",
-      ep="IRON OXIDES", ev="Menyokong perlindungan", ev2="daripada visible light", certs=[("derm","Diuji dermatologi","Hydra Fresh"),("txt","RISE 2023","Gold Award")], top="Lindung dahulu."),
+      ep="IRON OXIDES", ev="Menyokong perlindungan", ev2="daripada visible light", certs=[("txt","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh"),("txt","RISE 2023","Gold Award")], top="Lindung dahulu."),
  "v06": dict(pill="POV: MAK-MAK SIBUK", hook="Tak sempat "+B("bersiap?"), pp="MASALAH", prob="3 langkah "+B("makan masa."),
-      ep="1 PRODUK, 3 FUNGSI", ev="SPF50+ PA++++", ev2="Hidrasi • Warna tinted", certs=[("txt","Laporan SPF","SPF50+ PA++++"),("halal","Sijil Halal","CHARMS")], top="Siap dalam 1 langkah."),
- "v07": dict(pill="FOUNDATION PECAH", hook="Foundation pecah "+B("tengah hari?"), pp="PUNCA", prob="Kulit kurang hidrasi nampak "+B("kasar")+" di bawah makeup.",
-      ep="CARA PAKAI", ev="Hidrasi dahulu,", ev2="tinted selepas itu", certs=[("txt","Notifikasi NPRA","Hydra Fresh"),("derm","Diuji dermatologi","Hydra Fresh")], top="Hidrasi + tinted."),
+      ep="1 PRODUK, 3 FUNGSI", ev="SPF50+ PA++++", ev2="Melembapkan • Warna tinted", certs=[("txt","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh"),("halal","Sijil Halal","CHARMS")], b3c=("txt","Laporan SPF","SPF50+ PA++++"), top="Siap dalam 1 langkah."),
+ "v07": dict(pill="FOUNDATION PECAH", hook="Foundation pecah "+B("tengah hari?"), pp="PUNCA", prob="Kulit kurang lembap nampak "+B("kasar")+" di bawah makeup.",
+      ep="CARA PAKAI", ev="Lembapkan dahulu,", ev2="tinted selepas itu", certs=[("txt","Notifikasi NPRA","Hydra Fresh"),("derm","Diuji dermatologi","Hydra Fresh")], top="Lembap + tinted."),
  "v08": dict(pill="KULIT LETIH", hook="Umur 30-an, kulit "+B("nampak letih?"), pp="REALITI", prob="Kerja, keluarga, "+B("tidur tak cukup."),
       ep="KAJIAN CHARMS × UTHM", ev=B("TPC")+" tertinggi", ev2="antara produk CHARMS yang dikaji", certs=[("mbr","Malaysia Book of Records","Pengiktirafan nasional"),("uthm","Kajian bersama UTHM","")], top="Mulakan dengan lindungan harian."),
  "v09": dict(pill="BAJET RM100", hook="Bajet RM100? "+B("Mulakan dengan Protect."), pp="TIP", prob="Tak perlu beli "+B("semua sekali."),
-      ep="KEUTAMAAN", ev="Protect dahulu,", ev2="kemudian Correct & Repair", certs=[("txt","Laporan SPF","SPF50+ PA++++"),("txt","Finalis Top EC Merchant","Malaysia Top E-Commerce Merchant Awards 2025")], top="Mulakan yang paling penting."),
+      ep="KEUTAMAAN", ev="Protect dahulu,", ev2="kemudian Correct & Repair", b3c=("txt","Laporan SPF","SPF50+ PA++++"), certs=[("txt","Laporan SPF","SPF50+ PA++++"),("txt","Finalis Top EC Merchant","Malaysia Top E-Commerce Merchant Awards 2025")], top="Mulakan yang paling penting."),
  "v10": dict(pill="HALAL • DIUJI", hook="Halal. Diuji. "+B("Dipercayai."), pp="KEPERCAYAAN", prob="Kepercayaan "+B("dibina,")+" bukan dijanjikan.",
       ep="DIPERCAYAI RAMAI", ev="1M+ produk terjual", ev2="51% pelanggan berulang", certs=[("halal","Sijil Halal","CHARMS"),("txt","RISE 2023","Gold Award")], top="Pilihan yang dipercayai."),
 }
@@ -61,9 +63,13 @@ def card(kind, title, sub):
     s = f'<div class="cs">{html.escape(sub)}</div>' if sub else ""
     return f'<div class="card">{ic}<div><div class="ct">{html.escape(title)}</div>{s}</div></div>'
 def page(v, d):
+    bt = BEATS_SKIN if v in SKINV else BEATS
+    du = lambda i: round(bt[i+1]-bt[i], 2)
+    b3k = ',"#b3k"' if "b3c" in d else ""
     hl = len(d["hook"].replace('<span class="y">','').replace('</span>',''))
     hs = 92 if hl <= 22 else (78 if hl <= 36 else 68)
     cards = "".join(card(*c) for c in d["certs"])
+    b3c = '<div class="cards" id="b3k" style="margin-top:6px">'+card(*d["b3c"])+'</div>' if "b3c" in d else ""
     return f"""<!doctype html>
 <html lang="ms"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
@@ -71,12 +77,12 @@ def page(v, d):
 <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
  <video id="base" class="clip" data-start="0" data-duration="16" data-track-index="0" muted playsinline src="assets/base.mp4"></video>
  <div id="st" class="scrim clip" data-start="0" data-duration="16" data-track-index="1"></div>
- <div id="b1" class="blk top clip" data-start="0" data-duration="2.7" data-track-index="2"><span class="pill" id="b1p">{d['pill']}</span><div class="h" id="b1h" style="font-size:{hs}px">{d['hook']}</div></div>
- <div id="b2" class="blk bot clip" data-start="2.7" data-duration="2.7" data-track-index="2"><span class="pill" id="b2p">{d['pp']}</span><div class="h" id="b2h" style="font-size:56px">{d['prob']}</div></div>
- <div id="b3" class="blk bot clip" data-start="5.4" data-duration="3.4" data-track-index="2"><span class="pill" id="b3p">{d['ep']}</span><div class="h" id="b3h" style="font-size:56px">{d['ev']}</div><div class="sub" id="b3s">{d['ev2']}</div></div>
- <div id="b4" class="blk bot clip" data-start="8.8" data-duration="2.8" data-track-index="2"><span class="pill" id="b4p">PRODUK</span><div class="h" id="b4h" style="font-size:60px">CHARMS {B('Hydra Fresh')}</div><div class="sub" id="b4s">Tinted Moisturiser SPF50+ PA++++</div></div>
- <div id="b5" class="blk bot clip" data-start="11.6" data-duration="2.2" data-track-index="2"><span class="pill" id="b5p">DIPERCAYAI</span><div class="cards" id="b5c">{cards}</div></div>
- <div id="b6" class="blk bot clip" data-start="13.8" data-duration="2.2" data-track-index="2"><div class="row"><div class="hl" id="b6l"><img src="assets/badges/halal.png" alt=""></div><div class="h" id="b6h" style="font-size:44px;margin-top:0">{d['top']}</div></div><div class="btn" id="b6b">Klik troli kuning sekarang</div></div>
+ <div id="b1" class="blk top clip" data-start="{bt[0]}" data-duration="{du(0)}" data-track-index="2"><span class="pill" id="b1p">{d['pill']}</span><div class="h" id="b1h" style="font-size:{hs}px">{d['hook']}</div></div>
+ <div id="b2" class="blk bot clip" data-start="{bt[1]}" data-duration="{du(1)}" data-track-index="2"><span class="pill" id="b2p">{d['pp']}</span><div class="h" id="b2h" style="font-size:56px">{d['prob']}</div></div>
+ <div id="b3" class="blk bot clip" data-start="{bt[2]}" data-duration="{du(2)}" data-track-index="2"><span class="pill" id="b3p">{d['ep']}</span><div class="h" id="b3h" style="font-size:56px">{d['ev']}</div><div class="sub" id="b3s">{d['ev2']}</div>{b3c}</div>
+ <div id="b4" class="blk bot clip" data-start="{bt[3]}" data-duration="{du(3)}" data-track-index="2"><span class="pill" id="b4p">PRODUK</span><div class="h" id="b4h" style="font-size:60px">CHARMS {B('Hydra Fresh')}</div><div class="sub" id="b4s">Tinted Moisturiser SPF50+ PA++++</div></div>
+ <div id="b5" class="blk bot clip" data-start="{bt[4]}" data-duration="{du(4)}" data-track-index="2"><span class="pill" id="b5p">DIPERCAYAI</span><div class="cards" id="b5c">{cards}</div></div>
+ <div id="b6" class="blk bot clip" data-start="{bt[5]}" data-duration="{du(5)}" data-track-index="2"><div class="row"><div class="hl" id="b6l"><img src="assets/badges/halal.png" alt=""></div><div class="h" id="b6h" style="font-size:44px;margin-top:0">{d['top']}</div></div><div class="btn" id="b6b">Klik troli kuning sekarang</div></div>
  <audio id="mix" class="clip" data-start="0" data-duration="16" data-track-index="3" src="assets/mix.wav"></audio>
 </div>
 <script>
@@ -86,14 +92,14 @@ function show(id, t0, t1, kids) {{
   (kids||[]).forEach((k,i)=>tl.fromTo(k, {{opacity:0,y:20,scale:.96}}, {{opacity:1,y:0,scale:1,duration:.28,ease:"back.out(1.6)"}}, t0+.06+i*.1));
   tl.to(id, {{opacity:0,duration:.14,ease:"power1.in"}}, t1-.16);
 }}
-show("#b1", 0.0, 2.7, ["#b1p","#b1h"]);
-show("#b2", 2.7, 5.4, ["#b2p","#b2h"]);
-show("#b3", 5.4, 8.8, ["#b3p","#b3h","#b3s"]);
-show("#b4", 8.8, 11.6, ["#b4p","#b4h","#b4s"]);
-show("#b5", 11.6, 13.8, ["#b5p","#b5c"]);
-tl.fromTo("#b6", {{opacity:0,y:26}}, {{opacity:1,y:0,duration:.3,ease:"power3.out"}}, 13.8);
-tl.fromTo("#b6b", {{scale:.92}}, {{scale:1,duration:.45,ease:"back.out(2)"}}, 14.15);
-tl.to("#b6b", {{scale:1.04,duration:.5,yoyo:true,repeat:1,ease:"sine.inOut"}}, 14.7);
+show("#b1", {bt[0]}, {bt[1]}, ["#b1p","#b1h"]);
+show("#b2", {bt[1]}, {bt[2]}, ["#b2p","#b2h"]);
+show("#b3", {bt[2]}, {bt[3]}, ["#b3p","#b3h","#b3s"{b3k}]);
+show("#b4", {bt[3]}, {bt[4]}, ["#b4p","#b4h","#b4s"]);
+show("#b5", {bt[4]}, {bt[5]}, ["#b5p","#b5c"]);
+tl.fromTo("#b6", {{opacity:0,y:26}}, {{opacity:1,y:0,duration:.3,ease:"power3.out"}}, {bt[5]});
+tl.fromTo("#b6b", {{scale:.92}}, {{scale:1,duration:.45,ease:"back.out(2)"}}, {round(bt[5]+.35,2)});
+tl.to("#b6b", {{scale:1.04,duration:.5,yoyo:true,repeat:1,ease:"sine.inOut"}}, {round(bt[5]+.9,2)});
 window.__timelines["main"] = tl;
 </script></body></html>"""
 def build(v):

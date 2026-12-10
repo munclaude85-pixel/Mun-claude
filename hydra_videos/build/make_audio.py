@@ -69,10 +69,24 @@ def music(seed, d=16.0):
             if s < len(y): e = min(len(y), s+len(p)); y[s:e] += p[:e-s]
     y *= np.minimum(1, np.linspace(0, d, len(y))/.6) * np.minimum(1, (d-np.linspace(0,d,len(y)))/1.0)
     return y
+SKIN_WAV = "/tmp/claude-0/s/719554466114/scratchpad/skin/skin.wav"
+SKIN_AT = {"v02":(4.4,0.0,5.0), "v06":(4.4,5.0,5.0)}   # (video time, clip start, length): original clip sound kept
+CUES_SKIN = [.25,.55,2.45,None,9.65,12.05,12.6,13.95,14.35]   # evidence cue dropped: real sound plays instead
 def build(name, seed, sfxset):
     rng = np.random.default_rng(seed*7+1); y = music(seed)
     sfx = np.zeros_like(y)
-    for cue, fx in zip(CUES, SETS[sfxset]):
+    cues = CUES_SKIN if name in SKIN_AT else CUES
+    if name in SKIN_AT:
+        at, cs, ln = SKIN_AT[name]
+        with wave.open(SKIN_WAV) as w: a = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1,2)[:,0]/32768.0
+        a = a[int(cs*SR):int((cs+ln)*SR)]; a = a/(np.abs(a).max()+1e-9)*.8
+        a = a*np.minimum(1, np.minimum(np.arange(len(a)), len(a)-np.arange(len(a)))/(.08*SR))
+        duck = np.ones_like(y); i0 = int(at*SR); i1 = i0+len(a)
+        duck[i0:i1] = .3
+        k = int(.25*SR); duck = np.convolve(duck, np.ones(k)/k, mode="same")
+        y = y*duck; y[i0:i1] += a[:len(y)-i0]
+    for cue, fx in zip(cues, SETS[sfxset]):
+        if cue is None: continue
         p = FX[fx](rng); p = p/ (np.abs(p).max()+1e-9) * (.55 if fx in ("chime","shimmer","sparkle") else .7)
         s = int(cue*SR); e = min(len(y), s+len(p)); sfx[s:e] += p[:e-s]
     mix = y*1.0 + sfx
