@@ -5,6 +5,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = "/home/user/Mun-claude/hydra_videos"; SRC = "/tmp/claude-0/s/719554466114/scratchpad/footage"
 F = {"04":"2026-10-07-200058590.mp4","08":"2026-10-30-151554034.mp4","11":"2026-11-20-120303273.mp4","15":"VID_20261209_143939_217.mp4"}
+SFX_GAIN = 0.3   # quiet effects: voice-over goes on top later
 BT = [0, 3, 7, 11.5, 16, 20, 25]
 # (clip, src_start, src_len, cx, cy, z0, z1)  same hijab, same car, same gold jar
 # face+closed jar / face / OPEN jar / texture / application (calit) / face after / CLOSED jar held
@@ -37,7 +38,7 @@ def audio():
     for cue, fx in cues:
         p = m.FX[fx](rng); p = p/(np.abs(p).max()+1e-9)*(.55 if fx in ("chime","shimmer","sparkle") else .7)
         s = int(cue*m.SR); e = min(len(y), s+len(p)); sfx[s:e] += p[:e-s]
-    mix = np.tanh((y+sfx)*1.2)/1.2; mix = mix/np.abs(mix).max()*.8
+    mix = np.tanh((y+sfx*SFX_GAIN)*1.2)/1.2; mix = mix/np.abs(mix).max()*.8
     pcm = (np.stack([mix,mix],1)*32767).astype("<i2")
     with wave.open(f"{ROOT}/audio/v11.wav","wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(m.SR); w.writeframes(pcm.tobytes())
 def html():
