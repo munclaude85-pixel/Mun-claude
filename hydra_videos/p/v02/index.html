@@ -28,33 +28,34 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .btn{display:inline-flex;align-items:center;gap:16px;background:var(--y);color:#1b1713;font-weight:800;font-size:36px;padding:20px 32px;border-radius:999px;box-shadow:0 8px 26px rgba(0,0,0,.35)}
 .hl{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .hl img{width:80px;height:80px;object-fit:contain}
+.dcard{position:relative;width:768px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+.dcard img{display:block;width:768px;height:auto}
+.dt{position:absolute;left:12px;bottom:12px;background:var(--dark);color:#fff;font-weight:700;font-size:28px;line-height:1.2;padding:8px 18px;border-radius:999px}
+.dt span{color:var(--y);font-weight:600}
 .row{display:flex;align-items:center;gap:20px}
 </style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
- <video id="base" class="clip" data-start="0" data-duration="16" data-track-index="0" muted playsinline src="assets/base.mp4"></video>
- <div id="st" class="scrim clip" data-start="0" data-duration="16" data-track-index="1"></div>
- <div id="b1" class="blk top clip" data-start="0.0" data-duration="2.2" data-track-index="2"><span class="pill" id="b1p">JERAGAT & MATAHARI</span><div class="h" id="b1h" style="font-size:68px">Jeragat nampak makin jelas <span class="y">lepas kena matahari?</span></div></div>
- <div id="b2" class="blk bot clip" data-start="2.2" data-duration="2.2" data-track-index="2"><span class="pill" id="b2p">PUNCA</span><div class="h" id="b2h" style="font-size:56px">Pendedahan <span class="y">UV</span> antara pencetusnya.</div></div>
- <div id="b3" class="blk bot clip" data-start="4.4" data-duration="5.0" data-track-index="2"><span class="pill" id="b3p">PERLINDUNGAN</span><div class="h" id="b3h" style="font-size:56px">Perlindungan UV harian</div><div class="sub" id="b3s">SPF50+ PA++++</div><div class="cards" id="b3k" style="margin-top:6px"><div class="card"><div class="ic ck">✓</div><div><div class="ct">Laporan SPF</div><div class="cs">SPF50+ PA++++</div></div></div></div></div>
- <div id="b4" class="blk bot clip" data-start="9.4" data-duration="2.4" data-track-index="2"><span class="pill" id="b4p">PRODUK</span><div class="h" id="b4h" style="font-size:60px">CHARMS <span class="y">Hydra Fresh</span></div><div class="sub" id="b4s">Tinted Moisturiser SPF50+ PA++++</div></div>
- <div id="b5" class="blk bot clip" data-start="11.8" data-duration="2.0" data-track-index="2"><span class="pill" id="b5p">DIPERCAYAI</span><div class="cards" id="b5c"><div class="card"><div class="ic ck">✓</div><div><div class="ct">Laporan SPF</div><div class="cs">SPF50+ PA++++</div></div></div><div class="card"><div class="ic"><img src="assets/badges/derm.png" alt=""></div><div><div class="ct">Diuji dermatologi</div><div class="cs">Hydra Fresh</div></div></div></div></div>
- <div id="b6" class="blk bot clip" data-start="13.8" data-duration="2.2" data-track-index="2"><div class="row"><div class="hl" id="b6l"><img src="assets/badges/halal.png" alt=""></div><div class="h" id="b6h" style="font-size:44px;margin-top:0">Lindung dahulu.</div></div><div class="btn" id="b6b">Klik troli kuning sekarang</div></div>
- <audio id="mix" class="clip" data-start="0" data-duration="16" data-track-index="3" src="assets/mix.wav"></audio>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17" data-width="1080" data-height="1920">
+ <video id="base" class="clip" data-start="0" data-duration="17" data-track-index="0" muted playsinline src="assets/base.mp4"></video>
+ <div id="st" class="scrim clip" data-start="0" data-duration="17" data-track-index="1"></div>
+ <div id="h1" class="blk top clip" data-start="0" data-duration="2" data-track-index="2"><span class="pill" id="h1p">JERAGAT & MATAHARI</span><div class="h" id="h1h" style="font-size:68px">Jeragat nampak makin jelas <span class="y">lepas kena matahari?</span></div></div>
+ <div id="p1" class="blk bot clip" data-start="2" data-duration="4" data-track-index="2"><span class="pill" id="p1p">PUNCA</span><div class="h" id="p1h" style="font-size:56px">Pendedahan <span class="y">UV</span> antara pencetusnya.</div></div>
+ <div id="e1" class="blk bot clip" data-start="6" data-duration="6" data-track-index="2"><span class="pill" id="e1p">PERLINDUNGAN</span><div class="h" id="e1h" style="font-size:56px">Perlindungan UV harian</div><div class="sub" id="e1s">SPF50+ PA++++</div><div class="cards" id="e1k" style="margin-top:6px"><div class="card"><div class="ic ck">✓</div><div><div class="ct">Laporan SPF</div><div class="cs">SPF50+ PA++++</div></div></div></div></div>
+ <div id="c1" class="blk bot clip" data-start="12" data-duration="2.4" data-track-index="2"><span class="pill" id="c1p">DIPERCAYAI</span><div class="cards" id="c1c"><div class="dcard"><img src="assets/certs/spf.jpg" alt=""><div class="dt">✓ Laporan SPF <span>SPF50+ PA++++</span></div></div><div class="card"><div class="ic"><img src="assets/badges/derm.png" alt=""></div><div><div class="ct">Diuji dermatologi</div><div class="cs">Hydra Fresh</div></div></div></div></div>
+ <div id="c2" class="blk bot clip" data-start="14.4" data-duration="2.6" data-track-index="2"><span class="pill" id="c2p">PRODUK</span><div class="h" id="c2h" style="font-size:60px">CHARMS <span class="y">Hydra Fresh</span></div><div class="sub" id="c2s">Tinted Moisturiser SPF50+ PA++++</div><div class="btn" id="c2b">Klik troli kuning sekarang</div></div>
+ <audio id="mix" class="clip" data-start="0" data-duration="17" data-track-index="3" src="assets/mix.wav"></audio>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
-function show(id, t0, t1, kids) {
+function show(id, t0, t1, kids, keep) {
   tl.fromTo(id, {opacity:0,y:26}, {opacity:1,y:0,duration:.3,ease:"power3.out"}, t0);
   (kids||[]).forEach((k,i)=>tl.fromTo(k, {opacity:0,y:20,scale:.96}, {opacity:1,y:0,scale:1,duration:.28,ease:"back.out(1.6)"}, t0+.06+i*.1));
-  tl.to(id, {opacity:0,duration:.14,ease:"power1.in"}, t1-.16);
+  if(!keep) tl.to(id, {opacity:0,duration:.14,ease:"power1.in"}, t1-.16);
 }
-show("#b1", 0.0, 2.2, ["#b1p","#b1h"]);
-show("#b2", 2.2, 4.4, ["#b2p","#b2h"]);
-show("#b3", 4.4, 9.4, ["#b3p","#b3h","#b3s","#b3k"]);
-show("#b4", 9.4, 11.8, ["#b4p","#b4h","#b4s"]);
-show("#b5", 11.8, 13.8, ["#b5p","#b5c"]);
-tl.fromTo("#b6", {opacity:0,y:26}, {opacity:1,y:0,duration:.3,ease:"power3.out"}, 13.8);
-tl.fromTo("#b6b", {scale:.92}, {scale:1,duration:.45,ease:"back.out(2)"}, 14.15);
-tl.to("#b6b", {scale:1.04,duration:.5,yoyo:true,repeat:1,ease:"sine.inOut"}, 14.7);
+show("#h1", 0, 2, ["#h1p","#h1h"]);
+show("#p1", 2, 6, ["#p1p","#p1h"]);
+show("#e1", 6, 12, ["#e1p","#e1h","#e1s","#e1k"]);
+show("#c1", 12, 14.4, ["#c1p","#c1c"]);
+show("#c2", 14.4, 17, ["#c2p","#c2h","#c2s","#c2b"], true);
+tl.to("#c2b", {scale:1.04,duration:.5,yoyo:true,repeat:1,ease:"sine.inOut"}, 15.5);
 window.__timelines["main"] = tl;
 </script></body></html>

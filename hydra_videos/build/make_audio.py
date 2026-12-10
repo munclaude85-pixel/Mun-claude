@@ -51,6 +51,7 @@ SETS = {  # beat cues: pill, headline, problem, evidence, product, cert1, cert2,
 CUES = [.25,.55,2.95,5.65,8.95,11.9,12.45,13.95,14.35]
 FX = dict(pop=pop,bubble=bubble,tick=tick,click=click,pen=pen,tap=tap,thud=thud,squish=squish,paper=paper,shutter=shutter,shimmer=shimmer,sparkle=sparkle,ping=ping,chime=chime)
 def music(seed, d=16.0):
+    d = 17.0 if seed == 2 else d
     rng = np.random.default_rng(seed); bpm = [92,96,100,104][seed%4]; beat = 60/bpm
     roots = [261.63,293.66,246.94,220.0,277.18]; r = roots[seed%5]
     prog = [(1,1.25,1.5),(1.125,1.333,1.68),(.89,1.125,1.335),(1,1.25,1.5)]  # simple major-ish voicings
@@ -70,8 +71,8 @@ def music(seed, d=16.0):
     y *= np.minimum(1, np.linspace(0, d, len(y))/.6) * np.minimum(1, (d-np.linspace(0,d,len(y)))/1.0)
     return y
 SKIN_WAV = "/tmp/claude-0/s/719554466114/scratchpad/skin/skin.wav"
-SKIN_AT = {"v02":(4.4,0.0,5.0), "v06":(4.4,5.0,5.0)}   # (video time, clip start, length): original clip sound kept
-CUES_SKIN = [.25,.55,2.45,None,9.65,12.05,12.6,13.95,14.35]   # evidence cue dropped: real sound plays instead
+SKIN_AT = {"v02":(2.0,0.0,10.0)}   # (video time, clip start, length): original clip sound kept
+CUES_SKIN = [.25,.55,None,None,None,12.15,12.7,14.55,14.95]   # evidence cue dropped: real sound plays instead
 def build(name, seed, sfxset):
     rng = np.random.default_rng(seed*7+1); y = music(seed)
     sfx = np.zeros_like(y)
