@@ -40,7 +40,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .blk{position:absolute;left:120px;width:768px;opacity:0}
 .top{top:300px}
 .bot{top:300px;width:768px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
-.pill{display:inline-block;background:var(--dark);color:var(--y);font-weight:700;font-size:30px;letter-spacing:.05em;text-transform:uppercase;padding:12px 28px;border-radius:999px}
+.pill{display:inline-block;background:var(--dark);color:var(--y);font-weight:700;font-size:38px;letter-spacing:.05em;text-transform:uppercase;padding:16px 36px;border-radius:999px}
 .h{color:var(--ink);font-weight:800;line-height:1.1;text-shadow:0 4px 20px rgba(0,0,0,.55);margin-top:22px}
 .bot .h{margin-top:0}
 .y{color:var(--y)}
