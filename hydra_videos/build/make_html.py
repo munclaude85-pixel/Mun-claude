@@ -24,7 +24,7 @@ V = {
  "v08": dict(pill="KULIT LETIH?", hook="Umur 30-an, kulit "+B("nampak letih?"), pp="BETUL TAK", prob="Kerja, keluarga, "+B("tidur pun tak cukup."),
       ep="KAJIAN CHARMS × UTHM", ev="Antioksidan "+B("paling tinggi"), ev2="Antara produk CHARMS yang dikaji UTHM", certs=[("doc:mbr","Malaysia Book of Records",""),("doc:uthm","Kerjasama UTHM","")], top="Mula dengan lindung setiap hari."),
  "v09": dict(nocert=True, pill="BAJET RM100?", hook="Bajet RM100? "+B("Mula dengan Protect."), pp="TAK PERLU", prob="Tak perlu beli "+B("semua sekali."),
-      ep="KIRA YANG PENTING DULU", ev="Protect dulu,", ev2="lepas tu baru Correct & Repair", b3c=("txt","Laporan SPF","SPF50+ PA++++"), certs=[("doc:spf","Laporan SPF","SPF50+ PA++++"),("txt","Finalis Top EC Merchant","Malaysia Top E-Commerce Merchant Awards 2025")], top="Mula yang paling penting dulu."),
+      ep="KIRA YANG PENTING DULU", ev="Tak perlu beli "+B("semua sekali."), ev2="Protect dulu, lepas tu baru Correct & Repair", b3c=("txt","Laporan SPF","SPF50+ PA++++"), certs=[("doc:spf","Laporan SPF","SPF50+ PA++++"),("txt","Finalis Top EC Merchant","Malaysia Top E-Commerce Merchant Awards 2025")], top="Mula yang paling penting dulu."),
  "v10": dict(pill="HALAL • DIUJI", hook="Halal, diuji, "+B("ramai percaya."), pp="SEBAB ITU", prob="Kepercayaan tu "+B("dibina,")+" bukan sekadar janji.",
       ep="RAMAI DAH PERCAYA", ev="1M+ produk terjual", ev2="51% pelanggan beli semula", certs=[("doc:halal","Sijil Halal","Hydra Fresh disenaraikan"),("doc:rise","RISE 2023","")], top="Pilihan ramai."),
 }
@@ -72,12 +72,12 @@ def card(kind, title, sub):
 def page(v, d):
     h = _page(v, d)
     if d.get('nocert'):
-        h = h.replace('data-duration="16"','data-duration="13.6"')
-        h = "\n".join(l for l in h.split("\n") if 'id="b5"' not in l and 'show("#b5"' not in l)
+        h = h.replace('data-duration="16"','data-duration="10.9"')
+        h = "\n".join(l for l in h.split("\n") if 'id="b5"' not in l and 'show("#b5"' not in l and 'id="b2"' not in l and 'show("#b2"' not in l)
     return h
 def _page(v, d):
     bt = BEATS_SKIN if v in SKINV else BEATS
-    if d.get('nocert'): bt = [0, 2.7, 5.4, 8.8, 11.4, 11.4, 13.6]
+    if d.get('nocert'): bt = [0, 2.7, 2.7, 6.1, 8.9, 8.9, 10.9]
     du = lambda i: round(bt[i+1]-bt[i], 2)
     b3k = ',"#b3k"' if "b3c" in d else ""
     hl = len(d["hook"].replace('<span class="y">','').replace('</span>',''))
