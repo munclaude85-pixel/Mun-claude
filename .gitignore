@@ -1,0 +1,9 @@
+output/
+hydra_videos/base/
+hydra_videos/audio/
+hydra_videos/p/*/assets/
+hydra_videos/p/*/.hyperframes/
+hydra_videos/p/*/renders/
+hydra_videos/proj/
+hydra_videos/badges/_check.png
+node_modules/
