@@ -66,7 +66,22 @@ def seg(v, i, s, d):
     run(["ffmpeg","-v","error","-y","-ss",str(ss),"-t",str(ln+.1),"-i",f"{SRC}/{F[clip]}","-an",
          "-vf",",".join(vf),"-t",str(d),"-r","30","-c:v","libx264","-crf","14","-preset","medium",out])
     return out
+REALAUDIO = {"v05": {"15": -10, "16": 10}}   # keep the original sound of the jar being twirled (dB gain per clip)
+def real_audio(v):
+    AU = f"/home/user/Mun-claude/hydra_videos/audio_real"; os.makedirs(AU, exist_ok=True)
+    parts = []
+    for i, sg in enumerate(V[v]):
+        clip, ss, ln = sg[0], sg[1], sg[2]; d = DUR[i]; sp = ln / d
+        o = f"{AU}/tmp_{v}_{i}.wav"
+        af = f"atempo={sp:.4f}," if abs(sp-1) > .02 else ""
+        af += f"volume={REALAUDIO[v].get(clip,0)}dB,apad=whole_dur={d},atrim=0:{d}"
+        run(["ffmpeg","-v","error","-y","-ss",str(ss),"-t",str(ln),"-i",f"{SRC}/{F[clip]}","-vn","-ac","2","-ar","44100","-af",af,o]); parts.append(o)
+    lst = f"{AU}/{v}.txt"; open(lst,"w").write("".join(f"file '{o}'\n" for o in parts))
+    run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",lst,"-c","copy",f"{AU}/{v}.wav"])
+    for o in parts: os.remove(o)
+    os.remove(lst)
 for v in (sys.argv[1:] or V):
+    if v in REALAUDIO: real_audio(v)
     outs = [seg(v, i, s, DURV.get(v, DUR)[i]) for i, s in enumerate(V[v])]
     lst = f"{OUT}/{v}.txt"; open(lst,"w").write("".join(f"file '{o}'\n" for o in outs))
     run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",lst,"-c","copy",f"{OUT}/{v}.mp4"])

@@ -86,6 +86,10 @@ def build(name, seed, sfxset):
         duck[i0:i1] = .3
         k = int(.25*SR); duck = np.convolve(duck, np.ones(k)/k, mode="same")
         y = y*duck; y[i0:i1] += a[:len(y)-i0]
+    REAL = f"/home/user/Mun-claude/hydra_videos/audio_real/{name}.wav"
+    if os.path.exists(REAL):   # original footage sound kept; music sits lower beneath it
+        with wave.open(REAL) as w: a = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1,2)[:,0]/32768.0
+        n = min(len(a), len(y)); y = y*.55; y[:n] += a[:n]*1.0
     for cue, fx in zip(cues, SETS[sfxset]):
         if cue is None: continue
         p = FX[fx](rng); p = p/ (np.abs(p).max()+1e-9) * (.55 if fx in ("chime","shimmer","sparkle") else .7)
