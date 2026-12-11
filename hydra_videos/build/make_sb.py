@@ -8,6 +8,7 @@ F = {"05":"2026-10-09-161652035.mp4","03":"2026-10-04-235807170.mp4","04":"2026-
      "10":"2026-11-06-101626735.mp4","12":"2026-12-02-082646345.mp4","17":"d6c0b16da14e69a301e3cb8629f70362.mp4"}
 SFX_GAIN = 0.2
 B = lambda s: f'<span class="y">{s}</span>'
+PILLX = {"sb30": ".pill{font-size:46px;padding:20px 42px}"}
 CTA = "Cuba tengok bakul kuning sekarang"
 # block spec: (cls, pill, headline, font-size, sub, [cards])   last block = CTA: ("cta", headline, font-size)
 CFG = {
@@ -118,7 +119,7 @@ def html(n):
     page = f"""<!doctype html>
 <html lang="ms"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<style>{mh.CSS}</style></head><body>
+<style>{mh.CSS}{PILLX.get(n,'')}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1080" data-height="1920">
  <video id="base" class="clip" data-start="0" data-duration="{D}" data-track-index="0" muted playsinline src="assets/base.mp4"></video>
  <div id="st" class="scrim clip" data-start="0" data-duration="{D}" data-track-index="1"></div>
