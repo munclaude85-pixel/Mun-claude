@@ -116,19 +116,28 @@ def T_poster(sid, y, kick, title, sub, img, chips):
     return (STUDIO + f'<div class="p" style="top:{y}px"><div class="k">{kick}</div><br><div class="h" style="font-size:62px">{title}</div>'
             f'<div class="s">{sub}</div><div class="chips">{ch}</div></div>'
             f'<div class="card" style="left:190px;top:{y + 440}px;width:700px;transform:rotate(-2deg)"><img src="img/{img}"></div>')
+def T_offer2(sid, y, title):
+    """Studio scene: the two separate 12.12 offers, each with its own promo image (as in the owner's Drive examples)."""
+    h = STUDIO + f'<div class="p" style="top:{y}px"><div class="k">PROMOSI 12.12</div><br><div class="h" style="font-size:66px">{title}</div></div>'
+    for i, (img, tag) in enumerate([('promo_poster.jpg', 'Beli 2 Hydra Fresh 30g, <b>percuma Hydra Fresh 5g</b>'),
+                                    ('promo_poster_nightspa.jpg', 'Beli 2 Advance Night Spa 15g, <b>percuma Advance Night Spa 5g</b>')]):
+        top = y + 230 + i * 370
+        h += (f'<div class="card" style="left:150px;top:{top}px;width:760px;transform:rotate({-1.5 if i == 0 else 1.5}deg)"><img src="img/{img}"></div>'
+              f'<div class="tag" style="left:530px;top:{top + 255}px;transform:translateX(-50%);font-size:28px;padding:10px 24px;width:780px;box-sizing:border-box;text-align:center;line-height:1.25;white-space:normal">{tag}</div>')
+    return h
 _scene0 = scene
 def scene(kind, sid, y, **a):
     if kind == 'poster': return T_poster(sid, y, **a)
+    if kind == 'offer2': return T_offer2(sid, y, **a)
     return _scene0(kind, sid, y, **a)
 V[4] = [
   ('v4f1', 'hook', dict(title='Dah lama nak beli <span class="g">CHARMS?</span>', sub='Promo 12.12 dah bermula!', fs=60, kick='PROMOSI 12.12')),
   (None, 'poster', dict(kick='PAGI · SPF50+', title='Hydra Fresh <span class="g">Tinted Moisturiser</span>', sub='Lembap, lindung &amp; tint dalam satu langkah.', img='poster_hydra_ingr.jpg', chips=('Lembap', 'SPF50+', 'Tint'))),
   (None, 'poster', dict(kick='KRIM MALAM', title='Advance <span class="g">Night Spa</span>', sub='Dengan Niacinamide &amp; Tripeptide-56.', img='poster_nightspa_glow.jpg', chips=('Niacinamide', 'Tripeptide-56'))),
-  ('v4f4', 'offerpanel', dict(title='Beli 2,<br><span class="g">percuma 1</span>', sub='Hydra Fresh 30g · Advance Night Spa 15g<br>Percuma 5g setiap satu')),
+  (None, 'offer2', dict(title='Beli 2, <span class="g">percuma 1</span>')),
   ('v4f5', 'cta', cta('Dapatkan hadiah anda,', 'jom masuk LIVE Cik Mun.', 'Masuk LIVE sekarang', 'Sementara stok masih ada.')),
 ]
 Y[4] = 300
-INSET.add('v4f4')
 WIDE = {'v4f5'}   # whole frame scaled to 80% so the boxes in her hand stay inside the safe zone
 CAPS_J['V4'] = json.load(open(f'{HERE}/../captions_v4.json'))
 AT.update({'v4f1': ('V4', 1.0), 'v4f2': ('V4', 4.2), 'v4f3': ('V4', 6.5), 'v4f4': ('V4', 8.6), 'v4f5': ('V4', 11.5)})
