@@ -39,6 +39,8 @@ def sparkle(rng):
     for k in range(5):
         s=int(rng.random()*.35*SR); p=sine(rng.choice([2637,3136,3951,4699]),.25,14)*.4; y[s:s+len(p)]+=p[:len(y)-s]
     return y*.8
+def softpop(rng): x=t(.22); f=420*np.exp(-x*9)+190; return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-x*13)*np.minimum(1,x/.012)*.9
+def softting(rng): return addp(sine(1568,.9,4.2), .25*sine(2349,.6,7))*np.minimum(1,t(.9)/.01)*.6
 def ping(rng):  return addp(sine(1318,.7,5.5), .4*sine(2637,.5,8), .15*sine(3951,.3,12))*.55
 def chime(rng):
     y=np.zeros(int(1.3*SR))
@@ -51,7 +53,7 @@ SETS = {  # beat cues: pill, headline, problem, evidence, product, cert1, cert2,
  "c": ["pop","thud","pen","shimmer","shutter","ping","ping","chime","pop"],
 }
 CUES = [.25,.55,2.95,5.65,8.95,11.9,12.45,13.95,14.35]
-FX = dict(pop=pop,bubble=bubble,tick=tick,click=click,pen=pen,tap=tap,thud=thud,squish=squish,paper=paper,shutter=shutter,shimmer=shimmer,sparkle=sparkle,ping=ping,chime=chime)
+FX = dict(pop=pop,bubble=bubble,tick=tick,click=click,pen=pen,tap=tap,thud=thud,squish=squish,paper=paper,shutter=shutter,shimmer=shimmer,sparkle=sparkle,softpop=softpop,softting=softting,ping=ping,chime=chime)
 def music(seed, d=16.0):
     d = 17.0 if seed == 2 else d
     rng = np.random.default_rng(seed); bpm = [92,96,100,104][seed%4]; beat = 60/bpm

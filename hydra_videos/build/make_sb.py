@@ -50,7 +50,7 @@ CFG = {
        ("bot","","Mula dengan "+B("perlindungan harian."),48,"SPF50+ PA++++",[("doc:spf","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh")]),
        ("bot","","CHARMS "+B("Hydra Fresh"),56,"Tinted Moisturiser SPF50+ PA++++",[]),
        ("cta","Mula yang paling penting "+B("dulu."),46)],
-   cues=[(.25,"pop"),(3.25,"tap"),(6.45,"tick"),(7.0,"ping"),(10.45,"click"),(12.45,"ping"),(12.9,"click")]),
+   cues=[(.25,"softpop"),(.7,"softpop"),(3.25,"softpop"),(6.45,"softpop"),(7.0,"softting"),(10.45,"softpop"),(12.45,"softpop"),(12.9,"softting")]),
  "sb12": dict(  # Video 12: apa yang buat Hydra Fresh lain - hands only, open jar
    BT=[0, 3, 9.5, 11.5, 14.5], music="v10",
    SEG=[("12",0.0,1.7,.50,.50,1.0,1.1),("12",1.7,3.3,.50,.50,1.15,1.35),("12",5.0,1.1,.50,.50,1.2,1.4),("12",6.1,1.4,.50,.50,1.0,1.1)],
