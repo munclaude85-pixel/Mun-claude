@@ -110,12 +110,12 @@ LIVE = '<svg viewBox="0 0 64 64"><rect x="4" y="16" width="56" height="32" rx="8
 INSET = {'v1f2', 'v3f4'}
 
 # ---------- Video 4 (Promo6 take, 11 Dis): cut to 13.0 s, voice kept (word-level cuts only) ----------
-def T_poster(sid, y, kick, title, sub, img, chips, w=700):
+def T_poster(sid, y, kick, title, sub, img, chips, w=700, ct=440):
     """Studio scene: product name panel + catalogue poster card (certificate logos cropped out) + chips."""
     ch = ''.join(f'<span class="chip">{c}</span>' for c in chips)
     return (STUDIO + f'<div class="p" style="top:{y}px"><div class="k">{kick}</div><br><div class="h" style="font-size:62px">{title}</div>'
             f'<div class="s">{sub}</div><div class="chips">{ch}</div></div>'
-            f'<div class="card" style="left:{540 - w // 2}px;top:{y + 440}px;width:{w}px;transform:rotate(-2deg)"><img src="img/{img}"></div>')
+            f'<div class="card" style="left:{540 - w // 2}px;top:{y + ct}px;width:{w}px;transform:rotate(-2deg)"><img src="img/{img}"></div>')
 def T_offer2(sid, y, title):
     """Studio scene: the two separate 12.12 offers, each with its own promo image (as in the owner's Drive examples)."""
     h = STUDIO + f'<div class="p" style="top:{y}px"><div class="k">PROMOSI 12.12</div><br><div class="h" style="font-size:66px">{title}</div></div>'
@@ -125,11 +125,11 @@ def T_offer2(sid, y, title):
         h += (f'<div class="card" style="left:150px;top:{top}px;width:760px;transform:rotate({-1.5 if i == 0 else 1.5}deg)"><img src="img/{img}"></div>'
               f'<div class="tag" style="left:530px;top:{top + 255}px;transform:translateX(-50%);font-size:28px;padding:10px 24px;width:780px;box-sizing:border-box;text-align:center;line-height:1.25;white-space:normal">{tag}</div>')
     return h
-def T_offer1(sid, y, title, sub, img, tag):
+def T_offer1(sid, y, title, sub, img, tag, tt=770):
     """Studio scene: one 12.12 offer with its own promo image from the owner's Drive."""
     return (STUDIO + f'<div class="p" style="top:{y}px"><div class="k">PROMOSI 12.12</div><br><div class="h" style="font-size:66px">{title}</div><div class="s">{sub}</div></div>'
             f'<div class="card" style="left:130px;top:{y + 400}px;width:800px;transform:rotate(-2deg)"><img src="img/{img}"></div>'
-            f'<div class="tag" style="left:530px;top:{y + 770}px;transform:translateX(-50%);font-size:30px;padding:14px 24px;width:860px;box-sizing:border-box;text-align:center;line-height:1.25;white-space:normal">{tag}</div>')
+            f'<div class="tag" style="left:530px;top:{y + tt}px;transform:translateX(-50%);font-size:30px;padding:14px 24px;width:860px;box-sizing:border-box;text-align:center;line-height:1.25;white-space:normal">{tag}</div>')
 CSS += """
 .jb{position:absolute;width:200px;text-align:center}
 .jb .jr{width:200px;height:200px;border-radius:50%;overflow:hidden;border:6px solid #E8C27A;box-shadow:0 14px 34px rgba(0,0,0,.45);box-sizing:border-box;background:#fff}
@@ -179,6 +179,16 @@ Y[5] = 300
 WIDE.add('v5f4')
 CAPS_J['V5'] = json.load(open(f'{HERE}/../captions_v5.json'))
 AT.update({'v5f1': ('V5', 2.0), 'v5f2': ('V5', 3.2), 'v5f3': ('V5', 4.5), 'v5f4': ('V5', 9.0)})
+# ---------- Video 6 (Intelligence Serum folder, 11 Dis): 3 new b-roll clips, no voice, ~12 s ----------
+V[6] = [
+  ('v6f1', 'hook', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub='Beli 2 Intelligence Serum 15ml, <b>percuma Advance Night Spa 5g</b>.', fs=66, kick='PROMO 12.12', _y=158, _jb=('Intelligence Serum', 90, 1270, 'is_badge.jpg'))),
+  (None, 'poster', dict(kick='SERUM VITAMIN C', title='Dua <span class="g">bahan aktif</span>', sub='Direka untuk bantu kulit nampak lebih cerah &amp; sekata.', img='is_drop.jpg', chips=('5% Sodium Ascorbyl Phosphate', '2.5% Niacinamide'), w=560, ct=520)),
+  (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub='Sementara stok masih ada.', img='is_offer.jpg', tag='Beli 2 Intelligence Serum 15ml, <b>percuma Advance Night Spa 5g</b>', tt=760)),
+  ('v6f4', 'ctamini', dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line='Sementara stok masih ada', _y=158, _jb=('Intelligence Serum', 90, 1020, 'is_badge.jpg'))),
+]
+Y[6] = 300
+CAPS_J['V6'] = []
+AT.update({'v6f1': ('V6', 1), 'v6f2': ('V6', 1), 'v6f3': ('V6', 1), 'v6f4': ('V6', 1)})
 ONLY = os.environ.get('ONLY')   # e.g. ONLY=4 renders just video 4
 
 frames = []
