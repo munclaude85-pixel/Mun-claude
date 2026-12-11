@@ -184,29 +184,32 @@ AT.update({'v5f1': ('V5', 2.0), 'v5f2': ('V5', 3.2), 'v5f3': ('V5', 4.5), 'v5f4'
 OFF = 'Beli 2 Intelligence Serum 15ml, <b>percuma Advance Night Spa 5g</b>'
 STOK = 'Sementara stok masih ada'
 ISB = lambda x, y: ('Intelligence Serum', x, y, 'is_badge.jpg')
-V[6] = [
+# one source clip per video (owner: never mix clips between videos); studio scenes use product photos only
+OFFER = lambda: (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=STOK + '.', img='is_offer.jpg', tag=OFF, tt=760))
+CTA = lambda y, jb=None: dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line=STOK, _y=y, **({'_jb': jb} if jb else {}))
+V[6] = [   # klip c: dulang, jari sentuh serum
   ('v6f1', 'hook', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=OFF + '. ' + STOK + '.', fs=66, kick='PROMO 12.12', _y=158, _jb=ISB(150, 1270))),
-  (None, 'poster', dict(kick='SERUM VITAMIN C', title='Dua <span class="g">bahan aktif</span>', sub='Direka untuk bantu kulit nampak lebih cerah &amp; sekata.', img='is_drop.jpg', chips=('5% Sodium Ascorbyl Phosphate', '2.5% Niacinamide'), w=560, ct=520)),
-  (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=STOK + '.', img='is_offer.jpg', tag=OFF, tt=760)),
-  ('v6f4', 'ctamini', dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line=STOK, _y=1150, _jb=ISB(150, 860))),
-]
-V[7] = [
-  ('v7f1', 'hookmini', dict(kick='PROMO 12.12 · SERUM VITAMIN C', title='Beli 2, <span class="g">percuma 1!</span>', _y=158)),
-  (None, 'poster', dict(kick='INTELLIGENCE SERUM 15ML', title='Serum <span class="g">vitamin C</span>', sub='5% Sodium Ascorbyl Phosphate + 2.5% Niacinamide.', img='is_sale.jpg', chips=('Nampak lebih cerah', 'Nampak sekata'), w=640, ct=470)),
-  ('v7f3', 'hook', dict(kick='PROMOSI 12.12', title='Percuma <span class="g">Advance Night Spa 5g</span>', sub='Bila beli 2 Intelligence Serum 15ml. ' + STOK + '.', fs=58, _y=1080)),
-  ('v7f4', 'ctamini', dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line=STOK, _y=158, _jb=ISB(150, 1270))),
-]
-V[8] = [
-  ('v8f1', 'hook', dict(kick='PROMO 12.12', title='Percuma <span class="g">Advance Night Spa!</span>', sub='Bila beli 2 Intelligence Serum 15ml. ' + STOK + '.', fs=60, _y=158, _jb=ISB(150, 1270))),
-  (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=STOK + '.', img='is_offer.jpg', tag=OFF, tt=760)),
   (None, 'poster', dict(kick='SERUM VITAMIN C', title='Intelligence <span class="g">Serum</span>', sub='Direka untuk bantu kulit nampak lebih cerah &amp; sekata.', img='is_flat.jpg', chips=('5% Sodium Ascorbyl Phosphate', '2.5% Niacinamide'), w=440, ct=520)),
-  ('v8f4', 'ctamini', dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line=STOK, _y=158)),
+  OFFER(),
+  ('v6f4', 'ctamini', CTA(158, ISB(150, 1270))),
 ]
-V[9] = [
-  ('v9f1', 'hookmini', dict(kick='PROMO 12.12', title='Sementara <span class="g">stok masih ada!</span>', fs=60, _y=1180)),
-  ('v9f2', 'hook', dict(kick='INTELLIGENCE SERUM 15ML', title='Serum <span class="g">vitamin C</span>', sub='5% Sodium Ascorbyl Phosphate + 2.5% Niacinamide.', fs=64, _y=158)),
-  (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=STOK + '.', img='is_offer.jpg', tag=OFF, tt=760)),
-  ('v9f4', 'ctamini', dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line=STOK, _y=158, _jb=ISB(150, 1270))),
+V[7] = [   # klip b: pam serum | cerita MANFAAT: soalan -> bahan aktif -> tawaran -> CTA
+  ('v7f1', 'text', dict(kick='SERUM VITAMIN C', title='Nak kulit nampak <span class="g">lebih cerah &amp; sekata?</span>', sub=None, fs=52, _y=1080)),
+  ('v7f2', 'text', dict(kick='INTELLIGENCE SERUM 15ML', title='Dua <span class="g">bahan aktif</span>', sub=None, icons=((DROP, '5% Sodium Ascorbyl Phosphate'), (LEAF, '2.5% Niacinamide')), fs=54, _y=1060)),
+  OFFER(),
+  ('v7f4', 'ctamini', CTA(1150, ISB(150, 860))),
+]
+V[8] = [   # klip w: makro titisan | cerita BAHAN AKTIF: makro -> poster produk -> hadiah -> CTA
+  ('v8f1', 'hookmini', dict(kick='SERUM VITAMIN C', title='Satu titis, <span class="g">dua bahan aktif</span>', fs=58, _y=158)),
+  (None, 'poster', dict(kick='PROMO 12.12', title='Intelligence <span class="g">Serum 15ml</span>', sub='5% Sodium Ascorbyl Phosphate + 2.5% Niacinamide.', img='is_sale.jpg', chips=('Nampak lebih cerah', 'Nampak sekata'), w=640, ct=470)),
+  ('v8f3', 'offerpanel', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=OFF + '. ' + STOK + '.', _y=158)),
+  ('v8f4', 'ctamini', CTA(158)),
+]
+V[9] = [   # klip a: latar emas | cerita URGENSI: stok -> tawaran -> 3 sebab -> CTA
+  ('v9f1', 'hook', dict(kick='PROMO 12.12', title='Sementara <span class="g">stok masih ada!</span>', sub='Beli 2, percuma 1. Jangan tunggu lama.', fs=66, _y=158)),
+  OFFER(),
+  ('v9f3', 'text', dict(kick='KENAPA INTELLIGENCE SERUM?', title='3 sebab <span class="g">pilih sekarang</span>', sub=None, icons=((DROP, '5% Sodium Ascorbyl Phosphate'), (LEAF, '2.5% Niacinamide'), (GIFT, 'Percuma Advance Night Spa 5g')), fs=54, _y=158)),
+  ('v9f4', 'ctamini', CTA(158)),
 ]
 for _v in (6, 7, 8, 9):
     Y[_v] = 300; CAPS_J[f'V{_v}'] = []

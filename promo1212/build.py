@@ -26,14 +26,14 @@ PLAN = {
  5: dict(name='BeliDuaLagiJimat', clip='Promo7cut', total=12.17, scenes=[   # Promo7 take, pauses cut, voice untouched
      (0, 0.0, 2.56, 'full'), (1, 2.56, 3.89, None), (2, 3.89, 7.04, None), (3, 7.04, 12.17, 'wide')]),
  # Intelligence Serum (b-roll, no voice): scene = (k, start, end, mode, clip, in-point)
- 6: dict(name='SerumBeliDuaPercumaSatu', clip=None, total=12.0, scenes=[
-     (0, 0.0, 2.8, 'full', 'IS_c', 0.0), (1, 2.8, 5.8, None), (2, 5.8, 8.3, None), (3, 8.3, 12.0, 'full', 'IS_b', 3.0)]),
- 7: dict(name='SerumVitaminC', clip=None, total=12.2, scenes=[
-     (0, 0.0, 3.2, 'full', 'IS_w', 1.0), (1, 3.2, 6.2, None), (2, 6.2, 9.2, 'full', 'IS_b', 0.0), (3, 9.2, 12.2, 'full', 'IS_c', 1.5)]),
- 8: dict(name='SerumPercumaNightSpa', clip=None, total=12.2, scenes=[
-     (0, 0.0, 2.6, 'full', 'IS_c', 2.0), (1, 2.6, 5.4, None), (2, 5.4, 8.4, None), (3, 8.4, 12.2, 'full', 'IS_w', 4.0)]),
- 9: dict(name='SerumStokMasihAda', clip=None, total=12.2, scenes=[
-     (0, 0.0, 2.8, 'full', 'IS_b', 5.0), (1, 2.8, 5.8, 'full', 'IS_w', 0.5), (2, 5.8, 8.6, None), (3, 8.6, 12.2, 'full', 'IS_c', 0.5)]),
+ 6: dict(name='SerumDulang', clip=None, total=10.8, scenes=[
+     (0, 0.0, 2.6, 'full', 'IS_c', 0.0), (1, 2.6, 5.3, None), (2, 5.3, 8.0, None), (3, 8.0, 10.8, 'full', 'IS_c', 2.0)]),
+ 7: dict(name='SerumPam', clip=None, total=12.4, scenes=[
+     (0, 0.0, 2.8, 'full', 'IS_b', 0.0), (1, 2.8, 5.8, 'full', 'IS_b', 2.8), (2, 5.8, 8.6, None), (3, 8.6, 12.4, 'full', 'IS_b', 5.8)]),
+ 8: dict(name='SerumTitisan', clip=None, total=11.6, scenes=[
+     (0, 0.0, 2.8, 'full', 'IS_w', 0.0), (1, 2.8, 5.6, None), (2, 5.6, 8.4, 'full', 'IS_w', 2.8), (3, 8.4, 11.6, 'full', 'IS_w', 5.6)]),
+ 9: dict(name='SerumEmas', clip=None, total=12.0, scenes=[
+     (0, 0.0, 2.8, 'full', 'IS_a', 3.4), (1, 2.8, 5.6, None), (2, 5.6, 8.6, 'full', 'IS_a', 6.2), (3, 8.6, 12.0, 'full', 'IS_a', 9.2)]),
  3: dict(name='DiskaunHadiah', clip='Promo5', total=10.8, scenes=[
      (0, 0.0, 2.7, 'full'), (1, 2.7, 4.2, 'full'), (2, 4.2, 6.75, 'inset'), (3, 6.75, 8.6, None), (4, 8.6, 10.8, 'full')]),
 }
