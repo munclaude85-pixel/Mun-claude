@@ -197,7 +197,7 @@ V[7] = [   # klip b: pam serum | cerita MANFAAT: soalan -> bahan aktif -> tawara
   ('v7f1', 'text', dict(kick='SERUM VITAMIN C', title='Nak kulit nampak <span class="g">lebih cerah &amp; sekata?</span>', sub=None, fs=52, _y=1080)),
   ('v7f2', 'text', dict(kick='INTELLIGENCE SERUM 15ML', title='Dua <span class="g">bahan aktif</span>', sub=None, icons=((DROP, '5% Sodium Ascorbyl Phosphate'), (LEAF, '2.5% Niacinamide')), fs=54, _y=1060)),
   OFFER(),
-  ('v7f4', 'ctamini', CTA(1150, ISB(150, 860))),
+  ('v7f4', 'ctamini', CTA(1110, ISB(150, 830))),
 ]
 V[8] = [   # klip w: makro titisan | cerita BAHAN AKTIF: makro -> poster produk -> hadiah -> CTA
   ('v8f1', 'hookmini', dict(kick='SERUM VITAMIN C', title='Satu titis, <span class="g">dua bahan aktif</span>', fs=58, _y=158)),
