@@ -110,12 +110,12 @@ LIVE = '<svg viewBox="0 0 64 64"><rect x="4" y="16" width="56" height="32" rx="8
 INSET = {'v1f2', 'v3f4'}
 
 # ---------- Video 4 (Promo6 take, 11 Dis): cut to 13.0 s, voice kept (word-level cuts only) ----------
-def T_poster(sid, y, kick, title, sub, img, chips):
+def T_poster(sid, y, kick, title, sub, img, chips, w=700):
     """Studio scene: product name panel + catalogue poster card (certificate logos cropped out) + chips."""
     ch = ''.join(f'<span class="chip">{c}</span>' for c in chips)
     return (STUDIO + f'<div class="p" style="top:{y}px"><div class="k">{kick}</div><br><div class="h" style="font-size:62px">{title}</div>'
             f'<div class="s">{sub}</div><div class="chips">{ch}</div></div>'
-            f'<div class="card" style="left:190px;top:{y + 440}px;width:700px;transform:rotate(-2deg)"><img src="img/{img}"></div>')
+            f'<div class="card" style="left:{540 - w // 2}px;top:{y + 440}px;width:{w}px;transform:rotate(-2deg)"><img src="img/{img}"></div>')
 def T_offer2(sid, y, title):
     """Studio scene: the two separate 12.12 offers, each with its own promo image (as in the owner's Drive examples)."""
     h = STUDIO + f'<div class="p" style="top:{y}px"><div class="k">PROMOSI 12.12</div><br><div class="h" style="font-size:66px">{title}</div></div>'
@@ -125,14 +125,24 @@ def T_offer2(sid, y, title):
         h += (f'<div class="card" style="left:150px;top:{top}px;width:760px;transform:rotate({-1.5 if i == 0 else 1.5}deg)"><img src="img/{img}"></div>'
               f'<div class="tag" style="left:530px;top:{top + 255}px;transform:translateX(-50%);font-size:28px;padding:10px 24px;width:780px;box-sizing:border-box;text-align:center;line-height:1.25;white-space:normal">{tag}</div>')
     return h
+def T_offer1(sid, y, title, sub, img, tag):
+    """Studio scene: one 12.12 offer with its own promo image from the owner's Drive."""
+    return (STUDIO + f'<div class="p" style="top:{y}px"><div class="k">PROMOSI 12.12</div><br><div class="h" style="font-size:66px">{title}</div><div class="s">{sub}</div></div>'
+            f'<div class="card" style="left:130px;top:{y + 400}px;width:800px;transform:rotate(-2deg)"><img src="img/{img}"></div>'
+            f'<div class="tag" style="left:530px;top:{y + 770}px;transform:translateX(-50%);font-size:30px;padding:14px 24px;width:860px;box-sizing:border-box;text-align:center;line-height:1.25;white-space:normal">{tag}</div>')
 _scene0 = scene
 def scene(kind, sid, y, **a):
     y = a.pop('_y', y)   # per-scene panel height (V4 CTA sits above the face)
     if kind == 'poster': return T_poster(sid, y, **a)
     if kind == 'offer2': return T_offer2(sid, y, **a)
     if kind == 'ctamini':  # compact CTA (one line + button) that fits above the face
+        ln = f'<div class="ln2" style="margin-top:12px">{a["line"]}</div>' if a.get('line') else ''
         return (f'<div class="p" style="top:{y}px;padding:22px 30px 26px"><div class="h" style="font-size:52px">{a["title"]}</div>'
-                f'<div class="pill">{BAG}{a["btn"]}</div></div>')
+                f'<div class="pill">{BAG}{a["btn"]}</div>{ln}</div>')
+    if kind == 'hookmini':  # compact hook (kicker + one line) above the face
+        return (f'<div class="p" style="top:{y}px;padding:22px 30px 26px"><div class="k">{a["kick"]}</div><br>'
+                f'<div class="h" style="font-size:{a.get("fs", 66)}px">{a["title"]}</div></div>')
+    if kind == 'offer1': return T_offer1(sid, y, **a)
     return _scene0(kind, sid, y, **a)
 V[4] = [
   ('v4f1', 'hook', dict(title='Promo 12.12 <span class="g">dah bermula!</span>', sub='Ada hadiah, sementara stok masih ada.', fs=60, kick='CHARMS')),
@@ -145,6 +155,17 @@ Y[4] = 300
 WIDE = {'v4f5'}   # whole frame scaled to 80% so the boxes in her hand stay inside the safe zone
 CAPS_J['V4'] = json.load(open(f'{HERE}/../captions_v4.json'))
 AT.update({'v4f1': ('V4', 1.0), 'v4f2': ('V4', 4.2), 'v4f3': ('V4', 6.5), 'v4f4': ('V4', 8.6), 'v4f5': ('V4', 11.5)})
+# ---------- Video 5 (Promo7 take, 11 Dis, tudung krim dalam kereta): pauses cut to 12.17 s, voice kept ----------
+V[5] = [
+  ('v5f1', 'hookmini', dict(kick='PROMO 12.12', title='Beli 2, <span class="g">lagi jimat!</span>', _y=158)),
+  (None, 'poster', dict(kick='SPF50+ PA++++', title='Hydra Fresh <span class="g">Tinted Moisturiser</span>', sub='Lembap, lindung &amp; tint dalam satu langkah.', img='poster_hydra_gold.jpg', chips=('Aloe Vera', 'Olive Oil', 'Vitamin E'), w=520)),
+  (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub='Sementara stok masih ada.', img='promo_poster.jpg', tag='Beli 2 Hydra Fresh 30g, <b>percuma Hydra Fresh 5g</b>')),
+  ('v5f4', 'ctamini', dict(title='Jom masuk <span class="g">LIVE Cik Mun!</span>', btn='Masuk LIVE sekarang', line='atau tekan bakul kuning', _y=158)),
+]
+Y[5] = 300
+WIDE.add('v5f4')
+CAPS_J['V5'] = json.load(open(f'{HERE}/../captions_v5.json'))
+AT.update({'v5f1': ('V5', 2.0), 'v5f2': ('V5', 3.2), 'v5f3': ('V5', 4.5), 'v5f4': ('V5', 9.0)})
 ONLY = os.environ.get('ONLY')   # e.g. ONLY=4 renders just video 4
 
 frames = []
@@ -169,7 +190,7 @@ for v, scenes in V.items():
 css = CSS.replace("url('assets/fonts/", "url('assets/fonts/")
 html = f'''<!doctype html><html><head><meta charset="utf-8"><style>{css}
 body{{margin:0;background:#222}}
-.f{{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;margin-bottom:20px}}
+.f{{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;margin-bottom:20px;isolation:isolate}}
 .f .bg{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
 .card img{{width:100%}}
 .p{{box-sizing:border-box;left:96px;width:816px}}
