@@ -109,14 +109,43 @@ AT = {'v1f1': ('Promo2', 1.0), 'v1f2': ('Promo2', 3.6), 'v1f3': ('Promo2', 5.0),
 LIVE = '<svg viewBox="0 0 64 64"><rect x="4" y="16" width="56" height="32" rx="8" fill="#FE2C55" stroke="#2A1A0C" stroke-width="3"/><text x="32" y="40" font-family="Arial" font-weight="900" font-size="18" text-anchor="middle" fill="#fff">LIVE</text></svg>'
 INSET = {'v1f2', 'v3f4'}
 
+# ---------- Video 4 (Promo6 take, 11 Dis): cut to 13.0 s, voice kept (word-level cuts only) ----------
+def T_poster(sid, y, kick, title, sub, img, chips):
+    """Studio scene: product name panel + catalogue poster card (certificate logos cropped out) + chips."""
+    ch = ''.join(f'<span class="chip">{c}</span>' for c in chips)
+    return (STUDIO + f'<div class="p" style="top:{y}px"><div class="k">{kick}</div><br><div class="h" style="font-size:62px">{title}</div>'
+            f'<div class="s">{sub}</div><div class="chips">{ch}</div></div>'
+            f'<div class="card" style="left:190px;top:{y + 440}px;width:700px;transform:rotate(-2deg)"><img src="img/{img}"></div>')
+_scene0 = scene
+def scene(kind, sid, y, **a):
+    if kind == 'poster': return T_poster(sid, y, **a)
+    return _scene0(kind, sid, y, **a)
+V[4] = [
+  ('v4f1', 'hook', dict(title='Dah lama nak beli <span class="g">CHARMS?</span>', sub='Promo 12.12 dah bermula!', fs=60, kick='PROMOSI 12.12')),
+  (None, 'poster', dict(kick='PAGI · SPF50+', title='Hydra Fresh <span class="g">Tinted Moisturiser</span>', sub='Lembap, lindung &amp; tint dalam satu langkah.', img='poster_hydra_ingr.jpg', chips=('Lembap', 'SPF50+', 'Tint'))),
+  (None, 'poster', dict(kick='KRIM MALAM', title='Advance <span class="g">Night Spa</span>', sub='Dengan Niacinamide &amp; Tripeptide-56.', img='poster_nightspa_glow.jpg', chips=('Niacinamide', 'Tripeptide-56'))),
+  ('v4f4', 'offerpanel', dict(title='Beli 2,<br><span class="g">percuma 1</span>', sub='Hydra Fresh 30g · Advance Night Spa 15g<br>Percuma 5g setiap satu')),
+  ('v4f5', 'cta', cta('Dapatkan hadiah anda,', 'jom masuk LIVE Cik Mun.', 'Masuk LIVE sekarang', 'Sementara stok masih ada.')),
+]
+Y[4] = 300
+INSET.add('v4f4')
+WIDE = {'v4f5'}   # whole frame scaled to 80% so the boxes in her hand stay inside the safe zone
+CAPS_J['V4'] = json.load(open(f'{HERE}/../captions_v4.json'))
+AT.update({'v4f1': ('V4', 1.0), 'v4f2': ('V4', 4.2), 'v4f3': ('V4', 6.5), 'v4f4': ('V4', 8.6), 'v4f5': ('V4', 11.5)})
+ONLY = os.environ.get('ONLY')   # e.g. ONLY=4 renders just video 4
+
 frames = []
 for v, scenes in V.items():
+    if ONLY and str(v) != ONLY: continue
     for i, (bg, kind, a) in enumerate(scenes, 1):
         fid = f'v{v}f{i}'
         bgh = f'<img class="bg" src="assets/{bg}.jpg">' if bg else ''
         if bg in INSET:  # framed product shot: blurred full frame + inset so the product sits inside the safe zone
             bgh = (f'<img class="bg" src="assets/{bg}.jpg" style="filter:blur(28px) brightness(.7);transform:scale(1.1)">'
                    f'<img class="inset" src="assets/{bg}.jpg">')
+        if bg in globals().get('WIDE', ()):
+            bgh = (f'<img class="bg" src="assets/{bg}.jpg" style="filter:blur(28px) brightness(.7);transform:scale(1.1)">'
+                   f'<img class="wide" src="assets/{bg}.jpg">')
         body = scene(kind, fid, Y[v], **a)
         if 'LIVE sekarang' in body: body = body.replace(BAG, LIVE)
         clip, t = AT[fid]
@@ -134,6 +163,7 @@ body{{margin:0;background:#222}}
 .cap{{position:absolute;left:90px;width:830px;top:1330px;text-align:center;font-family:'InterV';font-weight:800;font-size:54px;line-height:1.15;color:#fff;-webkit-text-stroke:2px rgba(42,26,12,.9);paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.6)}}
 .cap .hl{{color:#F6D27A}}
 .inset{{position:absolute;left:250px;top:640px;width:520px;height:900px;object-fit:cover;object-position:50% 40%;border-radius:30px;border:4px solid #E8C27A;box-shadow:0 24px 60px rgba(0,0,0,.5);box-sizing:border-box}}
+.wide{{position:absolute;left:60px;top:150px;width:864px;height:1536px;object-fit:cover;border-radius:30px;border:4px solid #E8C27A;box-shadow:0 24px 60px rgba(0,0,0,.5);box-sizing:border-box}}
 .sz{{display:none;position:absolute;left:60px;top:150px;width:900px;height:1390px;border:6px dashed #36E0C8;box-sizing:border-box;pointer-events:none}}
 body.guide .sz{{display:block}}
 body.guide .f::after{{content:"";position:absolute;left:0;right:0;bottom:0;height:380px;background:rgba(220,40,40,.28)}}
