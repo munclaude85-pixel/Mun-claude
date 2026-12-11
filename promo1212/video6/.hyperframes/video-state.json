@@ -175,5 +175,16 @@
     "latest": null,
     "revisions": {},
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "daada0f1-78ec-465b-a1bc-c3c7ad4f942e",
+      "completedAt": 1796997672953,
+      "output": "/home/user/Mun-claude/promo1212/preview/raw_v6.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }

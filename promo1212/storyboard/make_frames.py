@@ -194,7 +194,7 @@ V[6] = [   # klip c: dulang, jari sentuh serum
   ('v6f4', 'ctamini', CTA(158, ISB(150, 1270))),
 ]
 V[7] = [   # klip b: pam serum | cerita MANFAAT: soalan -> bahan aktif -> tawaran -> CTA
-  ('v7f1', 'text', dict(kick='SERUM VITAMIN C', title='Nak kulit nampak <span class="g">lebih cerah &amp; sekata?</span>', sub=None, fs=52, _y=1080)),
+  ('v7f1', 'text', dict(kick='SERUM VITAMIN C', title='Nak kulit nampak lebih <span class="g">cerah &amp; sekata?</span>', sub=None, fs=52, _y=1080)),
   ('v7f2', 'text', dict(kick='INTELLIGENCE SERUM 15ML', title='Dua <span class="g">bahan aktif</span>', sub=None, icons=((DROP, '5% Sodium Ascorbyl Phosphate'), (LEAF, '2.5% Niacinamide')), fs=54, _y=1060)),
   OFFER(),
   ('v7f4', 'ctamini', CTA(1110, ISB(150, 830))),
