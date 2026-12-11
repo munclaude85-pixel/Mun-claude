@@ -12,6 +12,7 @@ spec = importlib.util.spec_from_file_location('mf', f'{ROOT}/storyboard/make_fra
 mf = importlib.util.module_from_spec(spec); spec.loader.exec_module(mf)   # scene html + CSS (same as storyboard)
 CAPS = json.load(open(f'{ROOT}/captions.json'))
 CAPS['Promo6cut'] = json.load(open(f'{ROOT}/captions_v4.json'))
+CAPS['Promo7cut'] = json.load(open(f'{ROOT}/captions_v5.json'))
 FPS = 30
 
 # scene: (index into storyboard V[video], start, end, footage) footage = 'full' | 'inset' | None (studio)
@@ -22,6 +23,8 @@ PLAN = {
      (0, 0.0, 2.0, 'full'), (1, 2.0, 4.0, 'full'), (2, 4.0, 5.8, None), (3, 5.8, 8.2, 'full'), (4, 8.2, 10.4, 'full'), (5, 10.4, 13.0, 'full')]),
  4: dict(name='PromoBermula', clip='Promo6cut', total=13.0, scenes=[   # Promo6 take cut + 3% speed-up (see TIKTOK notes)
      (0, 0.0, 2.52, 'full'), (1, 2.52, 4.95, None), (2, 4.95, 6.88, None), (3, 6.88, 9.24, None), (4, 9.24, 13.0, 'wide')]),
+ 5: dict(name='BeliDuaLagiJimat', clip='Promo7cut', total=12.17, scenes=[   # Promo7 take, pauses cut, voice untouched
+     (0, 0.0, 2.56, 'full'), (1, 2.56, 3.89, None), (2, 3.89, 7.04, None), (3, 7.04, 12.17, 'wide')]),
  3: dict(name='DiskaunHadiah', clip='Promo5', total=10.8, scenes=[
      (0, 0.0, 2.7, 'full'), (1, 2.7, 4.2, 'full'), (2, 4.2, 6.75, 'inset'), (3, 6.75, 8.6, None), (4, 8.6, 10.8, 'full')]),
 }
@@ -75,7 +78,7 @@ def tweens(sid, kind):
     P = f'#S{sid}'
     t = []
     a = t.append
-    if kind in ('offer', 'uv', 'ingr', 'poster', 'offer2'):
+    if kind in ('offer', 'uv', 'ingr', 'poster', 'offer2', 'offer1'):
         a(f'tl.fromTo("{P} .studio",{{opacity:0}},{{opacity:1,duration:0.18,ease:"none"}},0);')
         a(f'tl.fromTo("{P} .glow",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.8,ease:"power2.out"}},0);')
         a(f'tl.fromTo("{P} .ring",{{opacity:0,scale:0.85,rotation:-20}},{{opacity:1,scale:1,rotation:0,duration:0.9,ease:"power2.out"}},0.05);')
@@ -112,6 +115,7 @@ def sfx_for(kind, first):
     if kind == 'offerpanel': fx += [('pop', 0.3, 0.3), ('sparkle', 1.0, 0.25)]
     if kind == 'uv': fx += [('sparkle', 0.5, 0.25)]
     if kind == 'poster': fx += [('pop', 0.42 + 0.14 * k, 0.24) for k in range(3)]
+    if kind == 'offer1': fx += [('pop', 0.5, 0.28), ('pop', 0.75, 0.26)]
     if kind == 'offer2': fx += [('pop', 0.7, 0.3), ('pop', 0.85, 0.26)]
     if kind == 'ingr': fx += [('pop', 0.4 + 0.14 * k, 0.22) for k in range(4)] + [('sparkle', 1.1, 0.2)]
     if kind == 'hookmini': fx += [('pop', 0.12, 0.3), ('pop', 0.62, 0.26)]   # panel, then jar badge
@@ -124,7 +128,7 @@ SFX_LEN = {'tap-soft': 0.36, 'click-soft': 0.36, 'pop': 0.72, 'sparkle': 1.8, 'w
 COMP_CSS = mf.CSS + """
 .p{box-sizing:border-box;left:96px;width:816px}
 .cap{position:absolute;left:90px;width:830px;top:1330px;text-align:center;font-family:'InterV';font-weight:800;font-size:54px;line-height:1.15;color:#fff;-webkit-text-stroke:2px rgba(42,26,12,.9);paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.6);opacity:0}
-.cap .hl{color:#F6D27A}
+.cap .hl{color:#F6D27A;white-space:nowrap}
 .card img{width:100%;display:block}
 """
 

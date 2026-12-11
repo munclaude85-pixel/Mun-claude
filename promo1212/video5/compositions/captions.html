@@ -1,0 +1,51 @@
+<template>
+<style>
+@font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel.ttf');font-weight:400 900}
+@font-face{font-family:'PF';src:url('assets/fonts/Playfair.ttf');font-weight:400 900}
+@font-face{font-family:'PFI';src:url('assets/fonts/PlayfairDisplay-Italic.ttf');font-style:italic;font-weight:400 900}
+@font-face{font-family:'InterV';src:url('assets/fonts/Inter.ttf');font-weight:100 900}
+#root{position:absolute;inset:0;font-family:'InterV',sans-serif;color:#fff;font-variant-numeric:lining-nums}
+.h,.g,.ln2{font-variant-numeric:lining-nums}
+.p{position:absolute;left:120px;width:768px;text-align:center;color:#fff;padding:30px 36px 34px;border-radius:40px;
+ background:linear-gradient(160deg,rgba(74,48,20,.50),rgba(36,22,8,.40));backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
+ border:2px solid rgba(255,236,190,.55);box-shadow:0 24px 60px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.k{display:inline-block;font-weight:800;font-size:28px;letter-spacing:.22em;padding:8px 22px 8px 26px;border-radius:30px;background:rgba(42,26,12,.6);border:1.5px solid rgba(240,205,130,.7);color:#FFE9B8;margin-bottom:14px}
+.h{font-family:'PF',serif;font-weight:700;line-height:1.06;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.35)}
+.g{font-family:'PFI',serif;font-style:italic;font-weight:700;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 50%,#D9A441 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.s{font-size:33px;font-weight:500;line-height:1.35;margin-top:12px;color:#FFF7E8;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.chips{display:flex;gap:14px;margin-top:18px;justify-content:center;flex-wrap:wrap}
+.chip{padding:10px 26px;border-radius:40px;background:linear-gradient(180deg,#F6DC93,#D9A441);color:#2A1A0C;font-weight:800;font-size:28px}
+.ib2{display:inline-flex;align-items:center;gap:10px;padding:8px 22px 8px 12px;border-radius:40px;background:rgba(255,250,240,.95);color:#2A1A0C;font-weight:800;font-size:29px}
+.ib2 svg{width:40px;height:40px}
+.card{position:absolute;background:#fff;border:6px solid #fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden}
+.card img{width:100%;display:block}
+.tag{position:absolute;background:linear-gradient(180deg,#F6DC93,#D9A441);color:#2A1A0C;font-weight:800;font-size:28px;padding:10px 26px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:16px 34px 16px 22px;border-radius:60px;background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);color:#2A1A0C;font-weight:900;font-size:33px;margin-top:20px;box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+.pill svg{width:50px;height:50px;flex:none}
+.ln2{font-family:'PFI',serif;font-style:italic;font-weight:600;font-size:34px;color:#FFF1D0;margin-top:14px}
+.ing{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.ing div{display:flex;align-items:center;gap:12px;background:rgba(255,250,240,.95);color:#2A1A0C;border-radius:18px;padding:12px 16px;font-weight:800;font-size:29px;text-align:left}
+.ing svg{width:52px;height:52px;flex:none}
+.studio{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#8A6430 0%,#5A3C18 38%,#2A1A0C 100%)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.45) 0%,rgba(255,220,140,0) 70%)}
+.ring{position:absolute;border:3px solid rgba(240,205,130,.45);border-radius:50%}
+.jb{position:absolute;width:200px;text-align:center}
+.jb .jr{width:200px;height:200px;border-radius:50%;overflow:hidden;border:6px solid #E8C27A;box-shadow:0 14px 34px rgba(0,0,0,.45);box-sizing:border-box;background:#fff}
+.jb .jr img{width:100%;height:100%;object-fit:cover;display:block}
+.jb .jl{margin-top:10px;font-family:'InterV';font-weight:800;font-size:30px;color:#fff;-webkit-text-stroke:1.5px rgba(42,26,12,.9);paint-order:stroke fill;text-shadow:0 3px 10px rgba(0,0,0,.6);white-space:nowrap;margin-left:-40px;margin-right:-40px}
+
+.p{box-sizing:border-box;left:96px;width:816px}
+.cap{position:absolute;left:90px;width:830px;top:1330px;text-align:center;font-family:'InterV';font-weight:800;font-size:54px;line-height:1.15;color:#fff;-webkit-text-stroke:2px rgba(42,26,12,.9);paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.6);opacity:0}
+.cap .hl{color:#F6D27A;white-space:nowrap}
+.card img{width:100%;display:block}
+
+</style>
+<div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-duration="12.17">
+<div id="c0" class="cap">Beli satu, jimat,</div><div id="c1" class="cap">tapi kalau beli dua,</div><div id="c2" class="cap"><span class="hl">lagi jimat!</span></div><div id="c3" class="cap">Sebab apa?</div><div id="c4" class="cap">Kita nak bagi</div><div id="c5" class="cap"><span class="hl">percuma</span> yang <span class="hl">5 gram</span> ni satu,</div><div id="c6" class="cap">sementara stok masih ada.</div><div id="c7" class="cap">Jadi, kalau korang nak dapatkan,</div><div id="c8" class="cap">jom masuk <span class="hl">LIVE Cik Mun</span> sekarang,</div><div id="c9" class="cap">ataupun tengok dekat <span class="hl">bakul kuning.</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#c0",{opacity:0,scale:0.92,y:10},{opacity:1,scale:1,y:0,duration:0.14,ease:"power2.out"},0.0);tl.to("#c0",{opacity:0,duration:0.08,ease:"none"},0.76);tl.fromTo("#c1",{opacity:0,scale:0.92,y:10},{opacity:1,scale:1,y:0,duration:0.14,ease:"power2.out"},0.84);tl.to("#c1",{opacity:0,duration:0.08,ease:"none"},1.8399999999999999);tl.fromTo("#c2",{opacity:0,scale:0.92,y:10},{opacity:1,scale:1,y:0,duration:0.14,ease:"power2.out"},1.92);tl.to("#c2",{opacity:0,duration:0.08,ease:"none"},2.48);tl.fromTo("#c3",{opacity:0,scale:0.92,y:10},{opacity:1,scale:1,y:0,duration:0.14,ease:"power2.out"},2.56);tl.to("#c3",{opacity:0,duration:0.08,ease:"none"},2.9);tl.fromTo("#c4",{opacity:0,scale:0.92,y:10},{opacity:1,scale:1,y:0,duration:0.14,ease:"power2.out"},2.98);tl.to("#c4",{opacity:0,duration:0.08,ease:"none"},3.8);tl.fromTo("#c5",{opacity:0,scale:0.92,y:10},{opacity:1,scale:1,y:0,duration:0.14,ease:"power2.out"},3.88);tl.to("#c5",{opacity:0,duration:0.08,ease:"none"},5.32);tl.fromTo("#c6",{opacity:0,scale:0.92,y:10},{opacity:1,scale:1,y:0,duration:0.14,ease:"power2.out"},5.5);tl.to("#c6",{opacity:0,duration:0.08,ease:"none"},6.9799999999999995);tl.fromTo("#c7",{opacity:0,scale:0.92,y:10},{opacity:1,scale:1,y:0,duration:0.14,ease:"power2.out"},7.06);tl.to("#c7",{opacity:0,duration:0.08,ease:"none"},8.4);tl.fromTo("#c8",{opacity:0,scale:0.92,y:10},{opacity:1,scale:1,y:0,duration:0.14,ease:"power2.out"},8.5);tl.to("#c8",{opacity:0,duration:0.08,ease:"none"},9.72);tl.fromTo("#c9",{opacity:0,scale:0.92,y:10},{opacity:1,scale:1,y:0,duration:0.14,ease:"power2.out"},9.8);tl.to("#c9",{opacity:0,duration:0.08,ease:"none"},12.04);
+window.__timelines["captions"] = tl;
+</script>
+</template>
