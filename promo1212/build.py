@@ -96,6 +96,10 @@ def tweens(sid, kind):
     a(f'tl.fromTo("{P} .ln2",{{opacity:0,y:12}},{{opacity:1,y:0,duration:0.35,ease:"power2.out"}},0.5);')
     a(f'tl.to("{P} .pill",{{scale:1.06,duration:0.3,yoyo:true,repeat:3,ease:"sine.inOut"}},1.2);')
     a(f'tl.fromTo("{P} .pill svg",{{rotation:0}},{{rotation:-12,duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"}},1.25);')
+    # small floating jar badge: pops in after the panel, then bobs gently
+    a(f'tl.fromTo("{P} .jb",{{scale:0.3,opacity:0,rotation:-12}},{{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"}},0.6);')
+    a(f'tl.to("{P} .jb .jr",{{y:-12,duration:0.9,yoyo:true,repeat:5,ease:"sine.inOut"}},1.05);')
+    a(f'tl.fromTo("{P} .jb .jl",{{opacity:0,y:8}},{{opacity:1,y:0,duration:0.3,ease:"power2.out"}},0.85);')
     return ''.join(t)
 
 def sfx_for(kind, first):
@@ -110,7 +114,8 @@ def sfx_for(kind, first):
     if kind == 'poster': fx += [('pop', 0.42 + 0.14 * k, 0.24) for k in range(3)]
     if kind == 'offer2': fx += [('pop', 0.7, 0.3), ('pop', 0.85, 0.26)]
     if kind == 'ingr': fx += [('pop', 0.4 + 0.14 * k, 0.22) for k in range(4)] + [('sparkle', 1.1, 0.2)]
-    if kind == 'ctamini': fx += [('pop', 0.34, 0.32)]
+    if kind == 'hookmini': fx += [('pop', 0.12, 0.3), ('pop', 0.62, 0.26)]   # panel, then jar badge
+    if kind == 'ctamini': fx += [('pop', 0.34, 0.32), ('pop', 0.62, 0.24)]
     if kind == 'cta': fx += [('pop', 0.34, 0.32), ('sparkle', 1.2, 0.3)]
     return [f for f in fx if f[0] != 'sparkle']   # owner: never use the sparkle sound
 

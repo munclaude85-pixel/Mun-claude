@@ -130,9 +130,22 @@ def T_offer1(sid, y, title, sub, img, tag):
     return (STUDIO + f'<div class="p" style="top:{y}px"><div class="k">PROMOSI 12.12</div><br><div class="h" style="font-size:66px">{title}</div><div class="s">{sub}</div></div>'
             f'<div class="card" style="left:130px;top:{y + 400}px;width:800px;transform:rotate(-2deg)"><img src="img/{img}"></div>'
             f'<div class="tag" style="left:530px;top:{y + 770}px;transform:translateX(-50%);font-size:30px;padding:14px 24px;width:860px;box-sizing:border-box;text-align:center;line-height:1.25;white-space:normal">{tag}</div>')
+CSS += """
+.jb{position:absolute;width:200px;text-align:center}
+.jb .jr{width:200px;height:200px;border-radius:50%;overflow:hidden;border:6px solid #E8C27A;box-shadow:0 14px 34px rgba(0,0,0,.45);box-sizing:border-box;background:#fff}
+.jb .jr img{width:100%;height:100%;object-fit:cover;display:block}
+.jb .jl{margin-top:10px;font-family:'InterV';font-weight:800;font-size:30px;color:#fff;-webkit-text-stroke:1.5px rgba(42,26,12,.9);paint-order:stroke fill;text-shadow:0 3px 10px rgba(0,0,0,.6);white-space:nowrap;margin-left:-40px;margin-right:-40px}
+"""
+def JB(label, left, top, img='hydra_badge.jpg'):
+    """Small floating jar badge over footage (as in the earlier combo video's 'Tekstur krim' bubble)."""
+    return f'<div class="jb" style="left:{left}px;top:{top}px"><div class="jr"><img src="img/{img}"></div><div class="jl">{label}</div></div>'
 _scene0 = scene
 def scene(kind, sid, y, **a):
     y = a.pop('_y', y)   # per-scene panel height (V4 CTA sits above the face)
+    jb = a.pop('_jb', None)
+    if jb: return _scene1(kind, sid, y, **a) + JB(*jb)
+    return _scene1(kind, sid, y, **a)
+def _scene1(kind, sid, y, **a):
     if kind == 'poster': return T_poster(sid, y, **a)
     if kind == 'offer2': return T_offer2(sid, y, **a)
     if kind == 'ctamini':  # compact CTA (one line + button) that fits above the face
@@ -157,10 +170,10 @@ CAPS_J['V4'] = json.load(open(f'{HERE}/../captions_v4.json'))
 AT.update({'v4f1': ('V4', 1.0), 'v4f2': ('V4', 4.2), 'v4f3': ('V4', 6.5), 'v4f4': ('V4', 8.6), 'v4f5': ('V4', 11.5)})
 # ---------- Video 5 (Promo7 take, 11 Dis, tudung krim dalam kereta): pauses cut to 12.17 s, voice kept ----------
 V[5] = [
-  ('v5f1', 'hookmini', dict(kick='PROMO 12.12', title='Beli 2, <span class="g">lagi jimat!</span>', _y=158)),
+  ('v5f1', 'hookmini', dict(kick='PROMO 12.12', title='Beli 2, <span class="g">lagi jimat!</span>', _y=158, _jb=('Hydra Fresh', 720, 820))),
   (None, 'poster', dict(kick='SPF50+ PA++++', title='Hydra Fresh <span class="g">Tinted Moisturiser</span>', sub='Lembap, lindung &amp; tint dalam satu langkah.', img='hydra_new.jpg', chips=('Aloe Vera', 'Olive Oil', 'Vitamin E'), w=470)),
   (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub='Sementara stok masih ada.', img='promo_poster.jpg', tag='Beli 2 Hydra Fresh 30g, <b>percuma Hydra Fresh 5g</b>')),
-  ('v5f4', 'ctamini', dict(title='Jom masuk <span class="g">LIVE Cik Mun!</span>', btn='Masuk LIVE sekarang', line='atau tekan bakul kuning', _y=158)),
+  ('v5f4', 'ctamini', dict(title='Jom masuk <span class="g">LIVE Cik Mun!</span>', btn='Masuk LIVE sekarang', line='atau tekan bakul kuning', _y=158, _jb=('Tekstur tint', 720, 820))),
 ]
 Y[5] = 300
 WIDE.add('v5f4')
