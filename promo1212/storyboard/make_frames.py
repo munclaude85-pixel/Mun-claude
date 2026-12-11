@@ -131,7 +131,7 @@ def scene(kind, sid, y, **a):
     if kind == 'offer2': return T_offer2(sid, y, **a)
     return _scene0(kind, sid, y, **a)
 V[4] = [
-  ('v4f1', 'hook', dict(title='Dah lama nak beli <span class="g">CHARMS?</span>', sub='Promo 12.12 dah bermula!', fs=60, kick='PROMOSI 12.12')),
+  ('v4f1', 'hook', dict(title='Promo 12.12 <span class="g">dah bermula!</span>', sub='Ada hadiah, sementara stok masih ada.', fs=60, kick='CHARMS')),
   (None, 'poster', dict(kick='PAGI · SPF50+', title='Hydra Fresh <span class="g">Tinted Moisturiser</span>', sub='Lembap, lindung &amp; tint dalam satu langkah.', img='poster_hydra_ingr.jpg', chips=('Lembap', 'SPF50+', 'Tint'))),
   (None, 'poster', dict(kick='KRIM MALAM', title='Advance <span class="g">Night Spa</span>', sub='Dengan Niacinamide &amp; Tripeptide-56.', img='poster_nightspa_glow.jpg', chips=('Niacinamide', 'Tripeptide-56'))),
   (None, 'offer2', dict(title='Beli 2, <span class="g">percuma 1</span>')),
