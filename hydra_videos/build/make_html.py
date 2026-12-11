@@ -31,7 +31,7 @@ V = {
 CSS = """
 :root{--y:#F5B73A;--ink:#fff;--dark:rgba(18,16,14,.80)}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Poppins',sans-serif}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Montserrat',sans-serif}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden}
 #base{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
 .scrim{position:absolute;left:0;width:1080px}
@@ -41,10 +41,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .top{top:300px}
 .bot{top:300px;width:768px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .pill{display:inline-block;background:var(--dark);color:var(--y);font-weight:700;font-size:38px;letter-spacing:.05em;text-transform:uppercase;padding:16px 36px;border-radius:999px}
-.h{color:var(--ink);font-weight:800;line-height:1.1;text-shadow:0 4px 20px rgba(0,0,0,.55);margin-top:22px}
+.h{color:var(--ink);font-weight:800;line-height:1.1;text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.6),0 4px 16px rgba(0,0,0,.6);margin-top:22px}
 .bot .h{margin-top:0}
 .y{color:inherit}
-.sub{color:#fff;font-weight:600;font-size:34px;line-height:1.25;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.sub{color:#fff;font-weight:600;font-size:34px;line-height:1.25;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.7),0 3px 14px rgba(0,0,0,.6)}
 .cards{display:flex;flex-direction:column;gap:14px;width:768px}
 .card{display:flex;align-items:center;gap:16px;background:var(--dark);border-radius:28px;padding:18px 18px}
 .ic{flex:none;width:92px;height:92px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
