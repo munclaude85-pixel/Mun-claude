@@ -4,7 +4,7 @@ import os, sys, subprocess, shutil, wave
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = "/home/user/Mun-claude/hydra_videos"; SRC = "/tmp/claude-0/s/719554466114/scratchpad/footage"
-F = {"03":"2026-10-04-235807170.mp4","04":"2026-10-07-200058590.mp4","08":"2026-10-30-151554034.mp4","09":"2026-11-01-112107688.mp4",
+F = {"05":"2026-10-09-161652035.mp4","03":"2026-10-04-235807170.mp4","04":"2026-10-07-200058590.mp4","08":"2026-10-30-151554034.mp4","09":"2026-11-01-112107688.mp4",
      "10":"2026-11-06-101626735.mp4","12":"2026-12-02-082646345.mp4","17":"d6c0b16da14e69a301e3cb8629f70362.mp4"}
 SFX_GAIN = 0.2
 B = lambda s: f'<span class="y">{s}</span>'
@@ -40,6 +40,16 @@ CFG = {
        ("bot","SPF50+ PA++++","Siap "+B("lindung UV"),60,"Ada iron oxides untuk perlindungan tambahan.",[("raw:spf_full","","")]),
        ("cta","Pilih yang "+B("ada kajian."),50)],
    cues=[(.25,"pop"),(3.25,"tap"),(8.75,"tick"),(9.3,"ping"),(14.75,"click"),(15.3,"chime"),(20.75,"ping"),(21.2,"click")]),
+ "sb30": dict(  # Video 30: Bajet RM100 - beli yang paling penting dahulu (15 s, room for voice-over)
+   BT=[0, 3, 6.2, 10.2, 12.2, 15], music="v09",
+   SEG=[("05",5.7,2.7,.50,.55,1.25,1.4),("04",6.8,2.1,.50,.45,1.3,1.45),("10",0.0,4.0,.50,.55,1.1,1.25),("03",2.0,2.0,.50,.50,1.0,1.15),("04",12.0,2.2,.50,.50,1.3,1.6)],
+   DS=[3.0,3.2,4.0,2.0,2.8],
+   BL=[("top","BAJET RM100?","Beli yang paling "+B("penting")+" dahulu.",64,"",[]),
+       ("bot","TAK PERLU","Kami tak minta awak "+B("beli semua."),56,"",[]),
+       ("bot","PERLINDUNGAN HARIAN","Mula dengan "+B("perlindungan harian."),48,"SPF50+ PA++++",[("doc:spf","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh")]),
+       ("bot","PRODUK","CHARMS "+B("Hydra Fresh"),56,"Tinted Moisturiser SPF50+ PA++++",[]),
+       ("cta","Mula yang paling penting "+B("dulu."),46)],
+   cues=[(.25,"pop"),(3.25,"tap"),(6.45,"tick"),(7.0,"ping"),(10.45,"click"),(12.45,"ping"),(12.9,"click")]),
  "sb12": dict(  # Video 12: apa yang buat Hydra Fresh lain - hands only, open jar
    BT=[0, 3, 9.5, 11.5, 14.5], music="v10",
    SEG=[("12",0.0,1.7,.50,.50,1.0,1.1),("12",1.7,3.3,.50,.50,1.15,1.35),("12",5.0,1.1,.50,.50,1.2,1.4),("12",6.1,1.4,.50,.50,1.0,1.1)],
