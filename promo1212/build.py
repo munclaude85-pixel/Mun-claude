@@ -11,6 +11,7 @@ SH = f'{ROOT}/_shared'
 spec = importlib.util.spec_from_file_location('mf', f'{ROOT}/storyboard/make_frames.py')
 mf = importlib.util.module_from_spec(spec); spec.loader.exec_module(mf)   # scene html + CSS (same as storyboard)
 CAPS = json.load(open(f'{ROOT}/captions.json'))
+CAPS['Promo6cut'] = json.load(open(f'{ROOT}/captions_v4.json'))
 FPS = 30
 
 # scene: (index into storyboard V[video], start, end, footage) footage = 'full' | 'inset' | None (studio)
@@ -19,6 +20,8 @@ PLAN = {
      (0, 0.0, 2.0, 'full'), (1, 2.0, 4.0, 'inset'), (2, 4.0, 6.0, 'full'), (3, 6.0, 8.0, None), (4, 8.0, 10.6, 'full')]),
  2: dict(name='PromoDahBerlangsung', clip='Promo4', total=13.0, scenes=[
      (0, 0.0, 2.0, 'full'), (1, 2.0, 4.0, 'full'), (2, 4.0, 5.8, None), (3, 5.8, 8.2, 'full'), (4, 8.2, 10.4, 'full'), (5, 10.4, 13.0, 'full')]),
+ 4: dict(name='PromoBermula', clip='Promo6cut', total=13.0, scenes=[   # Promo6 take cut + 3% speed-up (see TIKTOK notes)
+     (0, 0.0, 2.52, 'full'), (1, 2.52, 4.95, None), (2, 4.95, 6.88, None), (3, 6.88, 9.24, None), (4, 9.24, 13.0, 'wide')]),
  3: dict(name='DiskaunHadiah', clip='Promo5', total=10.8, scenes=[
      (0, 0.0, 2.7, 'full'), (1, 2.7, 4.2, 'full'), (2, 4.2, 6.75, 'inset'), (3, 6.75, 8.6, None), (4, 8.6, 10.8, 'full')]),
 }
@@ -26,12 +29,12 @@ PLAN = {
 def dur_of(f):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).decode())
 
-def masks():
-    """Rounded-corner alpha mask + gold border for the framed (inset) product shot: 520x900, radius 30, 4px."""
-    m = f'{SH}/inset_mask.png'; b = f'{SH}/inset_border.png'
+def masks(w=520, h=900, name='inset'):
+    """Rounded-corner alpha mask + gold border for a framed shot (inset 520x900 or wide 864x1536), radius 30, 4px."""
+    m = f'{SH}/{name}_mask.png'; b = f'{SH}/{name}_border.png'
     if not os.path.exists(m):
-        im = Image.new('L', (520, 900), 0); ImageDraw.Draw(im).rounded_rectangle((0, 0, 519, 899), 30, fill=255); im.save(m)
-        bd = Image.new('RGBA', (520, 900), (0, 0, 0, 0)); ImageDraw.Draw(bd).rounded_rectangle((1, 1, 518, 898), 30, outline=(232, 194, 122, 255), width=4); bd.save(b)
+        im = Image.new('L', (w, h), 0); ImageDraw.Draw(im).rounded_rectangle((0, 0, w - 1, h - 1), 30, fill=255); im.save(m)
+        bd = Image.new('RGBA', (w, h), (0, 0, 0, 0)); ImageDraw.Draw(bd).rounded_rectangle((1, 1, w - 2, h - 2), 30, outline=(232, 194, 122, 255), width=4); bd.save(b)
     return m, b
 
 CLEAN = 'fps=30,scale=1080:1920:flags=lanczos,hqdn3d=1.2:1.2:4:4,unsharp=5:5:0.8:3:3:0.3'
@@ -42,6 +45,12 @@ def seg(src, ss, dur, out, mode, hold=0.0):
     tp = f',tpad=stop_mode=clone:stop_duration={hold}' if hold else ''
     if mode == 'full':
         fc = f'[0:v]{CLEAN}{tp},format=yuv420p[o]'; ins = ['-i', src]
+    elif mode == 'wide':   # whole frame at 80% (864x1536 at 60,150) over a blurred copy: hand-held product stays in the safe zone
+        m, b = masks(864, 1536, 'wide')
+        fc = (f'[0:v]{CLEAN}{tp},split[a][b];[a]boxblur=40:2,eq=brightness=-0.12:saturation=0.9[bg];'
+              f'[b]scale=864:1536:flags=lanczos,format=rgba[fg0];[1:v]format=gray[mk];[fg0][mk]alphamerge[fg1];'
+              f'[fg1][2:v]overlay=0:0[fg];[bg][fg]overlay=60:150,format=yuv420p[o]')
+        ins = ['-i', src]
     else:
         m, b = masks()
         fc = (f'[0:v]{CLEAN}{tp},split[a][b];[a]boxblur=40:2,eq=brightness=-0.12:saturation=0.9[bg];'
@@ -51,6 +60,7 @@ def seg(src, ss, dur, out, mode, hold=0.0):
     cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss}', '-t', f'{dur}'] + ins[:2] + ins[2:] + \
           ['-filter_complex', fc, '-map', '[o]', '-frames:v', str(nf), '-an', '-c:v', 'libx264', '-crf', '12', '-preset', 'slow', '-r', '30', out]
     if mode != 'full':  # -ss/-t only for the take, not the still masks
+        m, b = masks(864, 1536, 'wide') if mode == 'wide' else masks()
         cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss}', '-t', f'{dur}', '-i', src, '-loop', '1', '-i', m, '-loop', '1', '-i', b,
                '-filter_complex', fc, '-map', '[o]', '-frames:v', str(nf), '-an', '-c:v', 'libx264', '-crf', '12', '-preset', 'slow', '-r', '30', out]
     subprocess.run(cmd, check=True)
@@ -65,7 +75,7 @@ def tweens(sid, kind):
     P = f'#S{sid}'
     t = []
     a = t.append
-    if kind in ('offer', 'uv', 'ingr'):
+    if kind in ('offer', 'uv', 'ingr', 'poster', 'offer2'):
         a(f'tl.fromTo("{P} .studio",{{opacity:0}},{{opacity:1,duration:0.18,ease:"none"}},0);')
         a(f'tl.fromTo("{P} .glow",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.8,ease:"power2.out"}},0);')
         a(f'tl.fromTo("{P} .ring",{{opacity:0,scale:0.85,rotation:-20}},{{opacity:1,scale:1,rotation:0,duration:0.9,ease:"power2.out"}},0.05);')
@@ -97,11 +107,13 @@ def sfx_for(kind, first):
     if kind == 'offer': fx += [('pop', 0.7, 0.3), ('sparkle', 0.75, 0.28)]
     if kind == 'offerpanel': fx += [('pop', 0.3, 0.3), ('sparkle', 1.0, 0.25)]
     if kind == 'uv': fx += [('sparkle', 0.5, 0.25)]
+    if kind == 'poster': fx += [('pop', 0.42 + 0.14 * k, 0.24) for k in range(3)]
+    if kind == 'offer2': fx += [('pop', 0.7, 0.3), ('pop', 0.85, 0.26)]
     if kind == 'ingr': fx += [('pop', 0.4 + 0.14 * k, 0.22) for k in range(4)] + [('sparkle', 1.1, 0.2)]
     if kind == 'cta': fx += [('pop', 0.34, 0.32), ('sparkle', 1.2, 0.3)]
     return [f for f in fx if f[0] != 'sparkle']   # owner: never use the sparkle sound
 
-DROP_SFX = {(2, 'sparkle', 2.15), (3, 'sparkle', 4.35)}   # owner asked: no first (product-reveal) sparkle in V2, V3
+DROP_SFX = {(2, 'sparkle', 2.15), (3, 'sparkle', 4.35), (4, 'pop', 5.65)}   # owner asked: no first (product-reveal) sparkle in V2, V3
 SFX_LEN = {'tap-soft': 0.36, 'click-soft': 0.36, 'pop': 0.72, 'sparkle': 1.8, 'whoosh-short': 0.57, 'whoosh': 0.57, 'key-press': 0.3}
 COMP_CSS = mf.CSS + """
 .p{box-sizing:border-box;left:96px;width:816px}
@@ -133,6 +145,7 @@ def build(v):
     shutil.copytree(f'{SH}/fonts', f'{d}/assets/fonts'); shutil.copytree(f'{SH}/sfx', f'{d}/assets/sfx'); shutil.copytree(f'{SH}/img', f'{d}/assets/img')
     json.dump({'$schema': 'https://hyperframes.heygen.com/schema/hyperframes.json', 'paths': {'blocks': 'compositions', 'assets': 'assets'}, 'media': {'autoProxy': True}, 'authoringSkill': 'hyperframes'}, open(f'{d}/hyperframes.json', 'w'), indent=2)
     json.dump({'name': f'promo1212-video{v}', 'private': True, 'type': 'module'}, open(f'{d}/package.json', 'w'), indent=2)
+    if not os.path.exists(src): src = src[:-4] + '.mov'
     vd = dur_of(src); voice(src, f'{d}/assets/audio/voice.wav')
     clips, hosts, fx = [], [], []
     for i, (k, st, en, foot) in enumerate(pl['scenes'], 1):
