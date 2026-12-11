@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = "/home/user/Mun-claude/hydra_videos"; SRC = "/tmp/claude-0/s/719554466114/scratchpad/footage"
 F = {"05":"2026-10-09-161652035.mp4","03":"2026-10-04-235807170.mp4","04":"2026-10-07-200058590.mp4","08":"2026-10-30-151554034.mp4","09":"2026-11-01-112107688.mp4",
      "10":"2026-11-06-101626735.mp4","12":"2026-12-02-082646345.mp4","17":"d6c0b16da14e69a301e3cb8629f70362.mp4"}
-SFX_GAIN = 0.2
+SFX_GAIN = 0.1
 B = lambda s: f'<span class="y">{s}</span>'
 PILLX = {"sb30": ".pill{font-size:46px;padding:20px 42px}"}
 CTA = "Cuba tengok bakul kuning sekarang"
