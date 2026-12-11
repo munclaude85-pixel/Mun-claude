@@ -179,16 +179,38 @@ Y[5] = 300
 WIDE.add('v5f4')
 CAPS_J['V5'] = json.load(open(f'{HERE}/../captions_v5.json'))
 AT.update({'v5f1': ('V5', 2.0), 'v5f2': ('V5', 3.2), 'v5f3': ('V5', 4.5), 'v5f4': ('V5', 9.0)})
-# ---------- Video 6 (Intelligence Serum folder, 11 Dis): 3 new b-roll clips, no voice, ~12 s ----------
+# ---------- Videos 6-9 (Intelligence Serum folder, 11 Dis): b-roll only (no voice), ~12 s each ----------
+# footage: IS_c (dulang + jari pada serum), IS_b (pam serum, dulang), IS_w (makro titisan, label bakar dipotong)
+OFF = 'Beli 2 Intelligence Serum 15ml, <b>percuma Advance Night Spa 5g</b>'
+STOK = 'Sementara stok masih ada'
+ISB = lambda x, y: ('Intelligence Serum', x, y, 'is_badge.jpg')
 V[6] = [
-  ('v6f1', 'hook', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub='Beli 2 Intelligence Serum 15ml, <b>percuma Advance Night Spa 5g</b>.', fs=66, kick='PROMO 12.12', _y=158, _jb=('Intelligence Serum', 90, 1270, 'is_badge.jpg'))),
+  ('v6f1', 'hook', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=OFF + '. ' + STOK + '.', fs=66, kick='PROMO 12.12', _y=158, _jb=ISB(150, 1270))),
   (None, 'poster', dict(kick='SERUM VITAMIN C', title='Dua <span class="g">bahan aktif</span>', sub='Direka untuk bantu kulit nampak lebih cerah &amp; sekata.', img='is_drop.jpg', chips=('5% Sodium Ascorbyl Phosphate', '2.5% Niacinamide'), w=560, ct=520)),
-  (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub='Sementara stok masih ada.', img='is_offer.jpg', tag='Beli 2 Intelligence Serum 15ml, <b>percuma Advance Night Spa 5g</b>', tt=760)),
-  ('v6f4', 'ctamini', dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line='Sementara stok masih ada', _y=158, _jb=('Intelligence Serum', 90, 1020, 'is_badge.jpg'))),
+  (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=STOK + '.', img='is_offer.jpg', tag=OFF, tt=760)),
+  ('v6f4', 'ctamini', dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line=STOK, _y=1150, _jb=ISB(150, 860))),
 ]
-Y[6] = 300
-CAPS_J['V6'] = []
-AT.update({'v6f1': ('V6', 1), 'v6f2': ('V6', 1), 'v6f3': ('V6', 1), 'v6f4': ('V6', 1)})
+V[7] = [
+  ('v7f1', 'hookmini', dict(kick='PROMO 12.12 · SERUM VITAMIN C', title='Beli 2, <span class="g">percuma 1!</span>', _y=158)),
+  (None, 'poster', dict(kick='INTELLIGENCE SERUM 15ML', title='Serum <span class="g">vitamin C</span>', sub='5% Sodium Ascorbyl Phosphate + 2.5% Niacinamide.', img='is_sale.jpg', chips=('Nampak lebih cerah', 'Nampak sekata'), w=640, ct=470)),
+  ('v7f3', 'hook', dict(kick='PROMOSI 12.12', title='Percuma <span class="g">Advance Night Spa 5g</span>', sub='Bila beli 2 Intelligence Serum 15ml. ' + STOK + '.', fs=58, _y=1080)),
+  ('v7f4', 'ctamini', dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line=STOK, _y=158, _jb=ISB(150, 1270))),
+]
+V[8] = [
+  ('v8f1', 'hook', dict(kick='PROMO 12.12', title='Percuma <span class="g">Advance Night Spa!</span>', sub='Bila beli 2 Intelligence Serum 15ml. ' + STOK + '.', fs=60, _y=158, _jb=ISB(150, 1270))),
+  (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=STOK + '.', img='is_offer.jpg', tag=OFF, tt=760)),
+  (None, 'poster', dict(kick='SERUM VITAMIN C', title='Intelligence <span class="g">Serum</span>', sub='Direka untuk bantu kulit nampak lebih cerah &amp; sekata.', img='is_flat.jpg', chips=('5% Sodium Ascorbyl Phosphate', '2.5% Niacinamide'), w=440, ct=520)),
+  ('v8f4', 'ctamini', dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line=STOK, _y=158)),
+]
+V[9] = [
+  ('v9f1', 'hookmini', dict(kick='PROMO 12.12', title='Sementara <span class="g">stok masih ada!</span>', fs=60, _y=1180)),
+  ('v9f2', 'hook', dict(kick='INTELLIGENCE SERUM 15ML', title='Serum <span class="g">vitamin C</span>', sub='5% Sodium Ascorbyl Phosphate + 2.5% Niacinamide.', fs=64, _y=158)),
+  (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=STOK + '.', img='is_offer.jpg', tag=OFF, tt=760)),
+  ('v9f4', 'ctamini', dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line=STOK, _y=158, _jb=ISB(150, 1270))),
+]
+for _v in (6, 7, 8, 9):
+    Y[_v] = 300; CAPS_J[f'V{_v}'] = []
+    AT.update({f'v{_v}f{i}': (f'V{_v}', 1) for i in range(1, 5)})
 ONLY = os.environ.get('ONLY')   # e.g. ONLY=4 renders just video 4
 
 frames = []

@@ -25,6 +25,15 @@ PLAN = {
      (0, 0.0, 2.52, 'full'), (1, 2.52, 4.95, None), (2, 4.95, 6.88, None), (3, 6.88, 9.24, None), (4, 9.24, 13.0, 'wide')]),
  5: dict(name='BeliDuaLagiJimat', clip='Promo7cut', total=12.17, scenes=[   # Promo7 take, pauses cut, voice untouched
      (0, 0.0, 2.56, 'full'), (1, 2.56, 3.89, None), (2, 3.89, 7.04, None), (3, 7.04, 12.17, 'wide')]),
+ # Intelligence Serum (b-roll, no voice): scene = (k, start, end, mode, clip, in-point)
+ 6: dict(name='SerumBeliDuaPercumaSatu', clip=None, total=12.0, scenes=[
+     (0, 0.0, 2.8, 'full', 'IS_c', 0.0), (1, 2.8, 5.8, None), (2, 5.8, 8.3, None), (3, 8.3, 12.0, 'full', 'IS_b', 3.0)]),
+ 7: dict(name='SerumVitaminC', clip=None, total=12.2, scenes=[
+     (0, 0.0, 3.2, 'full', 'IS_w', 1.0), (1, 3.2, 6.2, None), (2, 6.2, 9.2, 'full', 'IS_b', 0.0), (3, 9.2, 12.2, 'full', 'IS_c', 1.5)]),
+ 8: dict(name='SerumPercumaNightSpa', clip=None, total=12.2, scenes=[
+     (0, 0.0, 2.6, 'full', 'IS_c', 2.0), (1, 2.6, 5.4, None), (2, 5.4, 8.4, None), (3, 8.4, 12.2, 'full', 'IS_w', 4.0)]),
+ 9: dict(name='SerumStokMasihAda', clip=None, total=12.2, scenes=[
+     (0, 0.0, 2.8, 'full', 'IS_b', 5.0), (1, 2.8, 5.8, 'full', 'IS_w', 0.5), (2, 5.8, 8.6, None), (3, 8.6, 12.2, 'full', 'IS_c', 0.5)]),
  3: dict(name='DiskaunHadiah', clip='Promo5', total=10.8, scenes=[
      (0, 0.0, 2.7, 'full'), (1, 2.7, 4.2, 'full'), (2, 4.2, 6.75, 'inset'), (3, 6.75, 8.6, None), (4, 8.6, 10.8, 'full')]),
 }
@@ -149,20 +158,24 @@ window.__timelines["{cid}"] = tl;
 '''
 
 def build(v):
-    pl = PLAN[v]; d = f'{ROOT}/video{v}'; src = f'{FT}/{pl["clip"]}.mp4'
+    pl = PLAN[v]; d = f'{ROOT}/video{v}'; src = f'{FT}/{pl["clip"]}.mp4' if pl['clip'] else None
     shutil.rmtree(d, ignore_errors=True)
     for sub in ['compositions', 'assets/footage', 'assets/audio']: os.makedirs(f'{d}/{sub}')
     shutil.copytree(f'{SH}/fonts', f'{d}/assets/fonts'); shutil.copytree(f'{SH}/sfx', f'{d}/assets/sfx'); shutil.copytree(f'{SH}/img', f'{d}/assets/img')
     json.dump({'$schema': 'https://hyperframes.heygen.com/schema/hyperframes.json', 'paths': {'blocks': 'compositions', 'assets': 'assets'}, 'media': {'autoProxy': True}, 'authoringSkill': 'hyperframes'}, open(f'{d}/hyperframes.json', 'w'), indent=2)
     json.dump({'name': f'promo1212-video{v}', 'private': True, 'type': 'module'}, open(f'{d}/package.json', 'w'), indent=2)
-    if not os.path.exists(src): src = src[:-4] + '.mov'
-    vd = dur_of(src); voice(src, f'{d}/assets/audio/voice.wav')
+    if src and not os.path.exists(src): src = src[:-4] + '.mov'
+    if src: vd = dur_of(src); voice(src, f'{d}/assets/audio/voice.wav')
     clips, hosts, fx = [], [], []
-    for i, (k, st, en, foot) in enumerate(pl['scenes'], 1):
+    for i, (k, st, en, foot, *own) in enumerate(pl['scenes'], 1):
         bg, kind, args = mf.V[v][k]; sid = f's{i}'; dur = round(en - st, 3)
-        if foot:
+        if foot and own:   # b-roll scene: its own clip and in-point
+            fsrc = f'{FT}/{own[0]}.mp4'; real = min(dur, dur_of(fsrc) - own[1]); hold = round(dur - real, 3) if dur - real > 0.02 else 0.0
+            seg(fsrc, own[1], round(real if hold else dur, 3), f'{d}/assets/footage/{sid}.mp4', foot, hold)
+        elif foot:
             real = min(dur, vd - st); hold = round(dur - real, 3) if dur - real > 0.02 else 0.0
             seg(src, st, round(real if hold else dur, 3), f'{d}/assets/footage/{sid}.mp4', foot, hold)
+        if foot:
             clips.append(f'<video id="v{i}" class="clip" src="assets/footage/{sid}.mp4" data-start="{st:.3f}" data-duration="{dur}" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>')
         html = mf.scene(kind, sid, mf.Y[v], **args)
         if 'LIVE sekarang' in html: html = html.replace(mf.BAG, mf.LIVE)
@@ -175,7 +188,7 @@ def build(v):
         hosts.append(f'<div id="h{i}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{st:.3f}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:5"></div>')
         fx += [(n, round(st + o, 3), vol) for n, o, vol in sfx_for(kind, i == 1) if (v, n, round(st + o, 3)) not in DROP_SFX]
     # captions: founder's words, one chunk at a time
-    caps = CAPS[pl['clip']]; body, js = '', ''
+    caps = CAPS.get(pl['clip'], []); body, js = '', ''
     for j, c in enumerate(caps):
         txt = re.sub(r'\[(.+?)\]', r'<span class="hl">\1</span>', c['text'])
         body += f'<div id="c{j}" class="cap">{txt}</div>'
@@ -184,7 +197,7 @@ def build(v):
                f'tl.to("#c{j}",{{opacity:0,duration:0.08,ease:"none"}},{max(st + 0.2, en - 0.08)});')
     open(f'{d}/compositions/captions.html', 'w').write(comp('captions', body, js, pl['total']))
     hosts.append(f'<div id="hcap" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{pl["total"]}" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:8"></div>')
-    auds = [f'<audio id="voice" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="{min(vd, pl["total"]):.3f}" data-track-index="3" data-volume="1"></audio>']
+    auds = [f'<audio id="voice" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="{min(vd, pl["total"]):.3f}" data-track-index="3" data-volume="1"></audio>'] if src else []
     lanes = {k: -1 for k in range(4, 12)}
     for j, (n, s, vol) in enumerate(sorted(fx, key=lambda x: x[1]), 1):
         dd = min(SFX_LEN[n], round(pl['total'] - s, 3)); ln = next(k for k, e in lanes.items() if e <= s); lanes[ln] = s + dd
@@ -214,7 +227,7 @@ window.__timelines["main"] = tl;
 </body>
 </html>
 ''')
-    print(f'video{v}', pl['name'], 'total', pl['total'], 'voice', round(vd, 2))
+    print(f'video{v}', pl['name'], 'total', pl['total'], 'voice', round(vd, 2) if src else None)
 
 if __name__ == '__main__':
     for v in [int(x) for x in sys.argv[1:]] or [1, 2, 3]:
