@@ -15,8 +15,8 @@ V = {
       ep="KAJIAN CHARMS × UTHM", ev="Kecerahan kulit "+B("+3.23%"), ev2="Set 7 produk • 20 sukarelawan wanita • 4 minggu", certs=[("doc:uthm","Kerjasama CHARMS × UTHM",""),("doc:journal","Jurnal 2025","")], top="Bina rutin yang bijak."),
  "v04": dict(pill="HALAL KE?", hook="Skincare ni halal ke? "+B("Jom semak sampai DNA."), pp="HALAL", prob="Halal ni bukan "+B("sekadar logo."),
       ep="SARINGAN DNA", ev="Tiada DNA "+B("babi")+" dikesan", ev2="dalam 7 produk CHARMS yang dikaji", certs=[("doc:halal","Sijil Halal","Hydra Fresh disenaraikan"),("doc:dna","Jurnal Halal JHPR 2023","")], top="Halal sampai ke DNA."),
- "v05": dict(pill="TONA TAK SEKATA?", hook="Tona kulit tak sekata? "+B("Lindung dulu."), pp="TAHU TAK", prob=B("Visible light")+" ni "+B("sentiasa ada."),
-      ep="ADA IRON OXIDES", ev="Bantu lindung daripada", ev2="visible light setiap hari", certs=[("doc:spf","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh"),("doc:rise","RISE 2023","")], top="Lindung dulu."),
+ "v05": dict(firstpill=True, pill="MAHAL ATAU BERBALOI?", hook="Hydra Fresh ni mahal atau "+B("berbaloi?"), pp="", prob="Satu produk, "+B("banyak fungsi."),
+      ep="", ev="Lindung, lembap dan", ev2="tint semula jadi • SPF50+ PA++++", b3c=("derm","Dermatologically tested","Hydra Fresh"), certs=[("doc:uthm","Kerjasama CHARMS × UTHM",""),("doc:halal","Sijil Halal","Hydra Fresh disenaraikan")], top="Berbaloi tak? Komen bawah."),
  "v06": dict(pill="POV: MAK-MAK SIBUK", hook="Tak sempat "+B("bersiap?"), pp="MASALAH", prob="3 langkah "+B("makan masa."),
       ep="1 PRODUK, 3 FUNGSI", ev="SPF50+ PA++++", ev2="Melembapkan • Warna tinted", certs=[("doc:spf","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh"),("halal","Sijil Halal","CHARMS")], b3c=("txt","Laporan SPF","SPF50+ PA++++"), top="Siap dalam 1 langkah."),
  "v07": dict(pill="FOUNDATION PECAH", hook="Foundation pecah "+B("tengah hari?"), pp="PUNCA", prob="Kulit kurang lembap nampak "+B("kasar")+" di bawah makeup.",
@@ -74,6 +74,10 @@ def page(v, d):
     if d.get('nocert'):
         h = h.replace('data-duration="16"','data-duration="10.9"')
         h = "\n".join(l for l in h.split("\n") if 'id="b5"' not in l and 'show("#b5"' not in l and 'id="b2"' not in l and 'show("#b2"' not in l)
+    if d.get('firstpill'):
+        import re
+        h = re.sub(r'<span class="pill" id="b[2-5]p">[^<]*</span>','',h)
+        for k in ("b2p","b3p","b4p","b5p"): h = h.replace(f'"#{k}",','')
     return h
 def _page(v, d):
     bt = BEATS_SKIN if v in SKINV else BEATS
