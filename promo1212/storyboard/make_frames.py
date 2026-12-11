@@ -189,26 +189,26 @@ OFFER = lambda: (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!<
 CTA = lambda y, jb=None: dict(title='Cuba tengok <span class="g">bakul kuning</span> sekarang', btn='Checkout sekarang', line=STOK, _y=y, **({'_jb': jb} if jb else {}))
 V[6] = [   # klip c: dulang, jari sentuh serum
   ('v6f1', 'hook', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=OFF + '. ' + STOK + '.', fs=66, kick='PROMO 12.12', _y=158, _jb=ISB(150, 1270))),
-  (None, 'poster', dict(kick='SERUM VITAMIN C', title='Intelligence <span class="g">Serum</span>', sub='Direka untuk bantu kulit nampak lebih cerah &amp; sekata.', img='is_flat.jpg', chips=('5% Sodium Ascorbyl Phosphate', '2.5% Niacinamide'), w=440, ct=520)),
+  (None, 'poster', dict(kick='MANFAAT INTELLIGENCE SERUM', title='Kulit nampak <span class="g">cerah &amp; licin</span>', sub='Bantu tingkatkan seri kulit, hidrasi mendalam &amp; kulit nampak lebih sihat.', img='is_dull.jpg', chips=('Seri kulit', 'Hidrasi mendalam', 'Nampak sihat'), w=700, ct=520)),
   OFFER(),
   ('v6f4', 'ctamini', CTA(158, ISB(150, 1270))),
 ]
 V[7] = [   # klip b: pam serum | cerita MANFAAT: soalan -> bahan aktif -> tawaran -> CTA
   ('v7f1', 'text', dict(kick='SERUM VITAMIN C', title='Nak kulit nampak lebih <span class="g">cerah &amp; sekata?</span>', sub=None, fs=52, _y=1080)),
-  ('v7f2', 'text', dict(kick='INTELLIGENCE SERUM 15ML', title='Dua <span class="g">bahan aktif</span>', sub=None, icons=((DROP, '5% Sodium Ascorbyl Phosphate'), (LEAF, '2.5% Niacinamide')), fs=54, _y=1060)),
+  ('v7f2', 'text', dict(kick='MANFAAT', title='3 bahan, <span class="g">3 manfaat</span>', sub=None, icons=((DROP, 'Vitamin C: bantu kulit nampak cerah'), (LEAF, 'Niacinamide: bantu kawal minyak'), (SHIELD, 'Postbiotic: bantu kuatkan skin barrier')), fs=54, _y=980)),
   OFFER(),
   ('v7f4', 'ctamini', CTA(1110, ISB(150, 830))),
 ]
 V[8] = [   # klip w: makro titisan | cerita BAHAN AKTIF: makro -> poster produk -> hadiah -> CTA
-  ('v8f1', 'hookmini', dict(kick='SERUM VITAMIN C', title='Satu titis, <span class="g">dua bahan aktif</span>', fs=58, _y=158)),
-  (None, 'poster', dict(kick='PROMO 12.12', title='Intelligence <span class="g">Serum 15ml</span>', sub='5% Sodium Ascorbyl Phosphate + 2.5% Niacinamide.', img='is_sale.jpg', chips=('Nampak lebih cerah', 'Nampak sekata'), w=640, ct=470)),
-  ('v8f3', 'offerpanel', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=OFF + '. ' + STOK + '.', _y=158)),
-  ('v8f4', 'ctamini', CTA(158)),
+  ('v8f1', 'hookmini', dict(kick='SERUM VITAMIN C', title='Satu titis, <span class="g">dua bahan aktif</span>', fs=58, _y=180)),
+  (None, 'poster', dict(kick='MANFAAT', title='3 bahan untuk <span class="g">kulit berseri</span>', sub='Vitamin C, Niacinamide &amp; Postbiotic.', img='is_ingr3.jpg', chips=('Nampak cerah', 'Kawal minyak', 'Kuatkan skin barrier'), w=680, ct=560)),
+  ('v8f3', 'offerpanel', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=OFF + '. ' + STOK + '.', _y=180)),
+  ('v8f4', 'ctamini', CTA(180)),
 ]
 V[9] = [   # klip a: latar emas | cerita URGENSI: stok -> tawaran -> 3 sebab -> CTA
   ('v9f1', 'hook', dict(kick='PROMO 12.12', title='Sementara <span class="g">stok masih ada!</span>', sub='Beli 2, percuma 1. Jangan tunggu lama.', fs=66, _y=158)),
   OFFER(),
-  ('v9f3', 'text', dict(kick='KENAPA INTELLIGENCE SERUM?', title='3 sebab <span class="g">pilih sekarang</span>', sub=None, icons=((DROP, '5% Sodium Ascorbyl Phosphate'), (LEAF, '2.5% Niacinamide'), (GIFT, 'Percuma Advance Night Spa 5g')), fs=44, _y=158)),
+  ('v9f3', 'text', dict(kick='MANFAAT INTELLIGENCE SERUM', title='3 manfaat <span class="g">untuk kulit</span>', sub=None, icons=((DROP, 'Bantu tingkatkan seri kulit'), (LEAF, 'Tekstur kulit nampak lebih licin'), (SHIELD, 'Ringan &amp; cepat meresap')), fs=44, _y=158)),
   ('v9f4', 'ctamini', CTA(158)),
 ]
 for _v in (6, 7, 8, 9):
