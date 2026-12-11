@@ -110,6 +110,7 @@ def sfx_for(kind, first):
     if kind == 'poster': fx += [('pop', 0.42 + 0.14 * k, 0.24) for k in range(3)]
     if kind == 'offer2': fx += [('pop', 0.7, 0.3), ('pop', 0.85, 0.26)]
     if kind == 'ingr': fx += [('pop', 0.4 + 0.14 * k, 0.22) for k in range(4)] + [('sparkle', 1.1, 0.2)]
+    if kind == 'ctamini': fx += [('pop', 0.34, 0.32)]
     if kind == 'cta': fx += [('pop', 0.34, 0.32), ('sparkle', 1.2, 0.3)]
     return [f for f in fx if f[0] != 'sparkle']   # owner: never use the sparkle sound
 
