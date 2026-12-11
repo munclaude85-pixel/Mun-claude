@@ -158,7 +158,7 @@ AT.update({'v4f1': ('V4', 1.0), 'v4f2': ('V4', 4.2), 'v4f3': ('V4', 6.5), 'v4f4'
 # ---------- Video 5 (Promo7 take, 11 Dis, tudung krim dalam kereta): pauses cut to 12.17 s, voice kept ----------
 V[5] = [
   ('v5f1', 'hookmini', dict(kick='PROMO 12.12', title='Beli 2, <span class="g">lagi jimat!</span>', _y=158)),
-  (None, 'poster', dict(kick='SPF50+ PA++++', title='Hydra Fresh <span class="g">Tinted Moisturiser</span>', sub='Lembap, lindung &amp; tint dalam satu langkah.', img='poster_hydra_gold.jpg', chips=('Aloe Vera', 'Olive Oil', 'Vitamin E'), w=520)),
+  (None, 'poster', dict(kick='SPF50+ PA++++', title='Hydra Fresh <span class="g">Tinted Moisturiser</span>', sub='Lembap, lindung &amp; tint dalam satu langkah.', img='hydra_new.jpg', chips=('Aloe Vera', 'Olive Oil', 'Vitamin E'), w=470)),
   (None, 'offer1', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub='Sementara stok masih ada.', img='promo_poster.jpg', tag='Beli 2 Hydra Fresh 30g, <b>percuma Hydra Fresh 5g</b>')),
   ('v5f4', 'ctamini', dict(title='Jom masuk <span class="g">LIVE Cik Mun!</span>', btn='Masuk LIVE sekarang', line='atau tekan bakul kuning', _y=158)),
 ]
