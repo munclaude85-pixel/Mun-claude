@@ -200,7 +200,7 @@ V[7] = [   # klip b: pam serum | cerita MANFAAT: soalan -> bahan aktif -> tawara
   ('v7f4', 'ctamini', CTA(1110, ISB(150, 830))),
 ]
 V[8] = [   # klip w: makro titisan | cerita BAHAN AKTIF: makro -> poster produk -> hadiah -> CTA
-  ('v8f1', 'hookmini', dict(kick='SERUM VITAMIN C', title='Satu titis, <span class="g">3 bahan</span>', fs=58, _y=180)),
+  ('v8f1', 'hook', dict(kick='PROMO 12.12', title='Beli 2 serum, <span class="g">percuma 1 unit Advance Night Spa 5g</span>', sub='Sementara stok masih ada.', fs=54, _y=180)),
   (None, 'poster', dict(kick='MANFAAT', title='3 bahan untuk <span class="g">kulit berseri</span>', sub='Vitamin C, Niacinamide &amp; Postbiotic.', img='is_ingr3.jpg', chips=('Nampak cerah', 'Kawal minyak', 'Kuatkan pelindung kulit'), w=680, ct=560)),
   ('v8f3', 'offerpanel', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=OFF + '. ' + STOK + '.', _y=180)),
   ('v8f4', 'ctamini', CTA(180)),
