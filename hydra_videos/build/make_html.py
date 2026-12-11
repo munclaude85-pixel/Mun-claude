@@ -120,6 +120,42 @@ tl.fromTo("#b6b", {{scale:.92}}, {{scale:1,duration:.45,ease:"back.out(2)"}}, {r
 tl.to("#b6b", {{scale:1.04,duration:.5,yoyo:true,repeat:1,ease:"sine.inOut"}}, {round(bt[5]+.9,2)});
 window.__timelines["main"] = tl;
 </script></body></html>"""
+def page_v05(v, d):
+    """29.5 s: hook, product close-ups, UTHM lab (4 clips, 9 s), sizes (6 s), face CTA - room for the full voice-over."""
+    BT = [0, 3, 6, 9.5, 18.5, 24.5, 29.5]
+    du = lambda i: round(BT[i+1]-BT[i], 2)
+    return f"""<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>{CSS}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.5" data-width="1080" data-height="1920">
+ <video id="base" class="clip" data-start="0" data-duration="29.5" data-track-index="0" muted playsinline src="assets/base.mp4"></video>
+ <div id="st" class="scrim clip" data-start="0" data-duration="29.5" data-track-index="1"></div>
+ <div id="b1" class="blk top clip" data-start="{BT[0]}" data-duration="{du(0)}" data-track-index="2"><span class="pill" id="b1p">MAHAL ATAU BERBALOI?</span><div class="h" id="b1h" style="font-size:78px">Hydra Fresh ni mahal atau {B('berbaloi?')}</div></div>
+ <div id="b2" class="blk bot clip" data-start="{BT[1]}" data-duration="{du(1)}" data-track-index="2"><div class="h" id="b2h" style="font-size:56px">Satu produk, {B('banyak fungsi.')}</div></div>
+ <div id="b3" class="blk bot clip" data-start="{BT[2]}" data-duration="{du(2)}" data-track-index="2"><div class="h" id="b3h" style="font-size:56px">Lindung, lembap dan</div><div class="sub" id="b3s">tint semula jadi • SPF50+ PA++++</div><div class="cards" id="b3k" style="margin-top:6px">{card("derm","Dermatologically tested","Hydra Fresh")}</div></div>
+ <div id="b4" class="blk bot clip" data-start="{BT[3]}" data-duration="{du(3)}" data-track-index="2"><div class="h" id="b4h" style="font-size:48px">Kerjasama CHARMS × UTHM</div><div class="sub" id="b4s" style="font-size:30px">Kajian 20 sukarelawan • set produk • 4 minggu</div></div>
+ <div id="b5" class="blk bot clip" data-start="{BT[4]}" data-duration="{du(4)}" data-track-index="2"><div class="h" id="b5h" style="font-size:60px">CHARMS {B('Hydra Fresh')}</div><div class="sub" id="b5s">Pilih saiz: 5g • 15g • 30g</div><div class="sub" id="b5t">5g untuk cuba • 30g tahan lebih kurang 2 hingga 2½ bulan</div></div>
+ <div id="b6" class="blk bot clip" data-start="{BT[5]}" data-duration="{du(5)}" data-track-index="2"><div class="row"><div class="hl" id="b6l"><img src="assets/badges/halal.png" alt=""></div><div class="h" id="b6h" style="font-size:44px;margin-top:0">Berbaloi tak? Komen bawah.</div></div><div class="btn" id="b6b">Cuba tengok bakul kuning sekarang</div></div>
+ <audio id="mix" class="clip" data-start="0" data-duration="29.5" data-track-index="3" src="assets/mix.wav"></audio>
+</div>
+<script>
+const tl = gsap.timeline({{ paused: true }});
+function show(id, t0, t1, kids) {{
+  tl.fromTo(id, {{opacity:0,y:26}}, {{opacity:1,y:0,duration:.3,ease:"power3.out"}}, t0);
+  (kids||[]).forEach((k,i)=>tl.fromTo(k, {{opacity:0,y:20,scale:.96}}, {{opacity:1,y:0,scale:1,duration:.28,ease:"back.out(1.6)"}}, t0+.06+i*.1));
+  tl.to(id, {{opacity:0,duration:.14,ease:"power1.in"}}, t1-.16);
+}}
+show("#b1", {BT[0]}, {BT[1]}, ["#b1p","#b1h"]);
+show("#b2", {BT[1]}, {BT[2]}, ["#b2h"]);
+show("#b3", {BT[2]}, {BT[3]}, ["#b3h","#b3s","#b3k"]);
+show("#b4", {BT[3]}, {BT[4]}, ["#b4h","#b4s"]);
+show("#b5", {BT[4]}, {BT[5]}, ["#b5h","#b5s","#b5t"]);
+tl.fromTo("#b6", {{opacity:0,y:26}}, {{opacity:1,y:0,duration:.3,ease:"power3.out"}}, {BT[5]});
+tl.fromTo("#b6b", {{scale:.92}}, {{scale:1,duration:.45,ease:"back.out(2)"}}, {BT[5]+.35});
+tl.to("#b6b", {{scale:1.04,duration:.5,yoyo:true,repeat:1,ease:"sine.inOut"}}, {BT[5]+.9});
+window.__timelines["main"] = tl;
+</script></body></html>"""
 def page_v02(v, d):
     """17 s layout: the whole 10 s skin animation plays uncut (2.0-12.0) with its own sound."""
     hl = len(d["hook"].replace('<span class="y">','').replace('</span>',''))
@@ -166,6 +202,6 @@ def build(v):
     shutil.copy(f"{ROOT}/base/{v}.mp4", f"{p}/assets/base.mp4")
     shutil.copy(f"{ROOT}/audio/{v}.wav", f"{p}/assets/mix.wav")
     for b in ("derm","uthm","halal","mbr"): shutil.copy(f"{ROOT}/badges/{b}.png", f"{p}/assets/badges/{b}.png")
-    open(f"{p}/index.html","w").write((page_v02 if v=="v02" else page)(v, d)); print(v, "html ok")
+    open(f"{p}/index.html","w").write({"v02":page_v02,"v05":page_v05}.get(v,page)(v, d)); print(v, "html ok")
 if __name__ == "__main__":
     for v in (sys.argv[1:] or V): build(v)
