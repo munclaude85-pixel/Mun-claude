@@ -1,0 +1,84 @@
+<template>
+<style>
+@font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel.ttf');font-weight:400 900}
+@font-face{font-family:'PF';src:url('assets/fonts/Playfair.ttf');font-weight:400 900}
+@font-face{font-family:'PFI';src:url('assets/fonts/PlayfairDisplay-Italic.ttf');font-style:italic;font-weight:400 900}
+@font-face{font-family:'InterV';src:url('assets/fonts/Inter.ttf');font-weight:100 900}
+#root{position:absolute;inset:0;font-family:'InterV',sans-serif;color:#fff;font-variant-numeric:lining-nums}
+.h,.g,.ln2{font-variant-numeric:lining-nums}
+.p{position:absolute;left:120px;width:768px;text-align:center;color:#fff;padding:30px 36px 34px;border-radius:40px;
+ background:linear-gradient(160deg,rgba(74,48,20,.50),rgba(36,22,8,.40));backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
+ border:2px solid rgba(255,236,190,.55);box-shadow:0 24px 60px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.k{display:inline-block;font-weight:800;font-size:28px;letter-spacing:.22em;padding:8px 22px 8px 26px;border-radius:30px;background:rgba(42,26,12,.6);border:1.5px solid rgba(240,205,130,.7);color:#FFE9B8;margin-bottom:14px}
+.h{font-family:'PF',serif;font-weight:700;line-height:1.06;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.35)}
+.g{font-family:'PFI',serif;font-style:italic;font-weight:700;background:linear-gradient(180deg,#FFF1C4 0%,#F0CC75 50%,#D9A441 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.s{font-size:33px;font-weight:500;line-height:1.35;margin-top:12px;color:#FFF7E8;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.chips{display:flex;gap:14px;margin-top:18px;justify-content:center;flex-wrap:wrap}
+.chip{padding:10px 26px;border-radius:40px;background:linear-gradient(180deg,#F6DC93,#D9A441);color:#2A1A0C;font-weight:800;font-size:28px}
+.ib2{display:inline-flex;align-items:center;gap:10px;padding:8px 22px 8px 12px;border-radius:40px;background:rgba(255,250,240,.95);color:#2A1A0C;font-weight:800;font-size:29px}
+.ib2 svg{width:40px;height:40px}
+.card{position:absolute;background:#fff;border:6px solid #fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden}
+.card img{width:100%;display:block}
+.tag{position:absolute;background:linear-gradient(180deg,#F6DC93,#D9A441);color:#2A1A0C;font-weight:800;font-size:28px;padding:10px 26px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:16px 34px 16px 22px;border-radius:60px;background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);color:#2A1A0C;font-weight:900;font-size:33px;margin-top:20px;box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+.pill svg{width:50px;height:50px;flex:none}
+.ln2{font-family:'PFI',serif;font-style:italic;font-weight:600;font-size:34px;color:#FFF1D0;margin-top:14px}
+.ing{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.ing div{display:flex;align-items:center;gap:12px;background:rgba(255,250,240,.95);color:#2A1A0C;border-radius:18px;padding:12px 16px;font-weight:800;font-size:29px;text-align:left}
+.ing svg{width:52px;height:52px;flex:none}
+.studio{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#8A6430 0%,#5A3C18 38%,#2A1A0C 100%)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.45) 0%,rgba(255,220,140,0) 70%)}
+.ring{position:absolute;border:3px solid rgba(240,205,130,.45);border-radius:50%}
+.jb{position:absolute;width:200px;text-align:center}
+.jb .jr{width:200px;height:200px;border-radius:50%;overflow:hidden;border:6px solid #E8C27A;box-shadow:0 14px 34px rgba(0,0,0,.45);box-sizing:border-box;background:#fff}
+.jb .jr img{width:100%;height:100%;object-fit:cover;display:block}
+.jb .jl{margin-top:10px;font-family:'InterV';font-weight:800;font-size:30px;color:#fff;-webkit-text-stroke:1.5px rgba(42,26,12,.9);paint-order:stroke fill;text-shadow:0 3px 10px rgba(0,0,0,.6);white-space:nowrap;margin-left:-40px;margin-right:-40px}
+
+@font-face{font-family:'MS';src:url('assets/fonts/Montserrat.woff2');font-weight:100 900}
+/* BOLD: no box, big heavy type straight on the footage */
+.look-bold .p{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;box-shadow:none;padding:0}
+.look-bold .k{background:#2A1A0C;border:none;border-radius:6px;padding:8px 18px 8px 22px;color:#F6D27A;font-size:28px;letter-spacing:.3em}
+.look-bold .h{font-size:64px!important}
+.look-bold .g{white-space:nowrap}
+.look-bold .h{font-family:'MS',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;-webkit-text-stroke:3px rgba(42,26,12,.95);paint-order:stroke fill;text-shadow:0 6px 20px rgba(0,0,0,.55)}
+.look-bold .g{font-family:'MS',sans-serif;font-style:normal;font-weight:900;background:none;color:#F6D27A;-webkit-text-fill-color:#F6D27A;filter:none}
+.look-bold .s,.look-bold .ln2{font-weight:700;-webkit-text-stroke:1.5px rgba(42,26,12,.9);paint-order:stroke fill;text-shadow:0 3px 10px rgba(0,0,0,.7)}
+.look-bold .ln2{font-family:'MS',sans-serif;font-style:normal;font-size:32px}
+.look-bold .studio{background:radial-gradient(circle at 50% 45%,#6B4A22 0%,#3A260F 45%,#140C04 100%)}
+/* RIBBON: gold band with notched ends, dark type, maroon studio like the 12.12 poster */
+.look-ribbon .p{background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);backdrop-filter:none;-webkit-backdrop-filter:none;border:none;border-radius:6px;
+ clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);padding:26px 70px 30px;box-shadow:none;transform:rotate(-2.5deg);color:#2A1A0C}
+.look-ribbon .h[style*="70px"]{font-size:60px!important}
+.look-ribbon .k{background:#7A1424;border:none;color:#FFE9B8;font-size:26px}
+.look-ribbon .h{color:#3A1408;text-shadow:none;font-weight:800}
+.look-ribbon .g{background:none;color:#9A1A2C;-webkit-text-fill-color:#9A1A2C;filter:none}
+.look-ribbon .s,.look-ribbon .ln2{color:#3A1408;text-shadow:none;font-weight:600}
+.look-ribbon .pill{background:linear-gradient(180deg,#B0283A,#7A1424);color:#FFF1D0}
+.look-ribbon .pill svg path,.look-ribbon .pill svg rect{stroke:#FFF1D0}
+.look-ribbon .chip{background:#7A1424;color:#FFE9B8}
+.look-ribbon .studio{background:radial-gradient(circle at 50% 45%,#B0283A 0%,#6E0F1E 42%,#2A040A 100%)}
+/* CREAM: CHARMS cover card - cream card, spaced orange kicker, heavy dark-brown Montserrat */
+.look-cream .p{background:#FFF6E6;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;border-radius:34px;box-shadow:0 18px 44px rgba(90,50,10,.35);color:#3A2410}
+.look-cream .k{background:none;border:none;padding:0;color:#E2701E;font-size:26px;letter-spacing:.34em}
+.look-cream .h{font-family:'MS',sans-serif;font-weight:900;color:#3A2410;text-shadow:none;line-height:1.05}
+.look-cream .g{font-family:'MS',sans-serif;font-style:normal;font-weight:900;background:none;color:#E2701E;-webkit-text-fill-color:#E2701E;filter:none}
+.look-cream .s{color:#5A3A1C;text-shadow:none;font-weight:600}
+.look-cream .ln2{font-family:'MS',sans-serif;font-style:normal;font-weight:700;color:#E2701E;font-size:30px}
+.look-cream .studio{background:radial-gradient(circle at 50% 40%,#F2CF6A 0%,#D4A42F 50%,#9C7418 100%)}
+.look-cream .ring{border-color:rgba(255,246,230,.6)}
+
+.p{box-sizing:border-box;left:96px;width:816px}
+.cap{position:absolute;left:90px;width:830px;top:1330px;text-align:center;font-family:'InterV';font-weight:800;font-size:54px;line-height:1.15;color:#fff;-webkit-text-stroke:2px rgba(42,26,12,.9);paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.6);opacity:0}
+.cap .hl{color:#F6D27A;white-space:nowrap}
+.card img{width:100%;display:block}
+
+</style>
+<div id="root" data-composition-id="s2-text" data-width="1080" data-height="1920" data-duration="3.0">
+<div id="Ss2" class="look-bold" style="position:absolute;inset:0"><div id="s2-p" class="p" style="top:1060px"><div id="s2-k" class="k">INTELLIGENCE SERUM 15ML</div><br><div id="s2-h" class="h" style="font-size:62px">Dua <span class="g">bahan aktif</span></div><div class="chips"><span id="s2-i0" class="ib2"><svg viewBox="0 0 64 64"><path d="M32 6C22 22 14 31 14 41a18 18 0 0 0 36 0C50 31 42 22 32 6z" fill="#E8C27A" stroke="#B8862B" stroke-width="3"/></svg>5% Sodium Ascorbyl Phosphate</span><span id="s2-i1" class="ib2"><svg viewBox="0 0 64 64"><path d="M32 58C20 44 18 24 32 6c14 18 12 38 0 52z" fill="#A9BF7A" stroke="#3E4A2E" stroke-width="3"/><path d="M32 14v40" stroke="#3E4A2E" stroke-width="3"/></svg>2.5% Niacinamide</span></div></div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#Ss2 .p",{opacity:0,y:30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.45,ease:"power3.out"},0.02);tl.fromTo("#Ss2 .k",{opacity:0,y:-12},{opacity:1,y:0,duration:0.35,ease:"power2.out"},0.07);tl.fromTo("#Ss2 .h",{clipPath:"inset(0% 0% 100% 0%)",y:18},{clipPath:"inset(0% 0% 0% 0%)",y:0,duration:0.5,ease:"power3.out"},0.12);tl.fromTo("#Ss2 .s",{opacity:0,y:12},{opacity:1,y:0,duration:0.35,ease:"power2.out"},0.24);tl.fromTo("#Ss2 .chip, #Ss2 .ib2",{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)",stagger:0.14},0.42);tl.fromTo("#Ss2 .ing div",{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)",stagger:0.14},0.4);tl.fromTo("#Ss2 .card",{y:160,opacity:0,rotation:-7},{y:0,opacity:1,rotation:-2,duration:0.55,ease:"power3.out"},0.22);tl.to("#Ss2 .card",{scale:1.04,duration:1.2,ease:"sine.inOut"},0.8);tl.fromTo("#Ss2 .tag",{opacity:0,y:20,scale:0.9},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(1.6)"},0.7);tl.fromTo("#Ss2 .art",{opacity:0,scale:0.86},{opacity:1,scale:1,duration:0.55,ease:"power3.out"},0.3);tl.fromTo("#Ss2 .art path[stroke-dasharray]",{strokeDashoffset:96},{strokeDashoffset:0,duration:1.4,ease:"none"},0.45);tl.fromTo("#Ss2 .gift",{scale:0.5,opacity:0,rotation:-15},{scale:1,opacity:1,rotation:0,duration:0.4,ease:"back.out(2)"},0.3);tl.to("#Ss2 .gift",{rotation:8,duration:0.12,yoyo:true,repeat:5,ease:"sine.inOut"},1.0);tl.fromTo("#Ss2 .pill",{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.32,ease:"back.out(1.6)"},0.32);tl.fromTo("#Ss2 .ln2",{opacity:0,y:12},{opacity:1,y:0,duration:0.35,ease:"power2.out"},0.5);tl.to("#Ss2 .pill",{scale:1.06,duration:0.3,yoyo:true,repeat:3,ease:"sine.inOut"},1.2);tl.fromTo("#Ss2 .pill svg",{rotation:0},{rotation:-12,duration:0.15,yoyo:true,repeat:5,ease:"sine.inOut"},1.25);tl.fromTo("#Ss2 .jb",{scale:0.3,opacity:0,rotation:-12},{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2)"},0.6);tl.to("#Ss2 .jb .jr",{y:-12,duration:0.9,yoyo:true,repeat:5,ease:"sine.inOut"},1.05);tl.fromTo("#Ss2 .jb .jl",{opacity:0,y:8},{opacity:1,y:0,duration:0.3,ease:"power2.out"},0.85);
+window.__timelines["s2-text"] = tl;
+</script>
+</template>
