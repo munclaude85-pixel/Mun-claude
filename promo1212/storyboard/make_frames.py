@@ -195,13 +195,13 @@ V[6] = [   # klip c: dulang, jari sentuh serum
 ]
 V[7] = [   # klip b: pam serum | cerita MANFAAT: soalan -> bahan aktif -> tawaran -> CTA
   ('v7f1', 'text', dict(kick='SERUM VITAMIN C', title='Nak kulit nampak lebih <span class="g">cerah &amp; sekata?</span>', sub=None, fs=52, _y=1080)),
-  ('v7f2', 'text', dict(kick='MANFAAT', title='3 bahan, <span class="g">3 manfaat</span>', sub=None, icons=((DROP, 'Vitamin C: bantu kulit nampak cerah'), (LEAF, 'Niasinamida: bantu kawal minyak'), (SHIELD, 'Postbiotik: bantu kuatkan lapisan pelindung kulit')), fs=54, _y=980)),
+  ('v7f2', 'text', dict(kick='MANFAAT', title='3 bahan, <span class="g">3 manfaat</span>', sub=None, icons=((DROP, 'Vitamin C: bantu kulit nampak cerah'), (LEAF, 'Niacinamide: bantu kawal minyak'), (SHIELD, 'Postbiotic: bantu kuatkan lapisan pelindung kulit')), fs=54, _y=980)),
   OFFER(),
   ('v7f4', 'ctamini', CTA(1110, ISB(150, 830))),
 ]
 V[8] = [   # klip w: makro titisan | cerita BAHAN AKTIF: makro -> poster produk -> hadiah -> CTA
   ('v8f1', 'hookmini', dict(kick='SERUM VITAMIN C', title='Satu titis, <span class="g">3 bahan</span>', fs=58, _y=180)),
-  (None, 'poster', dict(kick='MANFAAT', title='3 bahan untuk <span class="g">kulit berseri</span>', sub='Vitamin C, Niasinamida &amp; Postbiotik.', img='is_ingr3.jpg', chips=('Nampak cerah', 'Kawal minyak', 'Kuatkan pelindung kulit'), w=680, ct=560)),
+  (None, 'poster', dict(kick='MANFAAT', title='3 bahan untuk <span class="g">kulit berseri</span>', sub='Vitamin C, Niacinamide &amp; Postbiotic.', img='is_ingr3.jpg', chips=('Nampak cerah', 'Kawal minyak', 'Kuatkan pelindung kulit'), w=680, ct=560)),
   ('v8f3', 'offerpanel', dict(title='Beli 2, <span class="g">percuma 1!</span>', sub=OFF + '. ' + STOK + '.', _y=180)),
   ('v8f4', 'ctamini', CTA(180)),
 ]
