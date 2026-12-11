@@ -208,12 +208,49 @@ V[8] = [   # klip w: makro titisan | cerita BAHAN AKTIF: makro -> poster produk 
 V[9] = [   # klip a: latar emas | cerita URGENSI: stok -> tawaran -> 3 sebab -> CTA
   ('v9f1', 'hook', dict(kick='PROMO 12.12', title='Sementara <span class="g">stok masih ada!</span>', sub='Beli 2, percuma 1. Jangan tunggu lama.', fs=66, _y=158)),
   OFFER(),
-  ('v9f3', 'text', dict(kick='KENAPA INTELLIGENCE SERUM?', title='3 sebab <span class="g">pilih sekarang</span>', sub=None, icons=((DROP, '5% Sodium Ascorbyl Phosphate'), (LEAF, '2.5% Niacinamide'), (GIFT, 'Percuma Advance Night Spa 5g')), fs=54, _y=158)),
+  ('v9f3', 'text', dict(kick='KENAPA INTELLIGENCE SERUM?', title='3 sebab <span class="g">pilih sekarang</span>', sub=None, icons=((DROP, '5% Sodium Ascorbyl Phosphate'), (LEAF, '2.5% Niacinamide'), (GIFT, 'Percuma Advance Night Spa 5g')), fs=44, _y=158)),
   ('v9f4', 'ctamini', CTA(158)),
 ]
 for _v in (6, 7, 8, 9):
     Y[_v] = 300; CAPS_J[f'V{_v}'] = []
     AT.update({f'v{_v}f{i}': (f'V{_v}', 1) for i in range(1, 5)})
+
+# ---------- per-video looks (owner: not every video in the same glass box) ----------
+LOOK = {6: 'glass', 7: 'bold', 8: 'ribbon', 9: 'cream'}
+CSS += """
+@font-face{font-family:'MS';src:url('assets/fonts/Montserrat.woff2');font-weight:100 900}
+/* BOLD: no box, big heavy type straight on the footage */
+.look-bold .p{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;box-shadow:none;padding:0}
+.look-bold .k{background:#2A1A0C;border:none;border-radius:6px;padding:8px 18px 8px 22px;color:#F6D27A;font-size:28px;letter-spacing:.3em}
+.look-bold .h{font-size:64px!important}
+.look-bold .g{white-space:nowrap}
+.look-bold .h{font-family:'MS',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;-webkit-text-stroke:3px rgba(42,26,12,.95);paint-order:stroke fill;text-shadow:0 6px 20px rgba(0,0,0,.55)}
+.look-bold .g{font-family:'MS',sans-serif;font-style:normal;font-weight:900;background:none;color:#F6D27A;-webkit-text-fill-color:#F6D27A;filter:none}
+.look-bold .s,.look-bold .ln2{font-weight:700;-webkit-text-stroke:1.5px rgba(42,26,12,.9);paint-order:stroke fill;text-shadow:0 3px 10px rgba(0,0,0,.7)}
+.look-bold .ln2{font-family:'MS',sans-serif;font-style:normal;font-size:32px}
+.look-bold .studio{background:radial-gradient(circle at 50% 45%,#6B4A22 0%,#3A260F 45%,#140C04 100%)}
+/* RIBBON: gold band with notched ends, dark type, maroon studio like the 12.12 poster */
+.look-ribbon .p{background:linear-gradient(180deg,#FFE9A8 0%,#F2C55C 55%,#D9A441 100%);backdrop-filter:none;-webkit-backdrop-filter:none;border:none;border-radius:6px;
+ clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);padding:26px 70px 30px;box-shadow:none;transform:rotate(-2.5deg);color:#2A1A0C}
+.look-ribbon .h[style*="70px"]{font-size:60px!important}
+.look-ribbon .k{background:#7A1424;border:none;color:#FFE9B8;font-size:26px}
+.look-ribbon .h{color:#3A1408;text-shadow:none;font-weight:800}
+.look-ribbon .g{background:none;color:#9A1A2C;-webkit-text-fill-color:#9A1A2C;filter:none}
+.look-ribbon .s,.look-ribbon .ln2{color:#3A1408;text-shadow:none;font-weight:600}
+.look-ribbon .pill{background:linear-gradient(180deg,#B0283A,#7A1424);color:#FFF1D0}
+.look-ribbon .pill svg path,.look-ribbon .pill svg rect{stroke:#FFF1D0}
+.look-ribbon .chip{background:#7A1424;color:#FFE9B8}
+.look-ribbon .studio{background:radial-gradient(circle at 50% 45%,#B0283A 0%,#6E0F1E 42%,#2A040A 100%)}
+/* CREAM: CHARMS cover card - cream card, spaced orange kicker, heavy dark-brown Montserrat */
+.look-cream .p{background:#FFF6E6;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;border-radius:34px;box-shadow:0 18px 44px rgba(90,50,10,.35);color:#3A2410}
+.look-cream .k{background:none;border:none;padding:0;color:#E2701E;font-size:26px;letter-spacing:.34em}
+.look-cream .h{font-family:'MS',sans-serif;font-weight:900;color:#3A2410;text-shadow:none;line-height:1.05}
+.look-cream .g{font-family:'MS',sans-serif;font-style:normal;font-weight:900;background:none;color:#E2701E;-webkit-text-fill-color:#E2701E;filter:none}
+.look-cream .s{color:#5A3A1C;text-shadow:none;font-weight:600}
+.look-cream .ln2{font-family:'MS',sans-serif;font-style:normal;font-weight:700;color:#E2701E;font-size:30px}
+.look-cream .studio{background:radial-gradient(circle at 50% 40%,#F2CF6A 0%,#D4A42F 50%,#9C7418 100%)}
+.look-cream .ring{border-color:rgba(255,246,230,.6)}
+"""
 ONLY = os.environ.get('ONLY')   # e.g. ONLY=4 renders just video 4
 
 frames = []
@@ -233,7 +270,7 @@ for v, scenes in V.items():
         clip, t = AT[fid]
         cap = next((c['text'] for c in CAPS_J[clip] if c['start'] <= t < c['end']), '')
         cap = re.sub(r'\[(.+?)\]', r'<span class="hl">\1</span>', cap)
-        frames.append(f'<div class="f" id="{fid}">{bgh}<div id="root">{body}<div class="cap">{cap}</div></div><div class="sz"></div></div>')
+        frames.append(f'<div class="f look-{LOOK.get(v, "glass")}" id="{fid}">{bgh}<div id="root">{body}<div class="cap">{cap}</div></div><div class="sz"></div></div>')
 
 css = CSS.replace("url('assets/fonts/", "url('assets/fonts/")
 html = f'''<!doctype html><html><head><meta charset="utf-8"><style>{css}

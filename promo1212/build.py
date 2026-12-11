@@ -184,7 +184,7 @@ def build(v):
         html = html.replace('<div style="width:96px;height:96px">', '<div class="gift" style="width:96px;height:96px">')
         html = html.replace('src="img/', 'src="assets/img/')
         cid = f'{sid}-{kind}'
-        open(f'{d}/compositions/{cid}.html', 'w').write(comp(cid, f'<div id="S{sid}" style="position:absolute;inset:0">{html}</div>', tweens(sid, kind), dur))
+        open(f'{d}/compositions/{cid}.html', 'w').write(comp(cid, f'<div id="S{sid}" class="look-{mf.LOOK.get(v, "glass")}" style="position:absolute;inset:0">{html}</div>', tweens(sid, kind), dur))
         hosts.append(f'<div id="h{i}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{st:.3f}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:5"></div>')
         fx += [(n, round(st + o, 3), vol) for n, o, vol in sfx_for(kind, i == 1) if (v, n, round(st + o, 3)) not in DROP_SFX]
     # captions: founder's words, one chunk at a time
