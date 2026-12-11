@@ -38,9 +38,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
  <video id="base" class="clip" data-start="0" data-duration="15" data-track-index="0" muted playsinline src="assets/base.mp4"></video>
  <div id="st" class="scrim clip" data-start="0" data-duration="15" data-track-index="1"></div>
  <div id="b1" class="blk top clip" data-start="0" data-duration="3" data-track-index="2"><span class="pill" id="b1p">BAJET RM100?</span><div class="h" id="b1h" style="font-size:64px">Beli yang paling <span class="y">penting</span> dahulu.</div></div>
-<div id="b2" class="blk bot clip" data-start="3" data-duration="3.2" data-track-index="2"><span class="pill" id="b2p">TAK PERLU</span><div class="h" id="b2h" style="font-size:56px">Kami tak minta awak <span class="y">beli semua.</span></div></div>
-<div id="b3" class="blk bot clip" data-start="6.2" data-duration="4.0" data-track-index="2"><span class="pill" id="b3p">PERLINDUNGAN HARIAN</span><div class="h" id="b3h" style="font-size:48px">Mula dengan <span class="y">perlindungan harian.</span></div><div class="sub" id="b3s">SPF50+ PA++++</div><div class="cards" id="b3c"><div class="dcard"><img src="assets/certs/spf.jpg" alt=""><div class="dt">✓ Laporan SPF <span>SPF50+ PA++++</span></div></div><div class="card"><div class="ic"><img src="assets/badges/derm.png" alt=""></div><div><div class="ct">Diuji dermatologi</div><div class="cs">Hydra Fresh</div></div></div></div></div>
-<div id="b4" class="blk bot clip" data-start="10.2" data-duration="2.0" data-track-index="2"><span class="pill" id="b4p">PRODUK</span><div class="h" id="b4h" style="font-size:56px">CHARMS <span class="y">Hydra Fresh</span></div><div class="sub" id="b4s">Tinted Moisturiser SPF50+ PA++++</div></div>
+<div id="b2" class="blk bot clip" data-start="3" data-duration="3.2" data-track-index="2"><div class="h" id="b2h" style="font-size:56px">Kami tak minta awak <span class="y">beli semua.</span></div></div>
+<div id="b3" class="blk bot clip" data-start="6.2" data-duration="4.0" data-track-index="2"><div class="h" id="b3h" style="font-size:48px">Mula dengan <span class="y">perlindungan harian.</span></div><div class="sub" id="b3s">SPF50+ PA++++</div><div class="cards" id="b3c"><div class="dcard"><img src="assets/certs/spf.jpg" alt=""><div class="dt">✓ Laporan SPF <span>SPF50+ PA++++</span></div></div><div class="card"><div class="ic"><img src="assets/badges/derm.png" alt=""></div><div><div class="ct">Diuji dermatologi</div><div class="cs">Hydra Fresh</div></div></div></div></div>
+<div id="b4" class="blk bot clip" data-start="10.2" data-duration="2.0" data-track-index="2"><div class="h" id="b4h" style="font-size:56px">CHARMS <span class="y">Hydra Fresh</span></div><div class="sub" id="b4s">Tinted Moisturiser SPF50+ PA++++</div></div>
 <div id="b5" class="blk bot clip" data-start="12.2" data-duration="2.8" data-track-index="2"><div class="h" id="b5h" style="font-size:46px;margin-top:0">Mula yang paling penting <span class="y">dulu.</span></div><div class="btn" id="b5b">Cuba tengok bakul kuning sekarang</div></div>
  <audio id="mix" class="clip" data-start="0" data-duration="15" data-track-index="3" src="assets/mix.wav"></audio>
 </div>
@@ -52,9 +52,9 @@ function show(id, t0, t1, kids) {
   tl.to(id, {opacity:0,duration:.14,ease:"power1.in"}, t1-.16);
 }
 show("#b1", 0, 3, ["#b1p","#b1h"]);
-show("#b2", 3, 6.2, ["#b2p","#b2h"]);
-show("#b3", 6.2, 10.2, ["#b3p","#b3h","#b3s","#b3c"]);
-show("#b4", 10.2, 12.2, ["#b4p","#b4h","#b4s"]);
+show("#b2", 3, 6.2, ["#b2h"]);
+show("#b3", 6.2, 10.2, ["#b3h","#b3s","#b3c"]);
+show("#b4", 10.2, 12.2, ["#b4h","#b4s"]);
 tl.fromTo("#b5", {opacity:0,y:26}, {opacity:1,y:0,duration:.3,ease:"power3.out"}, 12.2);
 tl.fromTo("#b5b", {scale:.92}, {scale:1,duration:.45,ease:"back.out(2)"}, 12.549999999999999);
 tl.to("#b5b", {scale:1.04,duration:.5,yoyo:true,repeat:1,ease:"sine.inOut"}, 13.1);

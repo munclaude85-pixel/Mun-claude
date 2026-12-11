@@ -46,9 +46,9 @@ CFG = {
    SEG=[("05",5.7,2.7,.50,.55,1.25,1.4),("04",6.8,2.1,.50,.45,1.3,1.45),("10",0.0,4.0,.50,.55,1.1,1.25),("03",2.0,2.0,.50,.50,1.0,1.15),("04",12.0,2.2,.50,.50,1.3,1.6)],
    DS=[3.0,3.2,4.0,2.0,2.8],
    BL=[("top","BAJET RM100?","Beli yang paling "+B("penting")+" dahulu.",64,"",[]),
-       ("bot","TAK PERLU","Kami tak minta awak "+B("beli semua."),56,"",[]),
-       ("bot","PERLINDUNGAN HARIAN","Mula dengan "+B("perlindungan harian."),48,"SPF50+ PA++++",[("doc:spf","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh")]),
-       ("bot","PRODUK","CHARMS "+B("Hydra Fresh"),56,"Tinted Moisturiser SPF50+ PA++++",[]),
+       ("bot","","Kami tak minta awak "+B("beli semua."),56,"",[]),
+       ("bot","","Mula dengan "+B("perlindungan harian."),48,"SPF50+ PA++++",[("doc:spf","Laporan SPF","SPF50+ PA++++"),("derm","Diuji dermatologi","Hydra Fresh")]),
+       ("bot","","CHARMS "+B("Hydra Fresh"),56,"Tinted Moisturiser SPF50+ PA++++",[]),
        ("cta","Mula yang paling penting "+B("dulu."),46)],
    cues=[(.25,"pop"),(3.25,"tap"),(6.45,"tick"),(7.0,"ping"),(10.45,"click"),(12.45,"ping"),(12.9,"click")]),
  "sb12": dict(  # Video 12: apa yang buat Hydra Fresh lain - hands only, open jar
@@ -107,13 +107,14 @@ def html(n):
         if b[0] == "cta":
             body.append(f'<div id="b{i+1}" class="blk bot clip" data-start="{BT[i]}" data-duration="{du(i)}" data-track-index="2"><div class="h" id="b{i+1}h" style="font-size:{b[2]}px;margin-top:0">{b[1]}</div><div class="btn" id="b{i+1}b">{CTA}</div></div>')
             continue
-        cls, pill, h, hs, sub, cards = b; kids = [f'"#b{i+1}p"', f'"#b{i+1}h"']
+        cls, pill, h, hs, sub, cards = b; kids = ([f'"#b{i+1}p"'] if pill else []) + [f'"#b{i+1}h"']
+        pillhtml = f'<span class="pill" id="b{i+1}p">{pill}</span>' if pill else ""
         x = f'<div class="sub" id="b{i+1}s">{sub}</div>' if sub else ""
         if sub: kids.append(f'"#b{i+1}s"')
         cs = ""
         if cards:
             cs = f'<div class="cards" id="b{i+1}c">' + "".join(card(*k) for k in cards) + '</div>'; kids.append(f'"#b{i+1}c"')
-        body.append(f'<div id="b{i+1}" class="blk {cls} clip" data-start="{BT[i]}" data-duration="{du(i)}" data-track-index="2"><span class="pill" id="b{i+1}p">{pill}</span><div class="h" id="b{i+1}h" style="font-size:{hs}px">{h}</div>{x}{cs}</div>')
+        body.append(f'<div id="b{i+1}" class="blk {cls} clip" data-start="{BT[i]}" data-duration="{du(i)}" data-track-index="2">{pillhtml}<div class="h" id="b{i+1}h" style="font-size:{hs}px">{h}</div>{x}{cs}</div>')
         shows.append(f'show("#b{i+1}", {BT[i]}, {BT[i+1]}, [{",".join(kids)}]);')
     k = len(c["BL"]) - 1
     page = f"""<!doctype html>
