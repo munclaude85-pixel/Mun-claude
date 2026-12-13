@@ -60,6 +60,14 @@ video.fill{object-fit:cover}
 .ing .ic{position:absolute;left:22px;top:36px;width:80px;height:80px;border-radius:50%;background:#F6B800;display:flex;align-items:center;justify-content:center}
 .ing .nm{position:absolute;left:125px;top:20px;width:510px;font-size:42px;line-height:1.1}
 .ing .ds{position:absolute;left:125px;top:70px;width:510px;font-size:29px;line-height:1.2;font-weight:700;color:#4a4130}
+.ing{position:absolute;left:130px;width:650px;height:152px;border-radius:22px;background:rgba(255,248,230,.96);color:#1d1a14;box-shadow:0 8px 24px rgba(0,0,0,.4);overflow:hidden}
+.ing .ic{position:absolute;left:22px;top:36px;width:80px;height:80px;border-radius:50%;background:#F6B800;display:flex;align-items:center;justify-content:center}
+.ing .nm{position:absolute;left:125px;top:20px;width:510px;font-size:42px;line-height:1.1}
+.ing .ds{position:absolute;left:125px;top:70px;width:510px;font-size:29px;line-height:1.2;font-weight:700;color:#4a4130}
+.ing{position:absolute;left:130px;width:650px;height:152px;border-radius:22px;background:rgba(255,248,230,.96);color:#1d1a14;box-shadow:0 8px 24px rgba(0,0,0,.4);overflow:hidden}
+.ing .ic{position:absolute;left:22px;top:36px;width:80px;height:80px;border-radius:50%;background:#F6B800;display:flex;align-items:center;justify-content:center}
+.ing .nm{position:absolute;left:125px;top:20px;width:510px;font-size:42px;line-height:1.1}
+.ing .ds{position:absolute;left:125px;top:70px;width:510px;font-size:29px;line-height:1.2;font-weight:700;color:#4a4130}
 </style>
 </head>
 <body>
@@ -81,9 +89,10 @@ video.fill{object-fit:cover}
   <div id="s2" class="clip sc" data-start="3.0" data-duration="3.5" data-track-index="1" style="z-index:2">
     <div id="s2-t1" class="t" style="top:310px;font-size:88px;white-space:nowrap">HYDRA FRESH</div>
     <div id="s2-t2" class="t" style="top:430px;font-size:56px">TINTED MOISTURISER</div>
-    <div id="s2-c1" class="chip" style="top:960px">SPF50+ PA++++</div>
-    <div id="s2-c2" class="chip" style="top:1060px">MELEMBAPKAN</div>
-    <div id="s2-c3" class="chip" style="top:1160px">TINT SEMULA JADI</div>
+    <div id="s2-m" class="pill" style="top:600px;left:130px;width:650px;font-size:50px">Ringan, muka<br>nampak glowing</div>
+    <div id="s2-c1" class="chip" style="top:960px;left:130px">SPF50+ PA++++</div>
+    <div id="s2-c2" class="chip" style="top:1060px;left:130px">MELEMBAPKAN</div>
+    <div id="s2-c3" class="chip" style="top:1160px;left:130px">TINT SEMULA JADI</div>
   </div>
   <div id="p5" class="clip sc" data-start="6.5" data-duration="4.5" data-track-index="1" style="z-index:2">
     <div class="pb"></div>
@@ -95,7 +104,7 @@ video.fill{object-fit:cover}
   </div>
   <video id="v-prod" class="clip fill" data-start="11.0" data-duration="3.0" data-track-index="0" data-media-start="9.0" src="assets/vid/jar_full.mp4" muted playsinline style="z-index:1"></video>
   <div id="s4" class="clip sc" data-start="11.0" data-duration="3.0" data-track-index="1" style="z-index:2">
-    <div id="s4-t0" class="t" style="top:310px;font-size:56px">HYDRA FRESH<br>TINTED MOISTURISER</div>
+    <div id="s4-t0" class="t" style="top:610px;font-size:56px;text-shadow:0 2px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.6)">HYDRA FRESH<br>TINTED MOISTURISER</div>
     <div id="s4-a" class="t" style="top:800px;left:130px;width:650px;font-size:74px;white-space:nowrap;text-shadow:0 2px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.6);">CUBA TENGOK</div>
     <div id="s4-b" class="pill" style="top:920px;left:130px;width:650px;font-size:62px;white-space:nowrap">BAKUL KUNING</div>
     <div id="s4-c" class="t" style="top:1055px;left:130px;width:650px;font-size:74px;white-space:nowrap">SEKARANG</div>
@@ -104,9 +113,9 @@ video.fill{object-fit:cover}
 
   <!-- ===== SFX ===== -->
   <audio id="sfx-p1" class="clip" data-start="0.5" data-duration="1.32" data-track-index="9" data-volume="0.35" src="assets/sfx/ping.mp3"></audio>
-  <audio id="sfx-pop1" class="clip" data-start="3.4" data-duration="0.72" data-track-index="9" data-volume="0.5" src="assets/sfx/pop.mp3"></audio>
-  <audio id="sfx-pop2" class="clip" data-start="3.85" data-duration="0.72" data-track-index="10" data-volume="0.5" src="assets/sfx/pop.mp3"></audio>
-  <audio id="sfx-pop3" class="clip" data-start="4.3" data-duration="0.72" data-track-index="9" data-volume="0.5" src="assets/sfx/pop.mp3"></audio>
+  <audio id="sfx-pop1" class="clip" data-start="3.8" data-duration="0.72" data-track-index="9" data-volume="0.5" src="assets/sfx/pop.mp3"></audio>
+  <audio id="sfx-pop2" class="clip" data-start="4.3" data-duration="0.72" data-track-index="10" data-volume="0.5" src="assets/sfx/pop.mp3"></audio>
+  <audio id="sfx-pop3" class="clip" data-start="4.8" data-duration="0.72" data-track-index="9" data-volume="0.5" src="assets/sfx/pop.mp3"></audio>
   <audio id="sfx-ig0" class="clip" data-start="6.9" data-duration="0.72" data-track-index="9" data-volume="0.45" src="assets/sfx/pop.mp3"></audio>
   <audio id="sfx-ig1" class="clip" data-start="7.5" data-duration="1.0" data-track-index="10" data-volume="0.45" src="assets/sfx/ping.mp3"></audio>
   <audio id="sfx-ig2" class="clip" data-start="8.1" data-duration="0.72" data-track-index="9" data-volume="0.45" src="assets/sfx/pop.mp3"></audio>
@@ -128,10 +137,11 @@ tl.fromTo("#s1-h2",{opacity:0,scale:.7},{opacity:1,scale:1,duration:0.22,ease:B}
 tl.fromTo("#v-jar1",{scale:1.0},{scale:1.08,duration:3.0,ease:"none"},0);
 tl.fromTo("#s2-t1",{opacity:0,y:-60,scale:.9},{opacity:1,y:0,scale:1,duration:0.22,ease:B},3.05);
 tl.fromTo("#s2-t2",{opacity:0,y:-30},{opacity:1,y:0,duration:0.2,ease:O},3.15);
-tl.fromTo("#s2-c1",{opacity:0,x:-120},{opacity:1,x:0,duration:0.2,ease:B},3.4);
-tl.fromTo("#s2-c2",{opacity:0,x:-120},{opacity:1,x:0,duration:0.2,ease:B},3.85);
-tl.fromTo("#s2-c3",{opacity:0,x:-120},{opacity:1,x:0,duration:0.2,ease:B},4.3);
-tl.to(["#s2-t1","#s2-t2","#s2-c1","#s2-c2","#s2-c3"],{opacity:0,duration:.1},6.38);
+tl.fromTo("#s2-m",{opacity:0,scale:.7},{opacity:1,scale:1,duration:0.25,ease:B},3.3);
+tl.fromTo("#s2-c1",{opacity:0,x:-120},{opacity:1,x:0,duration:0.2,ease:B},3.8);
+tl.fromTo("#s2-c2",{opacity:0,x:-120},{opacity:1,x:0,duration:0.2,ease:B},4.3);
+tl.fromTo("#s2-c3",{opacity:0,x:-120},{opacity:1,x:0,duration:0.2,ease:B},4.8);
+tl.to(["#s2-t1","#s2-t2","#s2-m","#s2-c1","#s2-c2","#s2-c3"],{opacity:0,duration:.1},6.38);
 tl.fromTo("#v-jar2",{scale:1.05},{scale:1.0,duration:3.5,ease:"none"},3.0);
 tl.fromTo("#p5-t",{opacity:0,y:-30},{opacity:1,y:0,duration:0.2,ease:O},6.53);
 tl.fromTo("#ig0",{opacity:0,x:-160},{opacity:1,x:0,duration:0.28,ease:B},6.9);
