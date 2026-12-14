@@ -33,7 +33,7 @@
       .big { font-family: var(--font-display); font-weight: 800; font-size: 80px; line-height: 1.15; color: var(--txt); text-shadow: var(--shadow); }
       .big .gold { color: var(--txt); display: block; }
       .brand { display: inline-block; font-size: 28px; font-weight: 800; letter-spacing: 0.08em; color: var(--txt); text-shadow: var(--shadow); margin-bottom: 8px; }
-      .ing { display: block; width: 100%; margin-top: 26px; }
+      .ing { display: block; width: 100%; margin-top: 20px; }
       .ing .n { font-family: var(--font-display); font-weight: 800; font-size: 50px; line-height: 1.15; color: var(--txt); text-shadow: var(--shadow); }
       .ing .f { font-size: 32px; font-weight: 700; line-height: 1.3; color: var(--txt); text-shadow: var(--shadow); }
       .cta-title { font-family: var(--font-display); font-weight: 800; font-size: 72px; line-height: 1.18; color: var(--txt); text-shadow: var(--shadow); }
@@ -73,6 +73,7 @@
           <span data-hf-id="hf-but4" class="ing" id="ing1"><div data-hf-id="hf-1sgd" class="n">Aloe Vera</div><div data-hf-id="hf-rr67" class="f">Menenangkan &amp; melembapkan kulit</div></span>
           <span data-hf-id="hf-kioz" class="ing" id="ing2"><div data-hf-id="hf-k7kv" class="n">Vitamin E</div><div data-hf-id="hf-glnq" class="f">Hidrasi mendalam &amp; antioksidan</div></span>
           <span data-hf-id="hf-gkky" class="ing" id="ing3"><div data-hf-id="hf-ejyk" class="n">Minyak Zaitun</div><div data-hf-id="hf-vt16" class="f">Melembapkan &amp; menguatkan skin barrier</div></span>
+          <span class="ing" id="ing4"><div class="n">Iron Oxide</div><div class="f">Kemasan tona nampak sekata</div></span>
         </div>
       </div>
 
@@ -82,10 +83,11 @@
 
       <audio data-hf-id="hf-nuol" id="sfx-hook" class="clip" data-start="0.15" data-duration="0.72" data-track-index="5" data-volume="0.9" src="assets/sfx/pop.mp3"></audio>
       <audio data-hf-id="hf-9n7y" id="sfx-problem" class="clip" data-start="3.0" data-duration="0.72" data-track-index="5" data-volume="0.9" src="assets/sfx/pop.mp3"></audio>
-      <audio data-hf-id="hf-1y5s" id="sfx-sol" class="clip" data-start="4.5" data-duration="0.5" data-fade-out="0.2" data-track-index="5" data-volume="0.8" src="assets/sfx/sparkle.mp3"></audio>
-      <audio data-hf-id="hf-p2b0" id="sfx-ing1" class="clip" data-start="5.05" data-duration="0.72" data-track-index="5" data-volume="0.6" src="assets/sfx/pop.mp3"></audio>
-      <audio data-hf-id="hf-tb01" id="sfx-ing2" class="clip" data-start="5.85" data-duration="0.72" data-track-index="5" data-volume="0.6" src="assets/sfx/pop.mp3"></audio>
-      <audio data-hf-id="hf-ezoh" id="sfx-ing3" class="clip" data-start="6.65" data-duration="0.72" data-track-index="5" data-volume="0.6" src="assets/sfx/pop.mp3"></audio>
+      <audio data-hf-id="hf-1y5s" id="sfx-sol" class="clip" data-start="4.45" data-duration="0.3" data-fade-out="0.15" data-track-index="5" data-volume="0.8" src="assets/sfx/sparkle.mp3"></audio>
+      <audio data-hf-id="hf-p2b0" id="sfx-ing1" class="clip" data-start="4.8" data-duration="0.45" data-track-index="5" data-volume="0.6" src="assets/sfx/pop.mp3"></audio>
+      <audio data-hf-id="hf-tb01" id="sfx-ing2" class="clip" data-start="5.4" data-duration="0.45" data-track-index="5" data-volume="0.6" src="assets/sfx/pop.mp3"></audio>
+      <audio data-hf-id="hf-ezoh" id="sfx-ing3" class="clip" data-start="6.0" data-duration="0.45" data-track-index="5" data-volume="0.6" src="assets/sfx/pop.mp3"></audio>
+      <audio data-hf-id="hf-ezoh" id="sfx-ing4" class="clip" data-start="6.6" data-duration="0.45" data-track-index="5" data-volume="0.6" src="assets/sfx/pop.mp3"></audio>
       <audio data-hf-id="hf-lrrp" id="sfx-cta" class="clip" data-start="8.1" data-duration="1.32" data-track-index="5" data-volume="0.9" src="assets/sfx/ping.mp3"></audio>
     </div>
     <script>
@@ -98,9 +100,10 @@
       tl.to("#problem-in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 4.25);
       // solution: bahan-bahan (4.4-8.0)
       tl.fromTo("#sol-brand", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.45);
-      tl.fromTo("#ing1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 5.0);
-      tl.fromTo("#ing2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 5.8);
-      tl.fromTo("#ing3", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 6.6);
+      tl.fromTo("#ing1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 4.75);
+      tl.fromTo("#ing2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 5.35);
+      tl.fromTo("#ing3", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 5.95);
+      tl.fromTo("#ing4", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 6.55);
       tl.to("#sol-in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 7.85);
       // cta (8.2-10)
       tl.fromTo("#cta-in", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 8.05);
