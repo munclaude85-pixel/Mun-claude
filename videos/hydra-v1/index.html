@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --cream: #fbf5e9;
+        --gold: #c9a24b;
+        --gold-deep: #9a7420;
+        --ink: #1d1710;
+        --font-display: "Playfair Display", serif;
+        --font-body: "Poppins", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-body); }
+      #footage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .scrim { position: absolute; left: 0; width: 1080px; pointer-events: none; }
+      #scrim-top { top: 0; height: 1000px; background: linear-gradient(180deg, rgba(20,14,6,0.62) 0%, rgba(20,14,6,0.4) 55%, rgba(20,14,6,0) 100%); }
+      #scrim-bot { bottom: 0; height: 800px; background: linear-gradient(0deg, rgba(20,14,6,0.5) 0%, rgba(20,14,6,0) 100%); }
+      /* Safe zone: x 120-888, y 288-1248 */
+      .block { position: absolute; left: 120px; width: 768px; }
+      #hook { top: 400px; height: 380px; }
+      #problem { top: 400px; height: 380px; }
+      #solution { top: 330px; height: 760px; }
+      #cta { top: 330px; height: 900px; }
+      .bubble { background: var(--cream); border-radius: 44px; padding: 40px 44px 46px; box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
+      .bubble .reply { font-size: 30px; font-weight: 600; color: var(--gold-deep); letter-spacing: 0.02em; margin-bottom: 14px; }
+      .bubble .txt { font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: 1.15; color: var(--ink); }
+      .big { font-family: var(--font-display); font-weight: 700; font-size: 88px; line-height: 1.12; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.5); }
+      .big .gold { color: var(--gold); display: block; }
+      .brand { display: inline-block; font-size: 30px; font-weight: 600; letter-spacing: 0.18em; color: var(--ink); background: var(--gold); padding: 10px 26px; border-radius: 999px; }
+      .prod { font-family: var(--font-display); font-weight: 700; font-size: 76px; line-height: 1.1; color: #fff; margin: 26px 0 34px; text-shadow: 0 4px 24px rgba(0,0,0,0.5); }
+      .chip { display: block; width: fit-content; font-size: 38px; font-weight: 600; color: var(--ink); background: var(--cream); border-radius: 22px; padding: 16px 30px; margin-bottom: 18px; }
+      .chip b { color: var(--gold-deep); }
+      .cta-title { font-family: var(--font-display); font-weight: 700; font-size: 92px; line-height: 1.12; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.55); }
+      .cta-title span { color: var(--gold); }
+      .arrow { position: absolute; left: 384px; top: 640px; width: 0; height: 0; }
+      .arrow svg { width: 120px; height: 200px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <video id="footage" class="clip" data-start="0" data-duration="10" data-track-index="0" muted playsinline src="assets/footage.mp4"></video>
+      <div id="scrim-top" class="scrim clip" data-start="0" data-duration="10" data-track-index="1"></div>
+      <div id="scrim-bot" class="scrim clip" data-start="0" data-duration="10" data-track-index="1"></div>
+
+      <div id="hook" class="block clip" data-start="0" data-duration="2.9" data-track-index="2">
+        <div class="bubble" id="hook-in">
+          <div class="reply">↩ Balas kepada komen</div>
+          <div class="txt">Harga jekpot je weh dia kasi hari ni</div>
+        </div>
+      </div>
+
+      <div id="problem" class="block clip" data-start="2.9" data-duration="1.7" data-track-index="2">
+        <div class="big" id="problem-in">Kulit kusam?<span class="gold">Tona tak sekata?</span></div>
+      </div>
+
+      <div id="solution" class="block clip" data-start="4.6" data-duration="3.4" data-track-index="2">
+        <div id="sol-in">
+          <span class="brand" id="sol-brand">CHARMS</span>
+          <div class="prod" id="sol-prod">Hydra Fresh Tinted Moisturiser</div>
+          <span class="chip" id="chip1">Moisturiser</span>
+          <span class="chip" id="chip2">Sunscreen <b>SPF50+ PA++++</b></span>
+          <span class="chip" id="chip3">BB Cream</span>
+        </div>
+      </div>
+
+      <div id="cta" class="block clip" data-start="8.0" data-duration="2.0" data-track-index="2">
+        <div class="cta-title" id="cta-in">Cepat tekan <span>beg kuning</span> sekarang!</div>
+        <div class="arrow" id="cta-arrow">
+          <svg viewBox="0 0 120 200"><path d="M60 8 V150 M14 108 L60 160 L106 108" fill="none" stroke="#c9a24b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <audio id="sfx-hook" class="clip" data-start="0.15" data-duration="0.72" data-track-index="5" data-volume="0.9" src="assets/sfx/pop.mp3"></audio>
+      <audio id="sfx-problem" class="clip" data-start="3.0" data-duration="0.72" data-track-index="5" data-volume="0.9" src="assets/sfx/pop.mp3"></audio>
+      <audio id="sfx-sol" class="clip" data-start="4.7" data-duration="1.8" data-track-index="5" data-volume="0.8" src="assets/sfx/sparkle.mp3"></audio>
+      <audio id="sfx-cta" class="clip" data-start="8.1" data-duration="1.32" data-track-index="5" data-volume="0.9" src="assets/sfx/ping.mp3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // hook (0-2.2)
+      tl.fromTo("#hook-in", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.1);
+      tl.to("#hook-in", { opacity: 0, y: -20, duration: 0.15, ease: "power2.in" }, 2.72);
+      // problem (2.2-4.2)
+      tl.fromTo("#problem-in", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 2.95);
+      tl.to("#problem-in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 4.42);
+      // solution (4.2-8.2)
+      tl.fromTo("#sol-brand", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.65);
+      tl.fromTo("#sol-prod", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 4.8);
+      tl.fromTo("#chip1", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.5)" }, 5.35);
+      tl.fromTo("#chip2", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.5)" }, 5.9);
+      tl.fromTo("#chip3", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.5)" }, 6.45);
+      tl.to("#sol-in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 7.85);
+      // cta (8.2-10)
+      tl.fromTo("#cta-in", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 8.05);
+      tl.fromTo("#cta-arrow", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 8.4);
+      tl.to("#cta-arrow", { y: 26, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 2 }, 8.8);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
