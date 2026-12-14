@@ -10,6 +10,8 @@
         --gold: #c9a24b;
         --gold-deep: #9a7420;
         --ink: #1d1710;
+        --txt: #ffd21f;
+        --shadow: 0 3px 18px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.6);
         --font-display: "Montserrat", sans-serif;
         --font-body: "Montserrat", sans-serif;
       }
@@ -18,7 +20,7 @@
       #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-body); }
       #footage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
       .scrim { position: absolute; left: 0; width: 1080px; pointer-events: none; }
-      #scrim-top { top: 0; height: 1000px; background: linear-gradient(180deg, rgba(20,14,6,0.62) 0%, rgba(20,14,6,0.4) 55%, rgba(20,14,6,0) 100%); }
+      #scrim-top { top: 0; height: 1000px; background: linear-gradient(180deg, rgba(20,14,6,0.78) 0%, rgba(20,14,6,0.58) 55%, rgba(20,14,6,0) 100%); }
       #scrim-bot { bottom: 0; height: 800px; background: linear-gradient(0deg, rgba(20,14,6,0.5) 0%, rgba(20,14,6,0) 100%); }
       /* Safe zone: x 120-888, y 288-1248 */
       .block { position: absolute; left: 120px; width: 768px; }
@@ -26,19 +28,16 @@
       #problem { top: 400px; height: 380px; }
       #solution { top: 330px; height: 760px; }
       #cta { top: 330px; height: 900px; }
-      .bubble { background: var(--cream); border-radius: 44px; padding: 46px 44px 50px; box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
-      .bubble .reply { font-size: 30px; font-weight: 600; color: var(--gold-deep); letter-spacing: 0.02em; margin-bottom: 14px; }
-      .bubble .txt { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 1.2; color: var(--ink); }
-      .big { font-family: var(--font-display); font-weight: 800; font-size: 80px; line-height: 1.15; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.5); }
-      .big .gold { color: var(--gold); display: block; }
-      .brand { display: inline-block; font-size: 28px; font-weight: 600; letter-spacing: 0.08em; color: var(--ink); background: var(--gold); padding: 10px 26px; border-radius: 999px; }
-      .ing { display: block; width: 100%; background: var(--cream); border-radius: 28px; padding: 18px 30px 20px; margin-top: 18px; border-left: 14px solid var(--gold); }
-      .ing .n { font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1.15; color: var(--ink); }
-      .ing .f { font-size: 29px; font-weight: 500; line-height: 1.3; color: var(--gold-deep); }
-      .chip { display: block; width: fit-content; font-size: 38px; font-weight: 600; color: var(--ink); background: var(--cream); border-radius: 22px; padding: 16px 30px; margin-bottom: 18px; }
-      .chip b { color: var(--gold-deep); }
-      .cta-title { background: var(--cream); border-radius: 44px; padding: 46px 44px 50px; box-shadow: 0 18px 50px rgba(0,0,0,0.35); font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 1.2; color: var(--ink); }
-      .cta-title span { color: var(--ink); }
+      .bubble { padding: 0; }
+      .bubble .txt { font-family: var(--font-display); font-weight: 800; font-size: 66px; line-height: 1.2; color: var(--txt); text-shadow: var(--shadow); }
+      .big { font-family: var(--font-display); font-weight: 800; font-size: 80px; line-height: 1.15; color: var(--txt); text-shadow: var(--shadow); }
+      .big .gold { color: var(--txt); display: block; }
+      .brand { display: inline-block; font-size: 28px; font-weight: 800; letter-spacing: 0.08em; color: var(--txt); text-shadow: var(--shadow); margin-bottom: 8px; }
+      .ing { display: block; width: 100%; margin-top: 26px; }
+      .ing .n { font-family: var(--font-display); font-weight: 800; font-size: 50px; line-height: 1.15; color: var(--txt); text-shadow: var(--shadow); }
+      .ing .f { font-size: 32px; font-weight: 700; line-height: 1.3; color: var(--txt); text-shadow: var(--shadow); }
+      .cta-title { font-family: var(--font-display); font-weight: 800; font-size: 72px; line-height: 1.18; color: var(--txt); text-shadow: var(--shadow); }
+      .cta-title span { color: var(--txt); }
       .arrow { position: absolute; left: 384px; top: 640px; width: 0; height: 0; }
       .arrow svg { width: 120px; height: 200px; }
     </style>
