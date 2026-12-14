@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --cream: #fbf5e9;
+        --gold: #c9a24b;
+        --gold-deep: #9a7420;
+        --ink: #1d1710;
+        --txt: #ffffff;
+        --shadow: 0 4px 24px rgba(0,0,0,0.55);
+        --font-display: "Montserrat", sans-serif;
+        --font-body: "Montserrat", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-body); }
+      #footage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .scrim { position: absolute; left: 0; width: 1080px; pointer-events: none; }
+      #scrim-top { top: 0; height: 1000px; background: linear-gradient(180deg, rgba(20,14,6,0.78) 0%, rgba(20,14,6,0.55) 55%, rgba(20,14,6,0) 100%); }
+      #scrim-bot { bottom: 0; height: 800px; background: linear-gradient(0deg, rgba(20,14,6,0.5) 0%, rgba(20,14,6,0) 100%); }
+      /* Safe zone: x 120-888, y 288-1248 */
+      .block { position: absolute; left: 120px; width: 768px; }
+      #hook { top: 400px; height: 380px; }
+      #problem { top: 400px; height: 380px; }
+      #solution { top: 330px; height: 760px; }
+      #cta { top: 330px; height: 900px; }
+      .bubble { padding: 0; }
+      .bubble .txt { font-family: var(--font-display); font-weight: 800; font-size: 66px; line-height: 1.2; color: var(--txt); text-shadow: var(--shadow); }
+      .big { font-family: var(--font-display); font-weight: 800; font-size: 80px; line-height: 1.15; color: var(--txt); text-shadow: var(--shadow); }
+      .big .gold { color: var(--txt); display: block; }
+      .brand { display: inline-block; font-size: 28px; font-weight: 800; letter-spacing: 0.08em; color: var(--txt); text-shadow: var(--shadow); margin-bottom: 8px; }
+      .ing { display: block; width: 100%; margin-top: 26px; }
+      .ing .n { font-family: var(--font-display); font-weight: 800; font-size: 50px; line-height: 1.15; color: var(--txt); text-shadow: var(--shadow); }
+      .ing .f { font-size: 32px; font-weight: 700; line-height: 1.3; color: var(--txt); text-shadow: var(--shadow); }
+      .cta-title { font-family: var(--font-display); font-weight: 800; font-size: 72px; line-height: 1.18; color: var(--txt); text-shadow: var(--shadow); }
+      .cta-title span { color: var(--txt); }
+    
+      /* Versi berkotak: teks putih di atas kotak coklat gelap */
+      .bubble, .big, .cta-title, #sol-in { background: rgba(29,23,16,0.84); border-radius: 40px; padding: 40px 46px 44px; box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
+      .bubble, .big, .cta-title { width: fit-content; max-width: 768px; }
+      .bubble .txt { font-size: 58px; }
+      .big { font-size: 68px; }
+      .cta-title { font-size: 60px; }
+      .ing .n { font-size: 44px; }
+      .ing .f { font-size: 28px; }
+      .ing { margin-top: 20px; }
+      .brand { font-size: 28px; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-txxr" id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.3,&quot;contrast&quot;:0,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-mfk0" id="footage" class="clip" data-start="0" data-duration="10" data-track-index="0" muted playsinline src="assets/footage.mp4"></video>
+      <div data-hf-id="hf-3xw0" id="scrim-top" class="scrim clip" data-start="0" data-duration="10" data-track-index="1"></div>
+      <div data-hf-id="hf-ruza" id="scrim-bot" class="scrim clip" data-start="0" data-duration="10" data-track-index="1"></div>
+
+      <div data-hf-id="hf-5g8n" id="hook" class="block clip" data-start="0" data-duration="2.9" data-track-index="2">
+        <div data-hf-id="hf-e02j" class="bubble" id="hook-in">
+          <div data-hf-id="hf-5xyi" class="txt">Harga jekpot je weh dia kasi hari ni</div>
+        </div>
+      </div>
+
+      <div data-hf-id="hf-157b" id="problem" class="block clip" data-start="2.9" data-duration="1.5" data-track-index="2">
+        <div data-hf-id="hf-eiw0" class="big" id="problem-in">Kulit kusam?<span data-hf-id="hf-fy27" class="gold">Tona tak sekata?</span></div>
+      </div>
+
+      <div data-hf-id="hf-1z03" id="solution" class="block clip" data-start="4.4" data-duration="3.6" data-track-index="2">
+        <div data-hf-id="hf-3ryz" id="sol-in">
+          <span data-hf-id="hf-gmmo" class="brand" id="sol-brand">HYDRA FRESH TINTED MOISTURISER</span>
+          <span data-hf-id="hf-but4" class="ing" id="ing1"><div data-hf-id="hf-1sgd" class="n">Aloe Vera</div><div data-hf-id="hf-rr67" class="f">Menenangkan &amp; melembapkan kulit</div></span>
+          <span data-hf-id="hf-kioz" class="ing" id="ing2"><div data-hf-id="hf-k7kv" class="n">Vitamin E</div><div data-hf-id="hf-glnq" class="f">Hidrasi mendalam &amp; antioksidan</div></span>
+          <span data-hf-id="hf-gkky" class="ing" id="ing3"><div data-hf-id="hf-ejyk" class="n">Minyak Zaitun</div><div data-hf-id="hf-vt16" class="f">Melembapkan &amp; menguatkan skin barrier</div></span>
+        </div>
+      </div>
+
+      <div data-hf-id="hf-hrp5" id="cta" class="block clip" data-start="8.0" data-duration="2.0" data-track-index="2">
+        <div data-hf-id="hf-pxo0" class="cta-title" id="cta-in">Cepat tekan <span data-hf-id="hf-r5et">beg kuning</span> sekarang!</div>
+      </div>
+
+      <audio data-hf-id="hf-nuol" id="sfx-hook" class="clip" data-start="0.15" data-duration="0.72" data-track-index="5" data-volume="0.9" src="assets/sfx/pop.mp3"></audio>
+      <audio data-hf-id="hf-9n7y" id="sfx-problem" class="clip" data-start="3.0" data-duration="0.72" data-track-index="5" data-volume="0.9" src="assets/sfx/pop.mp3"></audio>
+      <audio data-hf-id="hf-1y5s" id="sfx-sol" class="clip" data-start="4.5" data-duration="0.5" data-fade-out="0.2" data-track-index="5" data-volume="0.8" src="assets/sfx/sparkle.mp3"></audio>
+      <audio data-hf-id="hf-p2b0" id="sfx-ing1" class="clip" data-start="5.05" data-duration="0.72" data-track-index="5" data-volume="0.6" src="assets/sfx/pop.mp3"></audio>
+      <audio data-hf-id="hf-tb01" id="sfx-ing2" class="clip" data-start="5.85" data-duration="0.72" data-track-index="5" data-volume="0.6" src="assets/sfx/pop.mp3"></audio>
+      <audio data-hf-id="hf-ezoh" id="sfx-ing3" class="clip" data-start="6.65" data-duration="0.72" data-track-index="5" data-volume="0.6" src="assets/sfx/pop.mp3"></audio>
+      <audio data-hf-id="hf-lrrp" id="sfx-cta" class="clip" data-start="8.1" data-duration="1.32" data-track-index="5" data-volume="0.9" src="assets/sfx/ping.mp3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // hook (0-2.2)
+      tl.fromTo("#hook-in", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.1);
+      tl.to("#hook-in", { opacity: 0, y: -20, duration: 0.15, ease: "power2.in" }, 2.72);
+      // problem (2.9-4.4)
+      tl.fromTo("#problem-in", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 2.95);
+      tl.to("#problem-in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 4.25);
+      // solution: bahan-bahan (4.4-8.0)
+      tl.fromTo("#sol-brand", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.45);
+      tl.fromTo("#ing1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 5.0);
+      tl.fromTo("#ing2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 5.8);
+      tl.fromTo("#ing3", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 6.6);
+      tl.to("#sol-in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 7.85);
+      // cta (8.2-10)
+      tl.fromTo("#cta-in", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 8.05);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
