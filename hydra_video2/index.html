@@ -95,15 +95,16 @@ video.fill{object-fit:cover}
 
   <video id="v-hook" class="clip fill" data-start="0" data-duration="3.0" data-track-index="0" data-media-start="4.0" src="assets/vid/park.mp4" muted playsinline style="z-index:1"></video>
   <div id="s1" class="clip sc" data-start="0" data-duration="3.0" data-track-index="1" style="z-index:2">
-    <div id="s1-tag" class="pill" style="top:292px;left:300px;width:420px;font-size:30px;padding:8px 10px">MAK-MAK 40-AN</div>
-    <div id="s1-title" class="t" style="top:352px;font-size:54px;white-space:nowrap">KOMEN PELANGGAN</div>
-    <div id="s1-bar" style="position:absolute;left:340px;top:416px;width:400px;height:8px;background:var(--y);border-radius:5px"></div>
-    <div id="s1-card" style="position:absolute;left:140px;top:438px;width:740px;height:142px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.55)">
+    <div id="s1-row" style="position:absolute;left:100px;top:298px;width:820px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:nowrap">
+      <div id="s1-title" class="t" style="position:static;width:auto;white-space:nowrap;font-size:40px">KOMEN PELANGGAN</div>
+      <div id="s1-tag" class="pill" style="position:static;width:auto;white-space:nowrap;font-size:28px;padding:9px 16px;border-radius:14px">MAK-MAK 40-AN</div>
+    </div>
+    <div id="s1-card" style="position:absolute;left:140px;top:388px;width:740px;height:142px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.55)">
       <img src="assets/img/komen2.jpg" style="width:740px;display:block" />
     </div>
-    <div id="s1-h1" class="pill" style="top:660px;left:130px;width:650px;font-size:34px">“kulit toing2, nmpak<br>moist dan gebu”</div>
-    <div id="s1-h2" class="pill" style="top:762px;left:130px;width:650px;font-size:36px">“mekap xcrack”</div>
-    <div id="s1-note" class="t" style="top:590px;left:130px;width:650px;font-size:28px;font-weight:700;text-shadow:0 2px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.6);">Komen pelanggan sebenar.<br>Pengalaman individu. Hasil berbeza.</div>
+    <div id="s1-h1" class="pill" style="top:618px;left:130px;width:650px;font-size:38px">“kulit toing2, nmpak<br>moist dan gebu”</div>
+    <div id="s1-h2" class="pill" style="top:726px;left:130px;width:650px;font-size:40px">“mekap xcrack”</div>
+    <div id="s1-note" class="t" style="top:538px;left:130px;width:650px;font-size:28px;font-weight:700;text-shadow:0 2px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.6);">Komen pelanggan sebenar.<br>Pengalaman individu. Hasil berbeza.</div>
   </div>
   <video id="v-prod" class="clip fill" data-start="3.0" data-duration="4.0" data-track-index="0" data-media-start="7.0" src="assets/vid/park.mp4" muted playsinline style="z-index:1"></video>
   <div id="s2" class="clip sc" data-start="3.0" data-duration="4.0" data-track-index="1" style="z-index:2">
@@ -144,13 +145,12 @@ const tl = gsap.timeline({ paused: true });
 const O = "power3.out", B = "back.out(1.8)";
 tl.fromTo("#s1-tag",{opacity:0,scale:.7},{opacity:1,scale:1,duration:0.2,ease:B},0.02);
 tl.fromTo("#s1-title",{opacity:0,y:-40},{opacity:1,y:0,duration:0.2,ease:O},0.05);
-tl.fromTo("#s1-bar",{scaleX:0},{scaleX:1,duration:0.2,ease:O},0.15);
 tl.fromTo("#s1-card",{opacity:0,y:200,scale:.92},{opacity:1,y:0,scale:1,duration:0.25,ease:B},0.05);
 tl.fromTo("#s1-note",{opacity:0},{opacity:1,duration:0.2,ease:"none"},0.4);
 tl.fromTo("#s1-h1",{opacity:0,scale:.7},{opacity:1,scale:1,duration:0.22,ease:B},0.7);
 tl.fromTo("#s1-h2",{opacity:0,scale:.7},{opacity:1,scale:1,duration:0.22,ease:B},1.3);
 tl.fromTo("#v-hook",{scale:1.0},{scale:1.06,duration:3.0,ease:"none"},0);
-tl.to(["#s1-tag","#s1-title","#s1-bar","#s1-card","#s1-h1","#s1-h2","#s1-note"],{opacity:0,duration:.1},2.88);
+tl.to(["#s1-row","#s1-card","#s1-h1","#s1-h2","#s1-note"],{opacity:0,duration:.1},2.88);
 tl.fromTo("#s2-t1",{opacity:0,y:-60,scale:.9},{opacity:1,y:0,scale:1,duration:0.22,ease:B},3.05);
 tl.fromTo("#s2-t2",{opacity:0,y:-30},{opacity:1,y:0,duration:0.2,ease:O},3.15);
 tl.fromTo("#s2-c1",{opacity:0,x:-120},{opacity:1,x:0,duration:0.2,ease:B},3.8);
