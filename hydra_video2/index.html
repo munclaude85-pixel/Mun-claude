@@ -114,10 +114,13 @@ video.fill{object-fit:cover}
     <div id="s2-c2" class="chip" style="top:1126px;left:130px;font-size:32px;padding:10px 22px;border-radius:16px">MELEMBAPKAN</div>
     <div id="s2-c3" class="chip" style="top:1192px;left:130px;font-size:32px;padding:10px 22px;border-radius:16px">TINT SEMULA JADI</div>
   </div>
-  <video id="v-tex" class="clip fill" data-start="7.0" data-duration="4.0" data-track-index="0" data-media-start="12.0" src="assets/vid/park.mp4" muted playsinline style="z-index:1"></video>
   <div id="s3" class="clip sc" data-start="7.0" data-duration="4.0" data-track-index="1" style="z-index:2">
-    <div id="s3-m" class="pill" style="top:370px;left:130px;width:650px;font-size:54px">Ringan, muka<br>nampak glowing</div>
-    <div id="s3-n" class="t" style="top:545px;left:130px;width:650px;font-size:32px;font-weight:700;text-shadow:0 2px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.6);">Pengalaman individu. Hasil berbeza.</div>
+    <div class="pb"></div>
+    <div id="s3-t" class="t" style="top:310px;font-size:54px;left:130px;width:650px;white-space:nowrap">BAHAN UTAMA</div>
+    <div id="ig0" class="ing" style="top:440px"><div class="ic"><div style="width:42px;height:56px;background:#2f7d3a;border-radius:0 100% 0 100%;transform:rotate(15deg)"></div></div><div class="nm">ALOE VERA</div><div class="ds">Menenangkan dan menghidratkan kulit</div></div>
+    <div id="ig1" class="ing" style="top:608px"><div class="ic"><div style="font-size:46px;color:#1d1a14;line-height:1">E</div></div><div class="nm">VITAMIN E</div><div class="ds">Hidrasi mendalam dan perlindungan antioksidan</div></div>
+    <div id="ig2" class="ing" style="top:776px"><div class="ic"><div style="width:36px;height:48px;background:#6b7a1e;border-radius:50% 50% 50% 50%/62% 62% 38% 38%"></div></div><div class="nm">OLIVE OIL</div><div class="ds">Melembapkan dan menyokong skin barrier</div></div>
+    <div id="ig3" class="ing" style="top:944px"><div class="ic"><div style="display:flex;gap:4px"><span style="width:14px;height:40px;background:#c9946a;display:block"></span><span style="width:14px;height:40px;background:#a8643f;display:block"></span><span style="width:14px;height:40px;background:#7a4a2e;display:block"></span></div></div><div class="nm">IRON OXIDES</div><div class="ds">Sokongan perlindungan daripada cahaya nampak</div></div>
   </div>
   <video id="v-cta" class="clip fill" data-start="11.0" data-duration="3.0" data-track-index="0" data-media-start="17.0" src="assets/vid/park.mp4" muted playsinline style="z-index:1"></video>
   <div id="s4" class="clip sc" data-start="11.0" data-duration="3.0" data-track-index="1" style="z-index:2">
@@ -134,8 +137,11 @@ video.fill{object-fit:cover}
   <audio id="sfx-pop1" class="clip" data-start="3.8" data-duration="0.72" data-track-index="9" data-volume="0.5" src="assets/sfx/pop.mp3"></audio>
   <audio id="sfx-pop2" class="clip" data-start="4.4" data-duration="0.72" data-track-index="10" data-volume="0.5" src="assets/sfx/pop.mp3"></audio>
   <audio id="sfx-pop3" class="clip" data-start="5.0" data-duration="0.72" data-track-index="9" data-volume="0.5" src="assets/sfx/pop.mp3"></audio>
-  <audio id="sfx-p3" class="clip" data-start="7.3" data-duration="1.32" data-track-index="9" data-volume="0.4" src="assets/sfx/ping.mp3"></audio>
-  <audio id="sfx-rs" class="clip" data-start="9.3" data-duration="1.6" data-track-index="9" data-volume="0.35" src="assets/sfx/riser-short.mp3"></audio>
+  <audio id="sfx-ig0" class="clip" data-start="7.4" data-duration="0.72" data-track-index="9" data-volume="0.45" src="assets/sfx/pop.mp3"></audio>
+  <audio id="sfx-ig1" class="clip" data-start="8.0" data-duration="1.0" data-track-index="10" data-volume="0.45" src="assets/sfx/ping.mp3"></audio>
+  <audio id="sfx-ig2" class="clip" data-start="8.6" data-duration="0.72" data-track-index="9" data-volume="0.45" src="assets/sfx/pop.mp3"></audio>
+  <audio id="sfx-ig3" class="clip" data-start="9.2" data-duration="1.0" data-track-index="10" data-volume="0.45" src="assets/sfx/ping.mp3"></audio>
+  <audio id="sfx-rs" class="clip" data-start="9.3" data-duration="1.6" data-track-index="11" data-volume="0.35" src="assets/sfx/riser-short.mp3"></audio>
   <audio id="sfx-b2" class="clip" data-start="11.0" data-duration="2.5" data-track-index="9" data-volume="0.5" src="assets/sfx/impact-bass-2.mp3"></audio>
   <audio id="sfx-pop6" class="clip" data-start="11.45" data-duration="0.72" data-track-index="10" data-volume="0.5" src="assets/sfx/pop.mp3"></audio>
   <audio id="sfx-nt" class="clip" data-start="12.2" data-duration="1.3" data-track-index="10" data-volume="0.35" src="assets/sfx/notification.mp3"></audio>
@@ -158,10 +164,12 @@ tl.fromTo("#s2-c2",{opacity:0,x:-120},{opacity:1,x:0,duration:0.2,ease:B},4.4);
 tl.fromTo("#s2-c3",{opacity:0,x:-120},{opacity:1,x:0,duration:0.2,ease:B},5.0);
 tl.to(["#s2-t1","#s2-t2","#s2-c1","#s2-c2","#s2-c3"],{opacity:0,duration:.1},6.88);
 tl.fromTo("#v-prod",{scale:1.05},{scale:1.0,duration:4.0,ease:"none"},3.0);
-tl.fromTo("#s3-m",{opacity:0,scale:.7},{opacity:1,scale:1,duration:0.25,ease:B},7.3);
-tl.fromTo("#s3-n",{opacity:0},{opacity:1,duration:0.2,ease:"none"},7.8);
-tl.to(["#s3-m","#s3-n"],{opacity:0,duration:.1},10.88);
-tl.fromTo("#v-tex",{scale:1.0},{scale:1.05,duration:4.0,ease:"none"},7.0);
+tl.fromTo("#s3-t",{opacity:0,y:-30},{opacity:1,y:0,duration:0.2,ease:O},7.05);
+tl.fromTo("#ig0",{opacity:0,x:-160},{opacity:1,x:0,duration:0.28,ease:B},7.4);
+tl.fromTo("#ig1",{opacity:0,x:-160},{opacity:1,x:0,duration:0.28,ease:B},8.0);
+tl.fromTo("#ig2",{opacity:0,x:-160},{opacity:1,x:0,duration:0.28,ease:B},8.6);
+tl.fromTo("#ig3",{opacity:0,x:-160},{opacity:1,x:0,duration:0.28,ease:B},9.2);
+tl.to(["#s3-t","#ig0","#ig1","#ig2","#ig3"],{opacity:0,duration:.1},10.88);
 tl.fromTo("#s4-t0",{opacity:0,y:-40},{opacity:1,y:0,duration:0.2,ease:O},11.05);
 tl.fromTo("#s4-a",{opacity:0,scale:.7},{opacity:1,scale:1,duration:0.2,ease:B},11.15);
 tl.fromTo("#s4-b",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.25,ease:B},11.45);
