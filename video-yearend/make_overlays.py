@@ -25,13 +25,13 @@ i=new(); text(i,'YEAR END SALE',240,44,GOLD,'ExtraBold',3); text(i,'STOP SCROLL!
 # S2
 i=new(); pill(i,'',250,48,RED,WH,border=GOLD,lines=['ADVANCE NIGHT SPA'])
 text(i,'Langkah terakhir rutin malam',350,56,WH,'Black',4)
-pill(i,'',1190,48,(0,0,0,150),WH,weight='Bold',lines=['Niacinamide · Sodium Hyaluronate','Tripeptide-56'],pad=(34,24)); i.save('build/o2.png')
+i.save('build/o2.png')
 # S3 text (over promo)
 i=new(); text(i,'YEAR END SALE',230,46,GOLD,'ExtraBold',3); text(i,'BELI 2',330,120,GOLD,'Black',6); text(i,'PERCUMA 1',440,76,WH,'Black',5)
 pill(i,'',1400,50,RED,WH,border=GOLD,lines=['Sementara stok masih ada']); i.save('build/o3.png')
 # S4
 i=new(); text(i,'YEAR END SALE',240,44,GOLD,'ExtraBold',3); text(i,'BELI 2 PERCUMA 1',320,62,WH,'Black',4)
-pill(i,'',1195,74,YEL,DK,lines=['MASUK LIVE','SEKARANG'],pad=(60,34)); pill(i,'',1375,40,(0,0,0,170),WH,weight='Bold',lines=['atau cuba tengok bakul kuning'],pad=(34,20)); i.save('build/o4.png')
+pill(i,'',1230,50,YEL,DK,lines=['MASUK LIVE SEKARANG'],pad=(44,26)); pill(i,'',1330,34,(0,0,0,170),WH,weight='Bold',lines=['atau cuba tengok bakul kuning'],pad=(30,18)); i.save('build/o4.png')
 # S3 background: gradient + promo crop (no logo)
 bg=Image.new('RGB',(W,H)); d=ImageDraw.Draw(bg)
 for y in range(H):

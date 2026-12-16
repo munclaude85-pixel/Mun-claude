@@ -9,9 +9,11 @@ ffmpeg -v error -y -ss $1 -t $2 -i $V -loop 1 -t $7 -i $3 -loop 1 -t $7 -i $4 -f
 }
 seg 1.2 1.25 o1.png m1.png s1.mp4 0 1.25
 seg 4.0 2.0 o2.png m2.png s2.mp4 0 2.0
-seg 16.8 0.45 o4.png m4.png s4.mp4 2.55 3.0
 ffmpeg -v error -y -loop 1 -t 5.2 -i bg3.png -loop 1 -t 5.2 -i o3.png -filter_complex \
 "[0]fps=30,scale=w='1080*(1+0.05*t/5.2)':h='1920*(1+0.05*t/5.2)':eval=frame,crop=1080:1920,format=yuv420p[v];[1]format=rgba,fade=in:st=0.1:d=0.25:alpha=1[o];[v][o]overlay=0:0,format=yuv420p[out]" \
 -map "[out]" -an -r 30 -c:v libx264 -crf 14 -preset slow s3.mp4
+ffmpeg -v error -y -loop 1 -t 3.0 -i end.png -loop 1 -t 3.0 -i o4.png -filter_complex \
+"[0]fps=30,scale=w='1080*(1+0.04*t/3)':h='1920*(1+0.04*t/3)':eval=frame:flags=lanczos,crop=1080:1920,format=yuv420p[v];[1]format=rgba,fade=in:st=0.15:d=0.25:alpha=1[o];[v][o]overlay=0:0,format=yuv420p[out]" \
+-map "[out]" -an -r 30 -c:v libx264 -crf 14 -preset slow s4.mp4
 printf "file s1.mp4\nfile s2.mp4\nfile s3.mp4\nfile s4.mp4\n" > list.txt
 ffmpeg -v error -y -f concat -i list.txt -c copy video_silent.mp4
