@@ -13,16 +13,23 @@ canvas.paste(top,(0,0)); canvas.paste(big.crop((0,0,W,H-SH)),(0,SH))
 g=Image.new('L',(W,H),0); d=ImageDraw.Draw(g)
 for y in range(0,800): d.line((0,y,W,y),fill=int(120*(1-y/800)))
 canvas=Image.composite(Image.new('RGB',(W,H),(0,0,0)),canvas,g)
-FD='fonts/Poppins-%s.ttf'
-GOLD=(246,194,100); PILL=(255,200,40); BROWN=(52,26,0); WH=(255,255,255); CX=540
+GOLD=(233,184,104); BROWN=(42,21,0); WH=(255,255,255); CX=540
+def mont(size,w):
+    f=ImageFont.truetype('fonts/Montserrat-VF.ttf',size); f.set_variation_by_axes([w]); return f
 d=ImageDraw.Draw(canvas,'RGBA')
-f=ImageFont.truetype(FD%'SemiBold',40); t='YEAR END SALE'
-w=d.textlength(t,font=f)+96; h=84; y=240
-d.rounded_rectangle((CX-w/2,y-h/2,CX+w/2,y+h/2),radius=h/2,fill=PILL+(255,))
-d.text((CX,y-2),t,font=f,fill=BROWN,anchor='mm')
-f2=ImageFont.truetype(FD%'ExtraBold',128)
+t='YEAR END SALE'; f=mont(40,800)
+w=int(d.textlength(t,font=f)+110); h=88; y=240
+grad=Image.new('RGB',(w,h))
+gd=ImageDraw.Draw(grad)
+c0=(247,208,136); c1=(214,148,58)
+for x in range(w):
+    k=x/(w-1); gd.line((x,0,x,h),fill=tuple(int(c0[i]+(c1[i]-c0[i])*k) for i in range(3)))
+mk=Image.new('L',(w,h),0); ImageDraw.Draw(mk).rounded_rectangle((0,0,w-1,h-1),radius=h//2,fill=255)
+canvas.paste(grad,(CX-w//2,y-h//2),mk)
+d.text((CX,y-1),t,font=f,fill=BROWN,anchor='mm')
+f2=mont(124,900)
 def sh(txt,yy,col):
-    d.text((CX+0,yy+6),txt,font=f2,fill=(0,0,0,110),anchor='mm')
+    d.text((CX,yy+6),txt,font=f2,fill=(0,0,0,110),anchor='mm')
     d.text((CX,yy),txt,font=f2,fill=col,anchor='mm')
 sh("Beli 2",375,WH); sh("Percuma 1",510,GOLD)
-canvas.save('cover_yearend_advance_night_spa_v5.png')
+canvas.save('cover_yearend_advance_night_spa_v6.png')
