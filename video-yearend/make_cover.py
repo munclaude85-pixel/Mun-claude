@@ -5,7 +5,7 @@ bl=raw.filter(ImageFilter.GaussianBlur(20))
 m=Image.new('L',raw.size,0); ImageDraw.Draw(m).rectangle((-80,918,330,1400),fill=255)
 raw=Image.composite(bl,raw,m.filter(ImageFilter.GaussianBlur(14)))
 big=raw.resize((W,H),Image.LANCZOS)
-SH=200
+SH=250
 canvas=Image.new('RGB',(W,H))
 top=ImageOps.flip(big.crop((0,0,W,SH))).filter(ImageFilter.GaussianBlur(8))
 canvas.paste(top,(0,0)); canvas.paste(big.crop((0,0,W,H-SH)),(0,SH))
@@ -17,12 +17,12 @@ FD='fonts/Poppins-%s.ttf'
 GOLD=(248,190,72); WH=(255,255,255); CX=540
 d=ImageDraw.Draw(canvas,'RGBA')
 f=ImageFont.truetype(FD%'SemiBold',40); t='YEAR END SALE'
-w=d.textlength(t,font=f)+96; h=84; y=250
+w=d.textlength(t,font=f)+96; h=84; y=240
 d.rounded_rectangle((CX-w/2,y-h/2,CX+w/2,y+h/2),radius=h/2,fill=(20,20,20,235))
 d.text((CX,y-2),t,font=f,fill=GOLD,anchor='mm')
 f2=ImageFont.truetype(FD%'ExtraBold',128)
 def sh(txt,yy,col):
     d.text((CX+0,yy+6),txt,font=f2,fill=(0,0,0,110),anchor='mm')
     d.text((CX,yy),txt,font=f2,fill=col,anchor='mm')
-sh('Beli 2',385,WH); sh('Percuma 1',525,GOLD)
-canvas.save('cover_yearend_advance_night_spa.png')
+sh("Beli 2",375,WH); sh("Percuma 1",510,GOLD)
+canvas.save('cover_yearend_advance_night_spa_v3.png')
