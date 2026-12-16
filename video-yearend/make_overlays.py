@@ -21,17 +21,17 @@ def pill(img,t,y,size,bg,fg,pad=(46,26),border=None,weight='Black',maxw=860,line
         d.text((CX,y0+pad[1]-size*0.02+lh*i+lh/2-size*0.1),l,font=f,fill=fg,anchor='mm')
 RED=(140,29,58,245);GOLD=(240,200,110,255);WH=(255,255,255,255);YEL=(255,210,60,255);DK=(58,21,0,255)
 # S1
-i=new(); text(i,'YEAR END SALE',230,58,GOLD,'ExtraBold',4); text(i,'STOP SCROLL!',350,128,WH); pill(i,'',1180,70,RED,WH,border=GOLD,lines=['BELI 2 PERCUMA 1']); i.save('build/o1.png')
+i=new(); text(i,'YEAR END SALE',240,44,GOLD,'ExtraBold',3); text(i,'STOP SCROLL!',325,84,WH,'Black',5); pill(i,'',1180,70,RED,WH,border=GOLD,lines=['BELI 2 PERCUMA 1']); i.save('build/o1.png')
 # S2
-i=new(); pill(i,'',250,62,RED,WH,border=GOLD,lines=['ADVANCE NIGHT SPA'])
-text(i,'Langkah terakhir',380,92,WH); text(i,'rutin malam',490,92,WH)
+i=new(); pill(i,'',250,48,RED,WH,border=GOLD,lines=['ADVANCE NIGHT SPA'])
+text(i,'Langkah terakhir rutin malam',350,56,WH,'Black',4)
 pill(i,'',1190,48,(0,0,0,150),WH,weight='Bold',lines=['Niacinamide · Sodium Hyaluronate','Tripeptide-56'],pad=(34,24)); i.save('build/o2.png')
 # S3 text (over promo)
-i=new(); text(i,'YEAR END SALE',200,64,GOLD,'ExtraBold',4); text(i,'BELI 2',330,200,GOLD,'Black',8); text(i,'PERCUMA 1',500,110,WH)
-pill(i,'',1400,50,RED,WH,border=GOLD,lines=['Sehingga stok habis']); i.save('build/o3.png')
+i=new(); text(i,'YEAR END SALE',230,46,GOLD,'ExtraBold',3); text(i,'BELI 2',330,120,GOLD,'Black',6); text(i,'PERCUMA 1',440,76,WH,'Black',5)
+pill(i,'',1400,50,RED,WH,border=GOLD,lines=['Sementara stok masih ada']); i.save('build/o3.png')
 # S4
-i=new(); text(i,'YEAR END SALE',230,58,GOLD,'ExtraBold',4); text(i,'BELI 2 PERCUMA 1',340,84,WH)
-pill(i,'',1290,64,YEL,DK,lines=['CUBA TENGOK','BAKUL KUNING','SEKARANG'],pad=(50,34)); i.save('build/o4.png')
+i=new(); text(i,'YEAR END SALE',240,44,GOLD,'ExtraBold',3); text(i,'BELI 2 PERCUMA 1',320,62,WH,'Black',4)
+pill(i,'',1195,74,YEL,DK,lines=['MASUK LIVE','SEKARANG'],pad=(60,34)); pill(i,'',1375,40,(0,0,0,170),WH,weight='Bold',lines=['atau cuba tengok bakul kuning'],pad=(34,20)); i.save('build/o4.png')
 # S3 background: gradient + promo crop (no logo)
 bg=Image.new('RGB',(W,H)); d=ImageDraw.Draw(bg)
 for y in range(H):
