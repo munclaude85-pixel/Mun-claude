@@ -14,7 +14,7 @@ g=Image.new('L',(W,H),0); d=ImageDraw.Draw(g)
 for y in range(0,800): d.line((0,y,W,y),fill=int(120*(1-y/800)))
 canvas=Image.composite(Image.new('RGB',(W,H),(0,0,0)),canvas,g)
 FD='fonts/Poppins-%s.ttf'
-GOLD=(246,194,100); PILL=(252,214,148); BROWN=(52,26,0); WH=(255,255,255); CX=540
+GOLD=(246,194,100); PILL=(255,200,40); BROWN=(52,26,0); WH=(255,255,255); CX=540
 d=ImageDraw.Draw(canvas,'RGBA')
 f=ImageFont.truetype(FD%'SemiBold',40); t='YEAR END SALE'
 w=d.textlength(t,font=f)+96; h=84; y=240
@@ -25,4 +25,4 @@ def sh(txt,yy,col):
     d.text((CX+0,yy+6),txt,font=f2,fill=(0,0,0,110),anchor='mm')
     d.text((CX,yy),txt,font=f2,fill=col,anchor='mm')
 sh("Beli 2",375,WH); sh("Percuma 1",510,GOLD)
-canvas.save('cover_yearend_advance_night_spa_v4.png')
+canvas.save('cover_yearend_advance_night_spa_v5.png')
