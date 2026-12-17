@@ -44,7 +44,7 @@ canvas.save('cover_hydra.png')
 
 # product cards on left
 P='/tmp/claude-0/s/840942911590/scratchpad/dl/'
-items=[('img_c',(60,540,460,940),'Hydra 1'),('img_b',(60,540,460,940),'Night Spa 1'),('img_a',(230,370,590,730),'Serum 1')]
+items=[]
 cv=Image.open('cover_hydra.png').convert('RGB'); d=ImageDraw.Draw(cv,'RGBA')
 S=220; X=70; Y0=640; GAP=26
 fl=mont(30,800)
@@ -56,4 +56,4 @@ for i,(k,b,lab) in enumerate(items):
     cv.paste(im,(X,y),mk)
     d.rounded_rectangle((X,y+S-50,X+S,y+S),radius=28,fill=(42,21,0,225)); d.rectangle((X,y+S-50,X+S,y+S-30),fill=(42,21,0,225))
     d.text((X+S//2,y+S-24),lab,font=fl,fill=(255,255,255),anchor='mm')
-cv.save('cover_hydra_muka_produk2.png'); cv.save('cover_hydra_muka_produk2.jpg',quality=95)
+cv.save('cover_hydra_muka3.png'); cv.save('cover_hydra_muka3.jpg',quality=95)
