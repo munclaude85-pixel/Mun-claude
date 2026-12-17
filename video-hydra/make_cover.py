@@ -33,3 +33,19 @@ def sh(txt,yy,col):
     d.text((CX,yy),txt,font=f2,fill=col,anchor='mm')
 sh("Beli 2",375,WH); sh("Percuma 1",510,GOLD)
 canvas.save('cover_hydra.png')
+
+# product cards on left
+P='/tmp/claude-0/s/840942911590/scratchpad/dl/'
+items=[('img_c',(60,540,460,940),'Hydra 1'),('img_b',(60,540,460,940),'Night Spa 1'),('img_a',(230,370,590,730),'Serum 1')]
+cv=Image.open('cover_hydra.png').convert('RGB'); d=ImageDraw.Draw(cv,'RGBA')
+S=220; X=70; Y0=640; GAP=26
+fl=mont(30,800)
+for i,(k,b,lab) in enumerate(items):
+    y=Y0+i*(S+GAP)
+    im=Image.open(P+k+'.jpg').convert('RGB').crop(b).resize((S,S),Image.LANCZOS)
+    mk=Image.new('L',(S,S),0); ImageDraw.Draw(mk).rounded_rectangle((0,0,S-1,S-1),radius=28,fill=255)
+    d.rounded_rectangle((X-5,y-5,X+S+5,y+S+5),radius=32,fill=GOLD+(255,))
+    cv.paste(im,(X,y),mk)
+    d.rounded_rectangle((X,y+S-50,X+S,y+S),radius=28,fill=(42,21,0,225)); d.rectangle((X,y+S-50,X+S,y+S-30),fill=(42,21,0,225))
+    d.text((X+S//2,y+S-24),lab,font=fl,fill=(255,255,255),anchor='mm')
+cv.save('cover_hydra_muka_produk.png'); cv.save('cover_hydra_muka_produk.jpg',quality=95)
