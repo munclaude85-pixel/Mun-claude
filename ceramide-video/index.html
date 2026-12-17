@@ -30,7 +30,7 @@
       .chip b { display: block; color: var(--gold); font-weight: 800; font-size: 32px; }
       .chip i { flex: none; width: 70px; height: 70px; border-radius: 50%; background: var(--gold); color: #241706; font-style: normal; font-weight: 800; font-size: 42px; display: flex; align-items: center; justify-content: center; }
       .cta { position: absolute; left: 120px; width: 660px; padding: 30px 40px; border-radius: 80px; background: var(--cta); color: #241706; text-align: center; font-weight: 800; font-size: 34px; line-height: 1.2; box-shadow: 0 12px 44px rgba(0,0,0,.5); }
-      .card { position: absolute; left: 120px; top: 390px; width: 768px; height: 674px; border-radius: 36px; border: 5px solid var(--gold); background: url(assets/img/pack-lowirritation.jpg) center/cover; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+      .card { position: absolute; left: 120px; top: 390px; width: 768px; height: 674px; border-radius: 36px; border: 5px solid var(--gold); background: linear-gradient(160deg,#fff3c7 0%,#ffeeb0 55%,#fff8dc 100%); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
       .note { position: absolute; left: 120px; width: 768px; font-size: 24px; color: #d9c9a6; font-weight: 500; }
       #gfx { position: absolute; left: 120px; top: 700px; }
     </style>
@@ -118,7 +118,13 @@
       <!-- BABAK 4b: BODY, GEL CLEANSER + ZINC PCA + BETAINE -->
       <div id="g4b" class="clip grp" data-start="14.2" data-duration="2.8" data-track-index="2">
         <div id="g4b-pill" class="pill">GEL PEMBERSIH RENDAH IRITASI</div>
-        <div id="g4b-card" class="card"></div>
+        <div id="g4b-card" class="card">
+          <img src="assets/img/bottle.png" style="position:absolute;right:0;top:0;height:100%;width:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%)">
+          <div style="position:absolute;left:40px;top:44px;width:440px;font-weight:800;font-size:32px;line-height:1.25;color:#1a1204">KULIT BERSIH<br>BERMULA DENGAN<br>LAPISAN PELINDUNG<br>YANG KUKUH.</div>
+          <div style="position:absolute;left:40px;top:262px;width:450px;font-weight:500;font-size:21px;line-height:1.5;color:#2b1d0f">&bull; Gel pembersih rendah iritasi<br>&bull; Bersih mendalam tanpa mengeringkan<br>&bull; Kekalkan hidrasi kulit</div>
+          <div style="position:absolute;left:40px;top:432px;width:330px;padding:16px 22px;border-radius:12px;background:#fbe3a0;box-shadow:0 4px 14px rgba(0,0,0,.18);color:#7a5a1a"><div style="font-weight:800;font-style:italic;font-size:19px;color:#a07a24;border-bottom:2px solid #d9b45a;padding-bottom:8px;margin-bottom:8px">DIPERKAYA CERAMIDE</div><div style="font-size:17px;line-height:1.35;font-weight:500">Bantu sokong lapisan pelindung kulit &amp; kekalkan kelembapan</div></div>
+          <img src="assets/img/badges.png" style="position:absolute;left:30px;bottom:14px;height:86px;mix-blend-mode:multiply">
+        </div>
         <div id="g4b-p1" class="p" style="top:1100px;font-size:28px;width:660px"><b style="color:#f2b33d">Zinc PCA</b> bantu kawal minyak</div>
         <div id="g4b-p2" class="p" style="top:1160px;font-size:28px;width:660px"><b style="color:#f2b33d">Betaine</b> bantu kulit kekal lembap</div>
       </div>
