@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --brown: #2b1d0f;
+        --deep: #17110b;
+        --gold: #f2b33d;
+        --cta: #f6c23e;
+        --ink: #ffffff;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+      #root { position: absolute; inset: 0; font-family: "Poppins", sans-serif; color: var(--ink); overflow: hidden; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      video.full { object-fit: cover; }
+      #v5 { -webkit-mask-image: linear-gradient(180deg,#000 0%,#000 78%,transparent 96%); mask-image: linear-gradient(180deg,#000 0%,#000 78%,transparent 96%); }
+      .bgdeep { background: radial-gradient(circle at 50% 38%, #4a3217 0%, #2b1d0f 45%, #17110b 100%); }
+      .scrim { background: linear-gradient(180deg, rgba(20,12,4,.82) 0%, rgba(20,12,4,.55) 24%, rgba(20,12,4,0) 46%, rgba(20,12,4,0) 62%, rgba(20,12,4,.72) 100%); }
+      .grp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .pill { position: absolute; left: 120px; top: 300px; padding: 14px 32px; border-radius: 60px; background: var(--brown); border: 3px solid var(--gold); color: var(--gold); font-weight: 800; font-size: 30px; letter-spacing: 2px; white-space: nowrap; }
+      .h { position: absolute; left: 120px; width: 768px; font-weight: 800; line-height: 1.1; color: #fff; text-shadow: 0 6px 28px rgba(0,0,0,.65); }
+      .h .ln { display: block; white-space: nowrap; }
+      .h b { color: var(--gold); font-weight: 800; background: rgba(43,29,15,.88); padding: 0 18px; margin-left: -18px; border-radius: 18px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+      .p { position: absolute; left: 120px; width: 768px; font-weight: 500; font-size: 42px; line-height: 1.3; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,.8); }
+      .chip { position: absolute; left: 120px; width: 660px; display: flex; align-items: center; gap: 28px; padding: 22px 26px; border-radius: 30px; background: rgba(43,29,15,.93); border: 3px solid var(--gold); font-size: 30px; line-height: 1.25; font-weight: 500; }
+      .chip b { display: block; color: var(--gold); font-weight: 800; font-size: 40px; }
+      .chip i { flex: none; width: 70px; height: 70px; border-radius: 50%; background: var(--gold); color: #241706; font-style: normal; font-weight: 800; font-size: 42px; display: flex; align-items: center; justify-content: center; }
+      .cta { position: absolute; left: 120px; width: 660px; padding: 30px 40px; border-radius: 80px; background: var(--cta); color: #241706; text-align: center; font-weight: 800; font-size: 42px; line-height: 1.2; box-shadow: 0 12px 44px rgba(0,0,0,.5); }
+      .card { position: absolute; left: 120px; top: 390px; width: 768px; height: 674px; border-radius: 36px; border: 5px solid var(--gold); background: url(assets/img/pack-lowirritation.jpg) center/cover; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+      .note { position: absolute; left: 120px; width: 768px; font-size: 28px; color: #d9c9a6; font-weight: 500; }
+      #gfx { position: absolute; left: 120px; top: 700px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+
+      <!-- Footage (satu fail mentah, setiap babak guna bahagian berbeza, audio asal dimute) -->
+      <video id="v1" class="clip full" src="assets/raw/footage.mp4" muted playsinline data-start="0" data-duration="2.5" data-media-start="13" data-playback-rate="0.8" data-track-index="0"></video>
+      <video id="v2" class="clip full" src="assets/raw/footage.mp4" muted playsinline data-start="2.5" data-duration="3.5" data-media-start="0" data-playback-rate="0.857" data-track-index="0"></video>
+      <video id="v3" class="clip full" src="assets/raw/footage.mp4" muted playsinline data-start="6" data-duration="5" data-media-start="4" data-playback-rate="0.8" data-track-index="0"></video>
+      <div id="bg5" class="clip full bgdeep" data-start="17" data-duration="5" data-track-index="0"></div>
+      <video id="v5" class="clip full" src="assets/raw/footage.mp4" muted playsinline data-start="17" data-duration="5" data-media-start="9.4" data-playback-rate="0.7" data-track-index="0"></video>
+
+      <!-- Latar gelap untuk babak grafik -->
+      <div id="bg4" class="clip full bgdeep" data-start="11" data-duration="6" data-track-index="0"></div>
+
+      <!-- Skrim untuk teks pada footage -->
+      <div id="sc1" class="clip full scrim" data-start="0" data-duration="2.5" data-track-index="1"></div>
+      <div id="sc2" class="clip full scrim" data-start="2.5" data-duration="3.5" data-track-index="1"></div>
+      <div id="sc3" class="clip full scrim" data-start="6" data-duration="5" data-track-index="1"></div>
+      <div id="sc5" class="clip full scrim" data-start="17" data-duration="5" data-track-index="1"></div>
+
+      <!-- BABAK 1: HOOK HARGA -->
+      <div id="g1" class="clip grp" data-start="0" data-duration="2.5" data-track-index="2">
+        <div id="g1-pill" class="pill">HARGA HARI INI</div>
+        <div id="g1-h" class="h" style="top:390px;font-size:92px">
+          <span class="ln" id="g1-l1">Seriuslah,</span>
+          <span class="ln" id="g1-l2">tiba-tiba</span>
+          <span class="ln" id="g1-l3">hari ini</span>
+          <span class="ln" id="g1-l4"><b>harga murah!</b></span>
+        </div>
+      </div>
+
+      <!-- BABAK 2: MASALAH -->
+      <div id="g2" class="clip grp" data-start="2.5" data-duration="3.5" data-track-index="2">
+        <div id="g2-pill" class="pill" style="font-size:28px;letter-spacing:1px">KULIT KERING LEPAS CUCI MUKA?</div>
+        <div id="g2-h" class="h" style="top:390px;font-size:84px">
+          <span class="ln" id="g2-l1">Lepas cuci muka,</span>
+          <span class="ln" id="g2-l2">kulit rasa</span>
+          <span class="ln" id="g2-l3"><b>kering?</b></span>
+        </div>
+        <div id="g2-p" class="p" style="top:1100px;width:660px;background:rgba(43,29,15,.9);padding:18px 28px;border-radius:24px;font-size:36px;width:660px">Mulakan dengan cleanser yang lembut.</div>
+      </div>
+
+      <!-- BABAK 3: BODY, PRODUK + 3 BAHAN -->
+      <div id="g3" class="clip grp" data-start="6" data-duration="5" data-track-index="2">
+        <div id="g3-pill" class="pill">3 BAHAN UTAMA</div>
+        <div id="g3-h" class="h" style="top:380px;font-size:56px;line-height:1.2">Ceramide Hybrid<br><b>Gentle Cleanser</b></div>
+        <div id="g3-c1" class="chip" style="top:640px"><i>1</i><div><b>5X Ceramide</b>bantu kunci kelembapan</div></div>
+        <div id="g3-c2" class="chip" style="top:830px"><i>2</i><div><b>Zinc PCA</b>bantu kawal minyak</div></div>
+        <div id="g3-c3" class="chip" style="top:1020px"><i>3</i><div><b>Betaine</b>bantu kulit kekal lembap</div></div>
+      </div>
+
+      <!-- BABAK 4a: BODY, KENAPA CERAMIDE (grafik) -->
+      <div id="g4" class="clip grp" data-start="11" data-duration="3.2" data-track-index="2">
+        <div id="g4-pill" class="pill">KENAPA CERAMIDE?</div>
+        <div id="g4-h" class="h" style="top:390px;font-size:68px">
+          <span class="ln" id="g4-l1">Ceramide bantu</span>
+          <span class="ln" id="g4-l2"><b>kunci kelembapan</b></span>
+        </div>
+        <svg id="gfx" width="768" height="440" viewBox="0 0 768 440">
+          <rect x="0" y="0" width="768" height="440" rx="30" fill="rgba(43,29,15,.9)" stroke="#f2b33d" stroke-width="3"/>
+          <text x="36" y="64" fill="#f2b33d" font-family="Poppins" font-weight="800" font-size="30" letter-spacing="3">SKIN BARRIER</text>
+          <g id="g4-cells" fill="#c98a2b">
+            <rect class="cell" x="36" y="240" width="150" height="46" rx="12"/>
+            <rect class="cell" x="198" y="240" width="150" height="46" rx="12"/>
+            <rect class="cell" x="360" y="240" width="150" height="46" rx="12"/>
+            <rect class="cell" x="522" y="240" width="210" height="46" rx="12"/>
+          </g>
+          <g fill="#f2b33d">
+            <rect id="g4-seal" x="36" y="290" width="696" height="14" rx="7"/>
+          </g>
+          <g id="g4-drops" fill="#8cd3ff">
+            <path class="drop" d="M110 120 q18 -38 36 0 a18 18 0 1 1 -36 0z"/>
+            <path class="drop" d="M360 120 q18 -38 36 0 a18 18 0 1 1 -36 0z"/>
+            <path class="drop" d="M600 120 q18 -38 36 0 a18 18 0 1 1 -36 0z"/>
+          </g>
+          <text x="36" y="372" fill="#ffffff" font-family="Poppins" font-weight="600" font-size="30">Lapisan lemak yang membantu</text>
+          <text x="36" y="412" fill="#ffffff" font-family="Poppins" font-weight="600" font-size="30">kunci air dalam kulit.</text>
+        </svg>
+        <div id="g4-note" class="note" style="top:1170px">Ilustrasi ringkas, bukan hasil individu.</div>
+      </div>
+
+      <!-- BABAK 4b: BODY, GEL CLEANSER + ZINC PCA + BETAINE -->
+      <div id="g4b" class="clip grp" data-start="14.2" data-duration="2.8" data-track-index="2">
+        <div id="g4b-pill" class="pill">LOW-IRRITATION GEL CLEANSER</div>
+        <div id="g4b-card" class="card"></div>
+        <div id="g4b-p1" class="p" style="top:1100px;font-size:34px;width:660px"><b style="color:#f2b33d">Zinc PCA</b> bantu kawal minyak</div>
+        <div id="g4b-p2" class="p" style="top:1160px;font-size:34px;width:660px"><b style="color:#f2b33d">Betaine</b> bantu kulit kekal lembap</div>
+      </div>
+
+      <!-- BABAK 5: CTA -->
+      <div id="g5" class="clip grp" data-start="17" data-duration="5" data-track-index="2">
+        <div id="g5-pill" class="pill">HARGA HARI INI</div>
+        <div id="g5-h" class="h" style="top:390px;font-size:80px">
+          <span class="ln" id="g5-l1">Harga hari ini</span>
+          <span class="ln" id="g5-l2"><b>memang murah!</b></span>
+        </div>
+        <div id="g5-name" class="p" style="top:560px;width:auto;font-weight:700;color:#f2b33d;font-size:34px;background:rgba(43,29,15,.9);padding:12px 26px;border-radius:20px">Ceramide Hybrid Gentle Cleanser</div>
+        <div id="g5-cta" class="cta" style="top:1110px;padding:22px 30px">Cuba tengok bakul<br>kuning sekarang</div>
+      </div>
+
+      <!-- SFX (fail bundel, satu lorong) -->
+      <audio id="a-whoosh1" src="assets/sfx/whoosh-short.mp3" data-start="0" data-duration="0.6" data-volume="0.7" data-track-index="5"></audio>
+      <audio id="a-impact1" src="assets/sfx/impact-bass-1.mp3" data-start="0.1" data-duration="1.4" data-volume="0.55" data-track-index="6"></audio>
+      <audio id="a-pop1" src="assets/sfx/pop.mp3" data-start="0.75" data-duration="0.72" data-volume="0.8" data-track-index="5"></audio>
+      <audio id="a-whoosh2" src="assets/sfx/whoosh-short.mp3" data-start="2.45" data-duration="0.6" data-volume="0.7" data-track-index="5"></audio>
+      <audio id="a-click2" src="assets/sfx/click-soft.mp3" data-start="3.05" data-duration="0.37" data-volume="0.8" data-track-index="5"></audio>
+      <audio id="a-whoosh3" src="assets/sfx/whoosh-short.mp3" data-start="5.95" data-duration="0.6" data-volume="0.7" data-track-index="5"></audio>
+      <audio id="a-pop3a" src="assets/sfx/pop.mp3" data-start="7.0" data-duration="0.72" data-volume="0.8" data-track-index="5"></audio>
+      <audio id="a-ping3b" src="assets/sfx/ping.mp3" data-start="8.2" data-duration="1.32" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="a-pop3c" src="assets/sfx/pop.mp3" data-start="9.4" data-duration="0.72" data-volume="0.8" data-track-index="5"></audio>
+      <audio id="a-whoosh4" src="assets/sfx/whoosh-short.mp3" data-start="10.95" data-duration="0.6" data-volume="0.7" data-track-index="5"></audio>
+      <audio id="a-sparkle4" src="assets/sfx/sparkle.mp3" data-start="12.6" data-duration="1.8" data-volume="0.6" data-track-index="6"></audio>
+      <audio id="a-whoosh4b" src="assets/sfx/whoosh-short.mp3" data-start="14.15" data-duration="0.6" data-volume="0.7" data-track-index="5"></audio>
+      <audio id="a-click4b" src="assets/sfx/click-soft.mp3" data-start="14.9" data-duration="0.37" data-volume="0.8" data-track-index="5"></audio>
+      <audio id="a-whoosh5" src="assets/sfx/whoosh-short.mp3" data-start="16.95" data-duration="0.6" data-volume="0.7" data-track-index="5"></audio>
+      <audio id="a-impact5" src="assets/sfx/impact-bass-1.mp3" data-start="17.1" data-duration="1.4" data-volume="0.55" data-track-index="6"></audio>
+      <audio id="a-notif5" src="assets/sfx/notification.mp3" data-start="19.4" data-duration="1.5" data-volume="0.55" data-track-index="5"></audio>
+      <audio id="a-sparkle5" src="assets/sfx/sparkle.mp3" data-start="20.4" data-duration="1.6" data-volume="0.5" data-track-index="6"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const IN = (sel, t, o = {}) =>
+        tl.fromTo(sel, { opacity: 0, y: o.y ?? 40, scale: o.s ?? 1 }, { opacity: 1, y: 0, scale: 1, duration: o.d ?? 0.4, ease: o.e ?? "power3.out" }, t);
+
+      // slow push-in on footage
+      tl.fromTo("#v1", { scale: 1 }, { scale: 1.06, duration: 2.5, ease: "none" }, 0);
+      tl.fromTo("#v2", { scale: 1 }, { scale: 1.05, duration: 3.5, ease: "none" }, 2.5);
+      tl.fromTo("#v3", { scale: 1 }, { scale: 1.04, duration: 5, ease: "none" }, 6);
+      tl.fromTo("#v5", { y: -330, scale: 1 }, { y: -330, scale: 1.05, duration: 5, ease: "none" }, 17);
+
+      // S1 hook
+      IN("#g1-pill", 0.05, { y: -20 });
+      IN("#g1-l1", 0.15); IN("#g1-l2", 0.3); IN("#g1-l3", 0.45);
+      IN("#g1-l4", 0.7, { y: 30, s: 0.85, e: "back.out(2)", d: 0.45 });
+
+      // S2 masalah
+      IN("#g2-pill", 2.6, { y: -20 });
+      IN("#g2-l1", 2.7); IN("#g2-l2", 2.85); IN("#g2-l3", 3.05, { s: 0.9, e: "back.out(2)" });
+      IN("#g2-p", 3.6, { y: 24 });
+
+      // S3 bahan
+      IN("#g3-pill", 6.1, { y: -20 });
+      IN("#g3-h", 6.25);
+      IN("#g3-c1", 6.9, { y: 60, s: 0.92, e: "back.out(1.6)" });
+      IN("#g3-c2", 8.1, { y: 60, s: 0.92, e: "back.out(1.6)" });
+      IN("#g3-c3", 9.3, { y: 60, s: 0.92, e: "back.out(1.6)" });
+
+      // S4a grafik skin barrier
+      IN("#g4-pill", 11.1, { y: -20 });
+      IN("#g4-l1", 11.2); IN("#g4-l2", 11.35);
+      IN("#gfx", 11.5, { y: 50 });
+      tl.fromTo(".cell", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.08 }, 11.7);
+      tl.fromTo(".drop", { y: -60, opacity: 0 }, { y: 150, opacity: 1, duration: 0.7, stagger: 0.18, ease: "power2.in" }, 11.9);
+      tl.fromTo("#g4-seal", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.8, ease: "power2.out" }, 12.6);
+      tl.to(".drop", { opacity: 0, duration: 0.25 }, 12.8);
+      IN("#g4-note", 12.2, { y: 20 });
+
+      // S4b gel cleanser + Zinc PCA + Betaine
+      IN("#g4b-pill", 14.3, { y: -20 });
+      IN("#g4b-card", 14.4, { y: 50, s: 0.94 });
+      IN("#g4b-p1", 14.95, { y: 20 });
+      IN("#g4b-p2", 15.4, { y: 20 });
+
+      // S5 CTA
+      IN("#g5-pill", 17.1, { y: -20 });
+      IN("#g5-l1", 17.2); IN("#g5-l2", 17.4, { s: 0.88, e: "back.out(2)", d: 0.5 });
+      IN("#g5-name", 18.1, { y: 24 });
+      IN("#g5-cta", 19.4, { y: 50, s: 0.9, e: "back.out(2)", d: 0.5 });
+      tl.to("#g5-cta", { scale: 1.04, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 20.1);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
