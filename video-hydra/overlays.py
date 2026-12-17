@@ -39,4 +39,8 @@ b=new(); d=ImageDraw.Draw(b); f=mont(120,900); d.text((CX,700),'MASUK LIVE',font
 c=new(); d=ImageDraw.Draw(c); f=mont(44,700); t='ataupun tengok dekat bakul kuning'; w=d.textlength(t,font=f)+100; h=100; y=1010
 d.rounded_rectangle((CX-w/2,y-h/2,CX+w/2,y+h/2),radius=h/2,fill=BROWN); d.text((CX,y-1),t,font=f,fill=CREAM,anchor='mm'); c.save('build/ec_c.png')
 # S4 final footage overlay
-o=new(); text(o,'BELI 2 PERCUMA 1',260,inter('Black',64),WH,4); pill(o,'Cepat, cepat! Stok masih ada',1300,inter('Black',50),RED,WH,border=GOLD); o.save('build/o_s4.png')
+o=new(); text(o,'BELI 2 PERCUMA 1',260,inter('Black',64),WH,4); o.save('build/o_s4.png')
+
+caps=[(0,1.5,'Korang, cuba tengok'),(1.5,4.2,'semua diskaun ni, semuanya ada GIFT!'),(4.25,6.7,'Jadi kalau korang nak harga runtuh,'),(6.75,9.2,'jom masuk LIVE sekarang,'),(9.25,10.2,'ataupun tengok dekat bakul kuning.'),(10.25,11.7,'Sementara stok masih ada.')]
+for i,(a,b,t) in enumerate(caps):
+    o=new(); text(o,t,1395,inter('ExtraBold',46),WH,6); o.save(f'build/cap{i}.png')
