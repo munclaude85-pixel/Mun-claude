@@ -28,7 +28,7 @@ for k in '123':
     o=new(); text(o,'YEAR END SALE',215,inter('ExtraBold',44),GOLD,3)
     text(o,'BELI 2 PERCUMA 1',320,inter('Black',70),WH,5)
     text(o,names[k],430,inter('Black',58),GOLD,5)
-    pill(o,'Sementara stok masih ada',1400,inter('Black',46),RED,WH,border=GOLD); o.save(f'build/o_c{k}.png')
+    pill(o,'Cepat, cepat! Stok masih ada',1400,inter('Black',46),RED,WH,border=GOLD); o.save(f'build/o_c{k}.png')
 # gold end card
 bg=Image.new('RGB',(W,H)); d=ImageDraw.Draw(bg); c0=(248,210,140); c1=(214,148,58)
 for y in range(H):
@@ -39,4 +39,4 @@ b=new(); d=ImageDraw.Draw(b); f=mont(120,900); d.text((CX,700),'MASUK LIVE',font
 c=new(); d=ImageDraw.Draw(c); f=mont(44,700); t='ataupun tengok dekat bakul kuning'; w=d.textlength(t,font=f)+100; h=100; y=1010
 d.rounded_rectangle((CX-w/2,y-h/2,CX+w/2,y+h/2),radius=h/2,fill=BROWN); d.text((CX,y-1),t,font=f,fill=CREAM,anchor='mm'); c.save('build/ec_c.png')
 # S4 final footage overlay
-o=new(); text(o,'BELI 2 PERCUMA 1',260,inter('Black',64),WH,4); pill(o,'Sementara stok masih ada',1300,inter('Black',50),RED,WH,border=GOLD); o.save('build/o_s4.png')
+o=new(); text(o,'BELI 2 PERCUMA 1',260,inter('Black',64),WH,4); pill(o,'Cepat, cepat! Stok masih ada',1300,inter('Black',50),RED,WH,border=GOLD); o.save('build/o_s4.png')
