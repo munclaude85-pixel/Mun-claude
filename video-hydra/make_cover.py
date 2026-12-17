@@ -31,7 +31,15 @@ f2=mont(124,900)
 def sh(txt,yy,col):
     d.text((CX,yy+6),txt,font=f2,fill=(0,0,0,110),anchor='mm')
     d.text((CX,yy),txt,font=f2,fill=col,anchor='mm')
-sh("Beli 2",375,WH); sh("Percuma 1",510,GOLD)
+def fit(txt,maxw=800,size=124):
+    while True:
+        f=mont(size,900)
+        if d.textlength(txt,font=f)<=maxw: return f
+        size-=2
+def sh2(txt,yy,col,f):
+    d.text((CX,yy+6),txt,font=f,fill=(0,0,0,110),anchor='mm'); d.text((CX,yy),txt,font=f,fill=col,anchor='mm')
+fa=fit("Beli 2 Percuma 1"); fb=fit("masih ada, nak jimat?")
+sh2("Beli 2 Percuma 1",385,WH,fa); sh2("masih ada, nak jimat?",500,GOLD,fb)
 canvas.save('cover_hydra.png')
 
 # product cards on left
@@ -48,4 +56,4 @@ for i,(k,b,lab) in enumerate(items):
     cv.paste(im,(X,y),mk)
     d.rounded_rectangle((X,y+S-50,X+S,y+S),radius=28,fill=(42,21,0,225)); d.rectangle((X,y+S-50,X+S,y+S-30),fill=(42,21,0,225))
     d.text((X+S//2,y+S-24),lab,font=fl,fill=(255,255,255),anchor='mm')
-cv.save('cover_hydra_muka_produk.png'); cv.save('cover_hydra_muka_produk.jpg',quality=95)
+cv.save('cover_hydra_muka_produk2.png'); cv.save('cover_hydra_muka_produk2.jpg',quality=95)
