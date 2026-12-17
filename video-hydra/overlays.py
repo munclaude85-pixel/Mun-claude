@@ -27,8 +27,8 @@ for k in '123':
     bg.paste(Image.open(src[k]).convert('RGB').crop((0,330,1080,1030)),(0,670)); bg.save(f'build/bg_c{k}.png')
     o=new(); text(o,'YEAR END SALE',215,inter('ExtraBold',44),GOLD,3)
     text(o,'BELI 2 PERCUMA 1',320,inter('Black',70),WH,5)
-    text(o,names[k],430,inter('Black',58),GOLD,5)
-    pill(o,'Cepat, cepat! Stok masih ada',1400,inter('Black',46),RED,WH,border=GOLD); o.save(f'build/o_c{k}.png')
+    text(o,'CEPAT-CEPAT, STOK MASIH ADA',430,inter('Black',50),GOLD,5)
+    o.save(f'build/o_c{k}.png')
 # gold end card
 bg=Image.new('RGB',(W,H)); d=ImageDraw.Draw(bg); c0=(248,210,140); c1=(214,148,58)
 for y in range(H):
