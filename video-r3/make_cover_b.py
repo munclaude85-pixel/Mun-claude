@@ -30,7 +30,7 @@ GOLD=(233,184,104); BROWN=(42,21,0); WH=(255,255,255); CX=540
 def mont(size,w):
     f=ImageFont.truetype('Montserrat-VF.ttf',size); f.set_variation_by_axes([w]); return f
 d=ImageDraw.Draw(canvas,'RGBA')
-t='YEAR END SALE'; f=mont(40,800); w=int(d.textlength(t,font=f)+110); h=88; y=240
+t='YEAR END SALE'; f=mont(40,800); w=int(d.textlength(t,font=f)+110); h=88; y=330
 grad=Image.new('RGB',(w,h)); gd=ImageDraw.Draw(grad); c0=(247,208,136); c1=(214,148,58)
 for x in range(w):
     k=x/(w-1); gd.line((x,0,x,h),fill=tuple(int(c0[i]+(c1[i]-c0[i])*k) for i in range(3)))
