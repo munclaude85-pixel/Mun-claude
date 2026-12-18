@@ -36,10 +36,10 @@ for x in range(w):
     k=x/(w-1); gd.line((x,0,x,h),fill=tuple(int(c0[i]+(c1[i]-c0[i])*k) for i in range(3)))
 mk=Image.new('L',(w,h),0); ImageDraw.Draw(mk).rounded_rectangle((0,0,w-1,h-1),radius=h//2,fill=255)
 canvas.paste(grad,(CX-w//2,y-h//2),mk); d.text((CX,y-1),t,font=f,fill=BROWN,anchor='mm')
-def fit(txt,maxw=800,size=140):
+def fit(txt,maxw=800,size=104):
     while d.textlength(txt,font=mont(size,900))>maxw: size-=2
     return mont(size,900)
-for txt,yy,c in (("Beli 2",375,WH),("Percuma 1",510,GOLD)):
+for txt,yy,c in (("Beli 2",385,WH),("Percuma 1",495,GOLD)):
     f2=fit(txt); d.text((CX,yy+6),txt,font=f2,fill=(0,0,0,110),anchor='mm'); d.text((CX,yy),txt,font=f2,fill=c,anchor='mm')
 bt='MASUK LIVE SEKARANG'; fb=mont(46,900); bw=int(d.textlength(bt,font=fb)+110); bh=104; by=1330
 d.rounded_rectangle((CX-bw//2,by-bh//2+7,CX+bw//2,by+bh//2+7),radius=26,fill=(0,0,0,120))
