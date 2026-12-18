@@ -30,7 +30,6 @@ for k in '123':
     bg.paste(Image.open(src[k]).convert('RGB').crop((0,330,1080,1030)),(0,640)); bg.save(f'build/bg_c{k}.png')
     o=new(); gpill(o,'YEAR END SALE',230,mont(38,800))
     text(o,'BELI 2 PERCUMA 1',350,inter('Black',74),WH,5)
-    text(o,names[k],455,inter('Black',54),GOLD,5)
     o.save(f'build/o_c{k}.png')
 # footage overlays
 o=new(); gpill(o,'YEAR END SALE',230,mont(38,800)); o.save('build/o_a.png')            # 0-1.0
