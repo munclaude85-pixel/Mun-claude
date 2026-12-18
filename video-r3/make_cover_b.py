@@ -39,7 +39,7 @@ canvas.paste(grad,(CX-w//2,y-h//2),mk); d.text((CX,y-1),t,font=f,fill=BROWN,anch
 def fit(txt,maxw=800,size=104):
     while d.textlength(txt,font=mont(size,900))>maxw: size-=2
     return mont(size,900)
-for txt,yy,c in (("Beli 2",385,WH),("Percuma 1",495,GOLD)):
+for txt,yy,c in (("Beli 2",445,WH),("Percuma 1",555,GOLD)):
     f2=fit(txt); d.text((CX,yy+6),txt,font=f2,fill=(0,0,0,110),anchor='mm'); d.text((CX,yy),txt,font=f2,fill=c,anchor='mm')
 bt='MASUK LIVE SEKARANG'; fb=mont(46,900); bw=int(d.textlength(bt,font=fb)+110); bh=104; by=1330
 d.rounded_rectangle((CX-bw//2,by-bh//2+7,CX+bw//2,by+bh//2+7),radius=26,fill=(0,0,0,120))
