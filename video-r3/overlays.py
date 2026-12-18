@@ -30,12 +30,13 @@ for k in '123':
     bg.paste(Image.open(src[k]).convert('RGB').crop((0,330,1080,1030)),(0,640)); bg.save(f'build/bg_c{k}.png')
     o=new(); gpill(o,'YEAR END SALE',230,mont(38,800))
     text(o,'BELI 2 PERCUMA 1',350,inter('Black',74),WH,5)
+    text(o,'SEMENTARA STOK MASIH ADA',455,inter('Black',46),GOLD,5)
     o.save(f'build/o_c{k}.png')
 # footage overlays
 o=new(); gpill(o,'YEAR END SALE',230,mont(38,800)); o.save('build/o_a.png')            # 0-1.0
 o=new(); gpill(o,'CEPAT-CEPAT',230,mont(40,800)); text(o,'STOK MASIH ADA',350,inter('Black',84),WH,6); o.save('build/o_b.png')  # 3.9-6.9
 o=new(); text(o,'NAK JIMAT?',250,inter('Black',74),WH,6); text(o,'MASUK LIVE',360,inter('Black',104),GOLD,6)
-pill(o,'JOIN LIVE KITA SEKARANG',1040,inter('Black',46),YEL,BROWN); o.save('build/o_c.png')   # 6.9-end
+o.save('build/o_c.png')   # 6.9-end
 # captions: (start,end,[(word,gold?)])
 caps=[(0,1.3,[('Korang, kita ada',0)]),(1.3,3.4,[('Buy 2 Free 1',1),('ni,',0)]),(3.5,5.5,[('tapi siapa cepat,',0),('dia dapat',1)]),
  (5.5,6.9,[('sementara',0),('stok masih ada.',1)]),(6.9,8.8,[('Jadi kalau korang',0),('nak jimat,',1)]),(8.85,10.6,[('jom',0),('masuk live',1),('sekarang.',0)])]
