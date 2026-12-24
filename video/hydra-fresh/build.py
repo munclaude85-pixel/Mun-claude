@@ -20,7 +20,7 @@ VIDEOS = {
     },
     "skrip-2-cuti": {
         "style": "cuti", "shots": [("c", 0, 0, 3, 220), ("a", 1, 3, 4, 220), ("b", 3.5, 7, 4, 220), ("b", 0, 11, 4, 220)],
-        "text": [("CUTI SEKOLAH, ANAK AJAK JALAN?", "Jangan lupa jaga muka"),
+        "text": [("CUTI SEKOLAH, ANAK AJAK BERCUTI?", "Jangan lupa jaga muka"),
                  ("Bekas kecil je", "Muat dalam beg, senang bawa"),
                  ("Berjalan pun ada perlindungan", "SPF50+ PA++++")],
         "ask": "NAK JALAN CUTI, MUKA TETAP SERI?",
