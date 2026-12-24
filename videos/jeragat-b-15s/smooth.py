@@ -9,9 +9,6 @@ def zone(name, W, H):
     if name == "pegang": box(0, .2, .56, 1)
     elif name == "bekas": box(0, .34, .17, 1); box(0, .63, .45, 1)
     elif name == "belah": box(0, .15, .17, 1); box(0, .8, .34, 1)
-    else:  # kacau: semua kecuali bekas krim di tengah
-        z[:] = 255
-        cv2.ellipse(z, (int(.5*W), int(.42*H)), (int(.40*W), int(.22*H)), 0, 0, 360, 0, -1)
     return z
 for path in sys.argv[1:]:
     cap = cv2.VideoCapture(path)
