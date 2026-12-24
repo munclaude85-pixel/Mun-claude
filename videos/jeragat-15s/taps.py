@@ -9,7 +9,7 @@ def tap(t, f, vol):
         body = math.sin(2 * math.pi * f * x) * math.exp(-x * 70)
         click = rng.uniform(-1, 1) * math.exp(-x * 600)
         buf[int(t * R) + i] += vol * (body + 0.45 * click) * min(1, i / 24)
-for t in (0.05, 3.0, 5.0, 8.5, 12.0):
+for t in (0.05, 3.0, 5.0, 8.0, 10.0, 12.0):
     tap(t, 820, 0.55)
     tap(t + 0.16, 1040, 0.45)
 with wave.open("assets/taps.wav", "wb") as w:

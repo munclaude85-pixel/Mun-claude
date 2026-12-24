@@ -1,11 +1,12 @@
 # Jana index.html: ubah teks atau masa di sini, kemudian jalankan `python3 build.py`.
-clips = [("kering",0,1.4),("muka",1.4,1.6),("duo1",3,2),("serap",5,1.5),("essence",6.5,2),("tinted",8.5,1.5),("jar",10,2),("duo",12,3)]
+clips = [("kering",0,1.4),("muka",1.4,1.6),("duo1",3,2),("serap",5,1.5),("essence",6.5,1.5),("tinted",8,2),("jar",10,2),("duo",12,3)]
 # (id, mula, tempoh, kedudukan atas px, baris besar, baris kecil)
 texts = [
  ("hook",0,3,310,"Kulit kering, jeragat<br>pula makin jelas?",""),
  ("combo",3,2,320,"Haa, cuba combo ni!",""),
- ("essence",5,3.5,320,"Mula-mula,<br>sapu Essence dulu","Nano Hyaluronic Acid<br>bantu kulit rasa lembap"),
- ("tinted",8.5,3.5,320,"Lepas tu,<br>sapu Hydra Tinted","Warna kulit nampak sekata<br>Ada Aloe Vera, Vitamin E<br>dan SPF50+ PA++++"),
+ ("essence",5,3,320,"Mula-mula,<br>sapu Essence dulu","Nano Hyaluronic Acid<br>bantu kulit rasa lembap"),
+ ("tinted",8,2,320,"Lepas tu,<br>sapu Hydra Tinted","Warna kulit nampak sekata<br>Ada Aloe Vera &amp; Vitamin E"),
+ ("iron",10,2,320,"Siap ada Iron Oxides!","Extra lindung muka berjeragat<br>plus SPF50+ PA++++"),
  ("cta",12,3,290,"Kulit nampak<br>lembap &amp; sekata","Cuba tengok<br>beg kuning sekarang 👇"),
 ]
 v = "\n".join(f'      <video id="v-{n}" class="clip" src="assets/{n}.mp4" data-start="{s}" data-duration="{d}" data-track-index="0" muted playsinline></video>' for n,s,d in clips)
