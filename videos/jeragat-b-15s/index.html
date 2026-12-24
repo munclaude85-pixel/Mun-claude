@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Poppins", sans-serif; }
+      video { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+      .text { position:absolute; left:90px; width:900px; z-index:20; text-align:center; }
+      .line { line-height:1.28; }
+      .w { display:inline-block; margin:0 8px; color:#fff; paint-order:stroke fill; -webkit-text-stroke:12px #3a0f22; text-shadow:0 7px 20px rgba(0,0,0,0.55); }
+      .big .w { font-weight:900; font-size:66px; }
+      .big .w.hl { color:#ff9ebb; font-size:72px; }
+      .small { margin-top:14px; }
+      .small .w { font-weight:800; font-size:46px; color:#fff3a8; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <video id="v-muka" class="clip" style="z-index:0" src="assets/muka.mp4" data-start="0" data-duration="3.25" data-track-index="0" muted playsinline></video>
+      <video id="v-kering" class="clip" style="z-index:1" src="assets/kering.mp4" data-start="3" data-duration="2.25" data-track-index="1" muted playsinline></video>
+      <video id="v-kilau" class="clip" style="z-index:2" src="assets/kilau.mp4" data-start="5" data-duration="1.75" data-track-index="0" muted playsinline></video>
+      <video id="v-pegang" class="clip" style="z-index:3" src="assets/pegang.mp4" data-start="6.5" data-duration="1.75" data-track-index="1" muted playsinline></video>
+      <video id="v-kacau" class="clip" style="z-index:4" src="assets/kacau.mp4" data-start="8" data-duration="2.25" data-track-index="0" muted playsinline></video>
+      <video id="v-bekas" class="clip" style="z-index:5" src="assets/bekas.mp4" data-start="10" data-duration="2.25" data-track-index="1" muted playsinline></video>
+      <video id="v-belah" class="clip" style="z-index:6" src="assets/belah.mp4" data-start="12" data-duration="3" data-track-index="0" muted playsinline></video>
+      <div id="t-hook" class="clip text" style="top:310px" data-start="0" data-duration="3" data-track-index="2"><div class="big"><p class="line"><span class="w">Selalu</span> <span class="w">keluar</span> <span class="w">rumah,</span></p><p class="line"><span class="w hl">jeragat</span> <span class="w hl">makin</span> <span class="w hl">gelap?</span></p></div></div>
+      <div id="t-kering" class="clip text" style="top:310px" data-start="3" data-duration="2" data-track-index="2"><div class="big"><p class="line"><span class="w">Kulit</span> <span class="w">pun</span> <span class="w">rasa</span></p><p class="line"><span class="w hl">kering</span> <span class="w hl">sampai</span> <span class="w hl">tak</span> <span class="w hl">selesa?</span></p></div></div>
+      <div id="t-essence" class="clip text" style="top:310px" data-start="5" data-duration="3" data-track-index="2"><div class="big"><p class="line"><span class="w">Mula</span> <span class="w">dengan</span> <span class="w hl">Essence</span></p></div><div class="small"><p class="line"><span class="w">Nano</span> <span class="w">Hyaluronic</span> <span class="w">Acid,</span></p><p class="line"><span class="w">lembap</span> <span class="w">terasa</span></p></div></div>
+      <div id="t-tinted" class="clip text" style="top:310px" data-start="8" data-duration="2" data-track-index="2"><div class="big"><p class="line"><span class="w">Terus</span> <span class="w">sapu</span></p><p class="line"><span class="w hl">Hydra</span> <span class="w hl">Tinted</span></p></div><div class="small"><p class="line"><span class="w">SPF50+</span> <span class="w">PA++++</span> <span class="w">untuk</span> <span class="w">harian</span></p></div></div>
+      <div id="t-iron" class="clip text" style="top:310px" data-start="10" data-duration="2" data-track-index="2"><div class="big"><p class="line"><span class="w">Siap</span> <span class="w">ada</span></p><p class="line"><span class="w hl">Iron</span> <span class="w hl">Oxides!</span></p></div><div class="small"><p class="line"><span class="w">Bantu</span> <span class="w">lindung</span> <span class="w">dari</span> <span class="w">cahaya</span></p><p class="line"><span class="w">yang</span> <span class="w">buat</span> <span class="w">jeragat</span> <span class="w">makin</span> <span class="w">gelap</span></p></div></div>
+      <div id="t-cta" class="clip text" style="top:800px" data-start="12" data-duration="3" data-track-index="2"><div class="big"><p class="line"><span class="w">Nak</span> <span class="w">kulit</span> <span class="w">lembap,</span></p><p class="line"><span class="w hl">jeragat</span> <span class="w hl">pun</span> <span class="w hl">terjaga?</span></p></div><div class="small"><p class="line"><span class="w">Tengok</span> <span class="w">beg</span> <span class="w">kuning</span> <span class="w">sekarang</span> <span class="w">👇</span></p></div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused:true });
+      tl.fromTo("#v-kering", {xPercent:100}, {xPercent:0,yPercent:0, duration:0.28, ease:"power3.out"}, 3);
+      tl.fromTo("#v-kilau", {scale:1.35,opacity:0}, {scale:1,opacity:1, duration:0.28, ease:"power3.out"}, 5);
+      tl.fromTo("#v-pegang", {yPercent:100}, {xPercent:0,yPercent:0, duration:0.28, ease:"power3.out"}, 6.5);
+      tl.fromTo("#v-kacau", {xPercent:100}, {xPercent:0,yPercent:0, duration:0.28, ease:"power3.out"}, 8);
+      tl.fromTo("#v-bekas", {scale:1.35,opacity:0}, {scale:1,opacity:1, duration:0.28, ease:"power3.out"}, 10);
+      tl.fromTo("#v-belah", {yPercent:100}, {xPercent:0,yPercent:0, duration:0.28, ease:"power3.out"}, 12);
+      tl.fromTo("#t-hook .big .w", {opacity:0, y:50, scale:0.6}, {opacity:1, y:0, scale:1, duration:0.25, stagger:0.09, ease:"back.out(2)"}, 0.05);
+      tl.fromTo("#t-kering .big .w", {opacity:0, y:50, scale:0.6}, {opacity:1, y:0, scale:1, duration:0.25, stagger:0.09, ease:"back.out(2)"}, 3.05);
+      tl.fromTo("#t-essence .big .w", {opacity:0, y:50, scale:0.6}, {opacity:1, y:0, scale:1, duration:0.25, stagger:0.09, ease:"back.out(2)"}, 5.05);
+      tl.fromTo("#t-essence .small .w", {opacity:0, y:24}, {opacity:1, y:0, duration:0.2, stagger:0.05, ease:"power2.out"}, 5.4);
+      tl.fromTo("#t-tinted .big .w", {opacity:0, y:50, scale:0.6}, {opacity:1, y:0, scale:1, duration:0.25, stagger:0.09, ease:"back.out(2)"}, 8.05);
+      tl.fromTo("#t-tinted .small .w", {opacity:0, y:24}, {opacity:1, y:0, duration:0.2, stagger:0.05, ease:"power2.out"}, 8.4);
+      tl.fromTo("#t-iron .big .w", {opacity:0, y:50, scale:0.6}, {opacity:1, y:0, scale:1, duration:0.25, stagger:0.09, ease:"back.out(2)"}, 10.05);
+      tl.fromTo("#t-iron .small .w", {opacity:0, y:24}, {opacity:1, y:0, duration:0.2, stagger:0.05, ease:"power2.out"}, 10.4);
+      tl.fromTo("#t-cta .big .w", {opacity:0, y:50, scale:0.6}, {opacity:1, y:0, scale:1, duration:0.25, stagger:0.09, ease:"back.out(2)"}, 12.05);
+      tl.fromTo("#t-cta .small .w", {opacity:0, y:24}, {opacity:1, y:0, duration:0.2, stagger:0.05, ease:"power2.out"}, 12.4);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
