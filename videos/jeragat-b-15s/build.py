@@ -6,7 +6,7 @@ clips = [("muka",0,3,""),("kering",3,2,"x"),("kilau",5,1.5,"z"),("pegang",6.5,1.
 texts = [
  ("hook",0,3,310,"Selalu keluar rumah,|*jeragat makin gelap?*",""),
  ("kering",3,2,310,"Kulit pun rasa|*kering sampai tak selesa?*",""),
- ("essence",5,3,310,"Mula dengan *Essence*","Nano Hyaluronic Acid,|lembap terasa"),
+ ("essence",5,3,310,"Mula dengan *Essence*","Nano Hyaluronic Acid,|kulit terasa lembap"),
  ("tinted",8,2,310,"Terus sapu|*Hydra Tinted*","SPF50+ PA++++ untuk harian"),
  ("iron",10,2,310,"Siap ada|*Iron Oxides!*","Bantu lindung dari cahaya|yang buat jeragat makin gelap"),
  ("cta",12,3,800,"Nak kulit lembap,|*jeragat pun terjaga?*","Tengok beg kuning sekarang 👇"),
