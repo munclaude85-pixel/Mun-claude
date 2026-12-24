@@ -51,7 +51,7 @@ PAGE = """<!doctype html>
   #root {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; }}
   video {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }}
   .shade {{ position: absolute; inset: 0; z-index: 2; background: rgba(12, 8, 4, 0.72); }}
-  .cap {{ position: absolute; left: 130px; width: 740px; top: 430px; z-index: 3; text-align: center;
+  .cap {{ position: absolute; left: 120px; width: 768px; top: 430px; z-index: 3; text-align: center;
           display: flex; flex-direction: column; align-items: center; gap: 16px; }}
   .main, .sub {{ background: rgba(12, 8, 4, 0.82); border-radius: 24px; }}
   .main {{ color: #fff; font-weight: 900; font-size: 60px; line-height: 1.18; padding: 24px 32px; }}
