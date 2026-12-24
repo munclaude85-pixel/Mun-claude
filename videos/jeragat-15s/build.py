@@ -33,6 +33,7 @@ open("index.html","w").write(f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
 {v}
 {t}
+      <audio id="taps" src="assets/taps.wav" data-start="0" data-duration="15" data-track-index="2" data-volume="1"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};
