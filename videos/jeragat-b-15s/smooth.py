@@ -12,7 +12,7 @@ def zone(name, W, H):
     return z
 # Garisan luar produk pada bingkai ke-24 (koordinat grid 600x1066).
 PRODUCT = {
- "pegang": [[(108,132),(192,132),(198,248),(246,252),(272,378),(336,418),(392,730),(372,784),(200,822),(158,818),(122,762),(82,500),(106,398),(88,262),(108,250)]],
+ "pegang": [[(108,132),(192,132),(198,248),(246,252),(272,378),(336,418),(392,730),(372,784),(200,822),(158,818),(122,762),(94,500),(108,398),(96,262),(108,250)]],
  "bekas": [[(30,326),(376,326),(378,380),(410,430),(362,642),(220,680),(78,668),(38,622),(-2,450),(30,380)]],
  "belah": [[(155,128),(307,128),(307,250),(367,340),(362,534),(98,534),(96,330),(153,250)],
            cv2.ellipse2Poly((228,724),(214,204),0,0,360,10).tolist()],
@@ -33,7 +33,7 @@ def product_masks(path):
     bases = []
     for p in polys:
         base = np.zeros(frames[0].shape, np.uint8); cv2.fillPoly(base, [p.astype(np.int32)], 255)
-        base = cv2.dilate(base, np.ones((9,9), np.uint8))
+        base = cv2.dilate(base, np.ones((3,3), np.uint8))
         bases.append((base, orb.detectAndCompute(frames[ref], base)))
     for g in frames:
         kp2, d2 = orb.detectAndCompute(g, None)
@@ -48,7 +48,7 @@ def product_masks(path):
         result.append(total)
     return result
 for path in sys.argv[1:]:
-    products = product_masks(path); n = -1
+    products = product_masks(path); n = -1; prev = None
     cap = cv2.VideoCapture(path)
     tmp = path + ".tmp.mp4"
     out = subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s","1080x1920","-r","30","-i","-",
@@ -73,8 +73,11 @@ for path in sys.argv[1:]:
         keepout = products[n]
         m = cv2.GaussianBlur(m, (21,21), 0)
         m = cv2.bitwise_and(m, cv2.GaussianBlur(255 - keepout, (7,7), 0)).astype(np.float32)[..., None] / 255
+        m = m if prev is None else 0.6 * m + 0.4 * prev
+        prev = m
+        m = m * 0.7
         soft = f
-        for _ in range(3): soft = cv2.bilateralFilter(soft, 17, 55, 11)
+        for _ in range(2): soft = cv2.bilateralFilter(soft, 13, 35, 9)
         out.stdin.write(np.clip(f * (1 - m) + soft * m, 0, 255).astype(np.uint8).tobytes())
     out.stdin.close(); out.wait(); cap.release()
     os.replace(tmp, path)
