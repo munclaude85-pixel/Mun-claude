@@ -13,7 +13,7 @@ VIDEOS = {
     "skrip-1-pagi": {
         "style": "pagi", "shots": [("b", 0, 0, 3, 220), ("a", 4.4, 3, 4, 220), ("b", 8.5, 7, 4, 220), ("c", 6, 11, 4, 360)],
         "text": [("PAGI SEBELUM KERJA, DAH LEWAT?", "Capai yang ni dulu"),
-                 ("Satu bekas, 3 fungsi", "Lembap • Warna • SPF50+ PA++++"),
+                 ("Satu bekas, 3 fungsi", "Lembap • Warna<br>SPF50+ PA++++"),
                  ("Warna dia lembut", "Liputan ringan, nampak natural")],
         "ask": "NAK PAGI TAK KELAM-KABUT?",
         "ticks": ["Kurang step", "Ada tint", "SPF50+ PA++++"],
@@ -78,8 +78,8 @@ PAGE = """<!doctype html>
   .pagi .glass {{ border-radius: 30px; }}
   /* cuti: kad macam pelekat */
   .cuti .glass {{ border-radius: 12px; border-width: 5px; border-color: #fff; }}
-  .cuti .ticks {{ flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px; }}
-  .cuti .tick {{ flex-direction: column; gap: 4px; font-size: 40px; padding: 14px 18px; }}
+  .cuti .ticks {{ flex-direction: row; justify-content: center; align-items: flex-start; gap: 10px; }}
+  .cuti .tick {{ flex-direction: column; gap: 4px; font-size: 33px; padding: 14px 12px; white-space: nowrap; }}
   /* mak: kad kapsul */
   .mak .glass {{ border-radius: 56px; }}
 </style>
