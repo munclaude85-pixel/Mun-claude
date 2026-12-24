@@ -3,11 +3,11 @@ clips = [("muka",0,3),("serap",3,2),("essence",5,2),("tinted",7,2.5),("jar",9.5,
 # (id, mula, tempoh, kedudukan atas px, baris besar, baris kecil)
 texts = [
  ("hook",0,3,1330,"Korang! Kulit kering?<br>Jeragat makin nampak? 😩",""),
- ("step1a",3,2,240,"Korang, hydrate dulu kulit tu! 💧",""),
- ("step1b",5,2,230,"Korang, hydrate dulu kulit tu! 💧","Pakai Hydrating Essence ni"),
- ("step2a",7,2.5,230,"Jeragat?<br>Takde masalah! ✨","Korang pakai Hydra Tinted ni"),
+ ("step1a",3,2,240,"Hydrate dulu kulit tu! 💧",""),
+ ("step1b",5,2,230,"Hydrate dulu kulit tu! 💧","Pakai Hydrating Essence ni"),
+ ("step2a",7,2.5,230,"Jeragat?<br>Takde masalah! ✨","Pakai Hydra Tinted ni"),
  ("step2b",9.5,2.5,230,"Siapa cakap tinted ringan tak power? 😍","Glow + SPF50+ PA++++"),
- ("cta",12,3,230,"Korang mesti nak cuba combo ni kan?","Tekan beg kuning 👇"),
+ ("cta",12,3,230,"Mesti nak cuba combo ni kan?","Tekan beg kuning 👇"),
 ]
 v = "\n".join(f'      <video id="v-{n}" class="clip" src="assets/{n}.mp4" data-start="{s}" data-duration="{d}" data-track-index="0" muted playsinline></video>' for n,s,d in clips)
 t = "\n".join(f'      <div id="t-{i}" class="clip text" style="top:{y}px" data-start="{s}" data-duration="{d}" data-track-index="1"><div class="in"><p class="big">{a}</p>' + (f'<p class="small">{b}</p>' if b else '') + '</div></div>' for i,s,d,y,a,b in texts)
