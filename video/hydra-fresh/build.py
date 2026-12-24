@@ -8,11 +8,10 @@ HERE = pathlib.Path(__file__).parent
 
 # shots: (fail, mula dalam klip asal, mula dalam video, tempoh, top)
 # "top" = berapa px klip diturunkan supaya bekas tak ditutup teks.
-# Setiap video ada warna kaca, urutan klip, gerakan teks dan penutup sendiri.
+# Kaca lut sinar putih; setiap video ada bentuk kad, urutan klip, gerakan teks dan penutup sendiri.
 VIDEOS = {
     "skrip-1-pagi": {
-        "style": "pagi", "tint": "0, 92, 120", "deep": "#0b5f78",
-        "shots": [("b", 0, 0, 3, 220), ("a", 4.4, 3, 4, 220), ("b", 8.5, 7, 4, 220), ("c", 6, 11, 4, 360)],
+        "style": "pagi", "shots": [("b", 0, 0, 3, 220), ("a", 4.4, 3, 4, 220), ("b", 8.5, 7, 4, 220), ("c", 6, 11, 4, 360)],
         "text": [("PAGI SEBELUM KERJA, DAH LEWAT?", "Capai yang ni dulu"),
                  ("Satu bekas, 3 fungsi", "Lembap • Warna • SPF"),
                  ("Warna dia lembut", "Liputan ringan, nampak natural")],
@@ -20,8 +19,7 @@ VIDEOS = {
         "ticks": ["Kurang step", "Ada tint", "SPF50+"],
     },
     "skrip-2-cuti": {
-        "style": "cuti", "tint": "188, 70, 14", "deep": "#c2560f",
-        "shots": [("c", 0, 0, 3, 220), ("a", 1, 3, 4, 220), ("b", 3.5, 7, 4, 220), ("b", 0, 11, 4, 220)],
+        "style": "cuti", "shots": [("c", 0, 0, 3, 220), ("a", 1, 3, 4, 220), ("b", 3.5, 7, 4, 220), ("b", 0, 11, 4, 220)],
         "text": [("CUTI SEKOLAH, ANAK AJAK JALAN?", "Jangan lupa jaga muka"),
                  ("Bekas kecil je", "Muat dalam beg, senang bawa"),
                  ("Berjalan pun ada perlindungan", "SPF50+ PA++++")],
@@ -29,8 +27,7 @@ VIDEOS = {
         "ticks": ["Pelembap", "Tint", "SPF50+"],
     },
     "skrip-3-makmak": {
-        "style": "mak", "tint": "158, 28, 92", "deep": "#a32461",
-        "shots": [("a", 4.4, 0, 3, 220), ("a", 1, 3, 4, 220), ("b", 7, 7, 4, 220), ("c", 8, 11, 4, 220)],
+        "style": "mak", "shots": [("a", 4.4, 0, 3, 220), ("a", 1, 3, 4, 220), ("b", 7, 7, 4, 220), ("c", 8, 11, 4, 220)],
         "text": [("MAK-MAK SIBUK, DIRI SENDIRI LUPA?", "Yang ni untuk awak"),
                  ("Tak payah layer macam-macam!", "Multifungsi: lembap, tint &amp; SPF sekali sapu"),
                  ("Muka nampak sekata", "Kulit rasa lembap")],
@@ -51,16 +48,17 @@ PAGE = """<!doctype html>
 <script src="assets/gsap.min.js"></script>
 <style>
   * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-  body {{ width: 1080px; height: 1920px; overflow: hidden; background: {deep}; font-family: Montserrat; }}
+  body {{ width: 1080px; height: 1920px; overflow: hidden; background: #f6f2ea; font-family: Montserrat; }}
   #root {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; }}
   video {{ position: absolute; left: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }}
   .fade {{ position: absolute; left: 0; width: 1080px; height: 200px; z-index: 2;
-           background: linear-gradient({deep}, rgba({tint}, 0)); }}
-  .glass {{ background: linear-gradient(135deg, rgba({tint}, 0.70), rgba({tint}, 0.46));
-            -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
-            border: 3px solid rgba(255, 255, 255, 0.65);
-            box-shadow: inset 0 2px 18px rgba(255, 255, 255, 0.35), 0 12px 34px rgba(0, 0, 0, 0.22);
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55); }}
+           background: linear-gradient(#f6f2ea, rgba(246, 242, 234, 0)); }}
+  .glass {{ background: linear-gradient(135deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.22));
+            -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+            border: 3px solid rgba(255, 255, 255, 0.85);
+            box-shadow: inset 0 2px 20px rgba(255, 255, 255, 0.55), 0 12px 34px rgba(60, 40, 0, 0.22);
+            -webkit-text-stroke: 9px #3b2a12; paint-order: stroke fill; }}
+  .tick svg {{ filter: drop-shadow(0 0 3px #3b2a12) drop-shadow(0 0 3px #3b2a12) drop-shadow(0 0 2px #3b2a12); }}
   .cap {{ position: absolute; left: 120px; width: 768px; z-index: 3; text-align: center;
           display: flex; flex-direction: column; align-items: center; gap: 16px; }}
   .main {{ color: #fff; font-weight: 900; font-size: 60px; line-height: 1.18; padding: 22px 32px; }}
@@ -176,5 +174,5 @@ for name, v in VIDEOS.items():
     tw.append(ft("#arr", '{x: 0, y: 0}', '{x: -16, y: 16, duration: 0.3, yoyo: true, repeat: 5, immediateRender: false}', 13.05))
 
     (out / "index.html").write_text(PAGE.format(body="\n".join(body), tweens="\n".join("  " + t for t in tw),
-                                                style=style, tint=v["tint"], deep=v["deep"]))
+                                                style=style))
     (out / "meta.json").write_text(json.dumps({"id": name, "name": name}))
