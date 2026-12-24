@@ -26,7 +26,7 @@ VIDEOS = {
         "ticks": ["Pelembap", "Tint", "SPF"],
     },
     "skrip-3-makmak": {
-        "shots": [("a", 0, 0, 3), ("b", 7, 3, 4), ("a", 4.4, 7, 4), END],
+        "shots": [("a", 0, 0, 3), ("a", 1, 3, 4), ("a", 4.4, 7, 4), END],
         "text": [("MAK-MAK SIBUK, DIRI SENDIRI LUPA?", "Yang ni untuk mak"),
                  ("Tak payah bawa banyak barang!", "Multifungsi: lembap, tint &amp; SPF sekali sapu"),
                  ("Muka nampak sekata", "Kulit rasa lembap")],
@@ -51,19 +51,22 @@ PAGE = """<!doctype html>
   #root {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; }}
   video {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }}
   .shade {{ position: absolute; inset: 0; z-index: 2; background: rgba(12, 8, 4, 0.72); }}
-  .cap {{ position: absolute; left: 130px; width: 740px; top: 300px; z-index: 3; text-align: center;
+  .cap {{ position: absolute; left: 130px; width: 740px; top: 430px; z-index: 3; text-align: center;
           display: flex; flex-direction: column; align-items: center; gap: 16px; }}
   .main, .sub {{ background: rgba(12, 8, 4, 0.82); border-radius: 24px; }}
   .main {{ color: #fff; font-weight: 900; font-size: 60px; line-height: 1.18; padding: 24px 32px; }}
   .sub {{ color: #ffd60a; font-weight: 700; font-size: 44px; line-height: 1.25; padding: 16px 28px; }}
+  .name {{ position: absolute; left: 130px; width: 740px; top: 296px; z-index: 4; display: flex; justify-content: center; }}
+  .name div {{ background: #ffd60a; color: #1a1200; font-weight: 900; font-size: 34px; line-height: 1.25; text-align: center;
+               padding: 14px 24px; border-radius: 18px; }}
   .end {{ position: absolute; left: 130px; width: 650px; z-index: 3; }}
-  .ask {{ top: 320px; color: #fff; font-weight: 900; font-size: 64px; line-height: 1.18; text-align: center; }}
-  .ticks {{ top: 620px; display: flex; flex-direction: column; gap: 26px; padding-left: 130px; }}
+  .ask {{ top: 430px; color: #fff; font-weight: 900; font-size: 64px; line-height: 1.18; text-align: center; }}
+  .ticks {{ top: 700px; display: flex; flex-direction: column; gap: 26px; padding-left: 130px; }}
   .tick {{ display: flex; align-items: center; gap: 22px; color: #ffd60a; font-weight: 700; font-size: 52px; }}
-  .btn {{ top: 960px; }}
+  .btn {{ top: 990px; }}
   .btn div {{ background: #ffd60a; color: #1a1200; font-weight: 900; font-size: 50px; text-align: center;
              padding: 36px 16px; border-radius: 80px; }}
-  .arrow {{ top: 1120px; height: 120px; }}
+  .arrow {{ top: 1125px; height: 120px; }}
 </style>
 </head>
 <body>
@@ -103,6 +106,7 @@ for name, v in VIDEOS.items():
             tw.append(f'tl.fromTo("#m{i}", {{opacity: 0, y: 40}}, {{opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}}, {start});')
             tw.append(f'tl.fromTo("#s{i}", {{opacity: 0}}, {{opacity: 1, duration: 0.25}}, {start + 0.25});')
 
+    body.append(clip("name", 0, 15, 7, "<div>CHARMS HYDRA FRESH<br>TINTED MOISTURISER</div>", "name"))
     body.append(clip("shade", 11, 4, 2, "", "shade"))
     body.append(clip("ask", 11, 4, 3, f'<div id="askt">{v["ask"]}</div>', "end ask"))
     ticks = "".join(f'<div class="tick" id="t{i}">{TICK}<span>{t}</span></div>' for i, t in enumerate(v["ticks"]))
