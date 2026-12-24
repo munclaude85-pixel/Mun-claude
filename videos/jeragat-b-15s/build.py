@@ -48,11 +48,11 @@ open("index.html","w").write(f'''<!doctype html>
       video {{ position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }}
       .text {{ position:absolute; left:90px; width:900px; z-index:20; text-align:center; }}
       .line {{ line-height:1.28; }}
-      .w {{ display:inline-block; margin:0 8px; color:#fff; paint-order:stroke fill; -webkit-text-stroke:12px #3a0f22; text-shadow:0 7px 20px rgba(0,0,0,0.55); }}
+      .w {{ display:inline-block; margin:0 8px; color:#fff; paint-order:stroke fill; -webkit-text-stroke:12px #2b1a08; text-shadow:0 7px 20px rgba(0,0,0,0.55); }}
       .big .w {{ font-weight:900; font-size:66px; }}
-      .big .w.hl {{ color:#ff9ebb; font-size:72px; }}
+      .big .w.hl {{ color:#ffc93c; font-size:72px; }}
       .small {{ margin-top:14px; }}
-      .small .w {{ font-weight:800; font-size:46px; color:#fff3a8; }}
+      .small .w {{ font-weight:800; font-size:46px; color:#fff; }}
     </style>
   </head>
   <body>
