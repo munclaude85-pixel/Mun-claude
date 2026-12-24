@@ -13,7 +13,7 @@ VIDEOS = {
         "shots": [("b", 0, 0, 3), ("a", 4.4, 3, 4), ("b", 8.5, 7, 4), END],
         "text": [("PAGI SEBELUM KERJA, DAH LEWAT?", "Capai yang ni dulu"),
                  ("Satu bekas, 3 fungsi", "Lembap • Warna • SPF"),
-                 ("Warna dia lembut", "Liputan ringan, nampak asli")],
+                 ("Warna dia lembut", "Liputan ringan, nampak natural")],
         "ask": "NAK PAGI TAK KELAM-KABUT?",
         "ticks": ["Kurang step", "Ada tint", "SPF50+"],
     },
