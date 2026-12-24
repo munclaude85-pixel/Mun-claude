@@ -13,10 +13,10 @@ VIDEOS = {
     "skrip-1-pagi": {
         "style": "pagi", "shots": [("b", 0, 0, 3, 220), ("a", 4.4, 3, 4, 220), ("b", 8.5, 7, 4, 220), ("c", 6, 11, 4, 360)],
         "text": [("PAGI SEBELUM KERJA, DAH LEWAT?", "Capai yang ni dulu"),
-                 ("Satu bekas, 3 fungsi", "Lembap • Warna • SPF"),
+                 ("Satu bekas, 3 fungsi", "Lembap • Warna • SPF50+ PA++++"),
                  ("Warna dia lembut", "Liputan ringan, nampak natural")],
         "ask": "NAK PAGI TAK KELAM-KABUT?",
-        "ticks": ["Kurang step", "Ada tint", "SPF50+"],
+        "ticks": ["Kurang step", "Ada tint", "SPF50+ PA++++"],
     },
     "skrip-2-cuti": {
         "style": "cuti", "shots": [("c", 0, 0, 3, 220), ("a", 1, 3, 4, 220), ("b", 3.5, 7, 4, 220), ("b", 0, 11, 4, 220)],
@@ -24,15 +24,15 @@ VIDEOS = {
                  ("Bekas kecil je", "Muat dalam beg, senang bawa"),
                  ("Berjalan pun ada perlindungan", "SPF50+ PA++++")],
         "ask": "NAK JALAN CUTI, MUKA TETAP SERI?",
-        "ticks": ["Pelembap", "Tint", "SPF50+"],
+        "ticks": ["Pelembap", "Tint", "SPF50+ PA++++"],
     },
     "skrip-3-makmak": {
         "style": "mak", "shots": [("a", 4.4, 0, 3, 220), ("a", 1, 3, 4, 220), ("b", 7, 7, 4, 220), ("c", 8, 11, 4, 220)],
         "text": [("MAK-MAK SIBUK, DIRI SENDIRI LUPA?", "Yang ni untuk awak"),
-                 ("Tak payah layer macam-macam!", "Multifungsi: lembap, tint &amp; SPF sekali sapu"),
+                 ("Tak payah layer macam-macam!", "Multifungsi: lembap, tint &amp; SPF50+ PA++++"),
                  ("Muka nampak sekata", "Kulit rasa lembap")],
         "ask": "MAK PUN NAK NAMPAK SERI, KAN?",
-        "ticks": ["Cepat", "Sekata", "SPF50+"],
+        "ticks": ["Cepat", "Sekata", "SPF50+ PA++++"],
     },
 }
 BEATS = [(0, 3), (3, 4), (7, 4)]
@@ -78,7 +78,7 @@ PAGE = """<!doctype html>
   .pagi .glass {{ border-radius: 30px; }}
   /* cuti: kad macam pelekat */
   .cuti .glass {{ border-radius: 12px; border-width: 5px; border-color: #fff; }}
-  .cuti .ticks {{ flex-direction: row; justify-content: center; align-items: flex-start; gap: 14px; }}
+  .cuti .ticks {{ flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px; }}
   .cuti .tick {{ flex-direction: column; gap: 4px; font-size: 40px; padding: 14px 18px; }}
   /* mak: kad kapsul */
   .mak .glass {{ border-radius: 56px; }}
