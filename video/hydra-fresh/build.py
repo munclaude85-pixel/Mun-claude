@@ -106,7 +106,7 @@ for name, v in VIDEOS.items():
             tw.append(f'tl.fromTo("#m{i}", {{opacity: 0, y: 40}}, {{opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}}, {start});')
             tw.append(f'tl.fromTo("#s{i}", {{opacity: 0}}, {{opacity: 1, duration: 0.25}}, {start + 0.25});')
 
-    body.append(clip("name", 0, 15, 7, "<div>CHARMS HYDRA FRESH<br>TINTED MOISTURISER</div>", "name"))
+    body.append(clip("name", 3, 8, 7, "<div>CHARMS HYDRA FRESH<br>TINTED MOISTURISER</div>", "name"))
     body.append(clip("shade", 11, 4, 2, "", "shade"))
     body.append(clip("ask", 11, 4, 3, f'<div id="askt">{v["ask"]}</div>', "end ask"))
     ticks = "".join(f'<div class="tick" id="t{i}">{TICK}<span>{t}</span></div>' for i, t in enumerate(v["ticks"]))
