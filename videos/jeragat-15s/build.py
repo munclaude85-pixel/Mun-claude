@@ -6,7 +6,7 @@ texts = [
  ("combo",3,2,320,"Haa, cuba combo ni!",""),
  ("essence",5,3,320,"Mula-mula,<br>sapu Essence dulu","Nano Hyaluronic Acid<br>bantu kulit rasa lembap"),
  ("tinted",8,2,320,"Lepas tu,<br>sapu Hydra Tinted","Warna kulit nampak sekata<br>Ada Aloe Vera &amp; Vitamin E"),
- ("iron",10,2,320,"Siap ada Iron Oxides!","Extra lindung muka berjeragat<br>plus SPF50+ PA++++"),
+ ("iron",10,2,320,"Siap ada Iron Oxides!","Bantu lindung dari cahaya<br>yang buat jeragat makin gelap<br>plus SPF50+ PA++++"),
  ("cta",12,3,290,"Kulit nampak<br>lembap &amp; sekata","Cuba tengok<br>beg kuning sekarang 👇"),
 ]
 v = "\n".join(f'      <video id="v-{n}" class="clip" src="assets/{n}.mp4" data-start="{s}" data-duration="{d}" data-track-index="0" muted playsinline></video>' for n,s,d in clips)
