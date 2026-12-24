@@ -13,3 +13,4 @@ cut v2 6.3 2.4 kacau
 cut v4 14.8 2.4 bekas
 # CTA skrin belah dua: essence di atas, tinted di bawah.
 ffmpeg -v error -y -ss 10.6 -t 3 -i "$D/v3.mp4" -ss 17.5 -t 3 -i "$D/v4.mp4" -filter_complex "[0:v]$F,crop=1080:956:0:330[a];[1:v]$F,crop=1080:956:0:520[b];color=white:s=1080x8:r=30:d=3[l];[a][l][b]vstack=3,format=yuv420p" -t 3 -an -c:v libx264 -crf 18 -g 30 assets/belah.mp4
+python3 smooth.py assets/pegang.mp4 assets/kacau.mp4 assets/bekas.mp4 assets/belah.mp4
