@@ -1,8 +1,8 @@
 # Jana index.html: ubah teks atau masa di sini, kemudian jalankan `python3 build.py`.
-clips = [("kering",0,3),("serap",3,2),("essence",5,2),("tinted",7,2.5),("jar",9.5,2.5),("duo",12,3)]
+clips = [("muka",0,3),("serap",3,2),("essence",5,2),("tinted",7,2.5),("jar",9.5,2.5),("duo",12,3)]
 # (id, mula, tempoh, kedudukan atas px, baris besar, baris kecil)
 texts = [
- ("hook",0,3,1150,"Korang! Kulit kering?<br>Jeragat makin nampak? 😩",""),
+ ("hook",0,3,1330,"Korang! Kulit kering?<br>Jeragat makin nampak? 😩",""),
  ("step1a",3,2,240,"Korang, hydrate dulu kulit tu! 💧",""),
  ("step1b",5,2,230,"Korang, hydrate dulu kulit tu! 💧","Pakai Hydrating Essence ni"),
  ("step2a",7,2.5,230,"Jeragat?<br>Takde masalah! ✨","Korang pakai Hydra Tinted ni"),
