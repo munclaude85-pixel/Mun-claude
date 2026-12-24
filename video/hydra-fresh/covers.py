@@ -8,7 +8,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 # nama: (klip, saat, bentuk kad, senget, tajuk, ayat bawah)
 COVERS = {
     "cover-1-pagi": ("a", 6.0, 30, 0, "PAGI SEBELUM<br>KERJA?", "Satu bekas, 3 fungsi"),
-    "cover-2-cuti": ("c", 2.6, 12, -3, "CUTI<br>SEKOLAH?", "Bekas kecil, senang bawa"),
+    "cover-2-cuti": ("c", 2.6, 12, -3, "PAKAI NI KALAU<br>NAK BERCUTI", "Bekas kecil, senang bawa"),
     "cover-3-makmak": ("b", 10.2, 60, 0, "MAK-MAK<br>SIBUK?", "Tak payah layer<br>macam-macam!"),
 }
 PAGE = """<!doctype html><meta charset="utf-8"><style>
@@ -26,7 +26,7 @@ img {{ position: absolute; left: 0; top: 220px; width: 1080px; height: 1920px; }
           backdrop-filter: blur(20px); border: 4px solid rgba(255,255,255,.9);
           box-shadow: inset 0 2px 20px rgba(255,255,255,.55), 0 12px 34px rgba(60,40,0,.22);
           -webkit-text-stroke: 12px #3b2a12; paint-order: stroke fill; }}
-.title {{ color: #fff; font-weight: 900; font-size: 104px; line-height: 1.08; padding: 30px 48px; }}
+.title {{ color: #fff; font-weight: 900; font-size: 92px; line-height: 1.08; padding: 30px 48px; }}
 .sub {{ color: #ffe14d; font-weight: 700; font-size: 50px; padding: 18px 36px; }}
 </style>
 <img src="{frame}"><div class="fade"></div>
