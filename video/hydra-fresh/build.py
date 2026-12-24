@@ -22,7 +22,7 @@ VIDEOS = {
         "text": [("CUTI SEKOLAH, ANAK AJAK JALAN?", "Jangan lupa jaga muka"),
                  ("Bekas kecil je", "Muat dalam beg, senang bawa"),
                  ("Berjalan pun ada perlindungan", "SPF50+ PA++++")],
-        "ask": "NAK BAWA BARANG LEBIH SIKIT?",
+        "ask": "NAK JALAN CUTI, MUKA TETAP SERI?",
         "ticks": ["Pelembap", "Tint", "SPF"],
     },
     "skrip-3-makmak": {
