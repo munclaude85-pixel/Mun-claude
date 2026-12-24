@@ -10,7 +10,7 @@ for path in sys.argv[1:]:
         ok, f = cap.read()
         if not ok: break
         y, cr, cb = cv2.split(cv2.cvtColor(f, cv2.COLOR_BGR2YCrCb))
-        m = ((cr > 139) & (cr < 180) & (cb > 80) & (cb < 128) & (y > 35) & (y < 215)).astype(np.uint8) * 255
+        m = ((cr > 139) & (cr < 180) & (cb > 80) & (cb < 128) & (y > 35) & (y < 180)).astype(np.uint8) * 255
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((9,9), np.uint8))
         m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((21,21), np.uint8))
         m = cv2.GaussianBlur(m, (31,31), 0).astype(np.float32)[..., None] / 255 * 0.95
