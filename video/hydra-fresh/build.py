@@ -23,7 +23,7 @@ VIDEOS = {
                  ("Bekas kecil je", "Muat dalam beg, senang bawa"),
                  ("Berjalan pun ada perlindungan", "SPF50+ PA++++")],
         "ask": "NAK JALAN CUTI, MUKA TETAP SERI?",
-        "ticks": ["Pelembap", "Tint", "SPF"],
+        "ticks": ["Pelembap", "Tint", "SPF50+"],
     },
     "skrip-3-makmak": {
         "shots": [("a", 0, 0, 3), ("a", 1, 3, 4), ("a", 4.4, 7, 4), END],
