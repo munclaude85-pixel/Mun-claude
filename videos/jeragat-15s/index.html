@@ -11,20 +11,22 @@
       video { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; z-index:0; }
       .text { position:absolute; left:100px; width:880px; z-index:1; text-align:center; }
       .in { display:flex; flex-direction:column; align-items:center; gap:18px; }
-      .big { background:#fff; color:#2b1a12; font-weight:900; font-size:60px; line-height:1.3; padding:26px 36px; border-radius:30px; }
-      .small { background:#f6c945; color:#2b1a12; font-weight:700; font-size:46px; line-height:1.3; padding:16px 30px; border-radius:22px; }
+      .big, .small { color:#fff; line-height:1.25; paint-order:stroke fill; -webkit-text-stroke:12px #24140d; text-shadow:0 6px 18px rgba(0,0,0,0.55); }
+      .big { font-weight:900; font-size:66px; }
+      .small { color:#ffd84d; font-weight:900; font-size:50px; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
-      <video id="v-muka" class="clip" src="assets/muka.mp4" data-start="0" data-duration="3" data-track-index="0" muted playsinline></video>
+      <video id="v-kering" class="clip" src="assets/kering.mp4" data-start="0" data-duration="1.4" data-track-index="0" muted playsinline></video>
+      <video id="v-muka" class="clip" src="assets/muka.mp4" data-start="1.4" data-duration="1.6" data-track-index="0" muted playsinline></video>
       <video id="v-duo1" class="clip" src="assets/duo1.mp4" data-start="3" data-duration="2" data-track-index="0" muted playsinline></video>
       <video id="v-serap" class="clip" src="assets/serap.mp4" data-start="5" data-duration="1.5" data-track-index="0" muted playsinline></video>
       <video id="v-essence" class="clip" src="assets/essence.mp4" data-start="6.5" data-duration="2" data-track-index="0" muted playsinline></video>
       <video id="v-tinted" class="clip" src="assets/tinted.mp4" data-start="8.5" data-duration="1.5" data-track-index="0" muted playsinline></video>
       <video id="v-jar" class="clip" src="assets/jar.mp4" data-start="10" data-duration="2" data-track-index="0" muted playsinline></video>
       <video id="v-duo" class="clip" src="assets/duo.mp4" data-start="12" data-duration="3" data-track-index="0" muted playsinline></video>
-      <div id="t-hook" class="clip text" style="top:1330px" data-start="0" data-duration="3" data-track-index="1"><div class="in"><p class="big">Kulit kering, jeragat<br>pula makin jelas?</p></div></div>
+      <div id="t-hook" class="clip text" style="top:170px" data-start="0" data-duration="3" data-track-index="1"><div class="in"><p class="big">Kulit kering, jeragat<br>pula makin jelas?</p></div></div>
       <div id="t-combo" class="clip text" style="top:230px" data-start="3" data-duration="2" data-track-index="1"><div class="in"><p class="big">Haa, cuba combo ni!</p></div></div>
       <div id="t-essence" class="clip text" style="top:230px" data-start="5" data-duration="3.5" data-track-index="1"><div class="in"><p class="big">Mula-mula,<br>sapu Essence dulu</p><p class="small">Nano Hyaluronic Acid<br>bantu kulit rasa lembap</p></div></div>
       <div id="t-tinted" class="clip text" style="top:230px" data-start="8.5" data-duration="3.5" data-track-index="1"><div class="in"><p class="big">Lepas tu,<br>sapu Hydra Tinted</p><p class="small">Warna kulit nampak sekata<br>Ada Aloe Vera, Vitamin E<br>dan SPF50+ PA++++</p></div></div>
