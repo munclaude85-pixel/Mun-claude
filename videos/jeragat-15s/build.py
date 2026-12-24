@@ -1,13 +1,12 @@
 # Jana index.html: ubah teks atau masa di sini, kemudian jalankan `python3 build.py`.
-clips = [("muka",0,3),("serap",3,2),("essence",5,2),("tinted",7,2.5),("jar",9.5,2.5),("duo",12,3)]
+clips = [("muka",0,3),("duo1",3,2),("serap",5,1.5),("essence",6.5,2),("tinted",8.5,1.5),("jar",10,2),("duo",12,3)]
 # (id, mula, tempoh, kedudukan atas px, baris besar, baris kecil)
 texts = [
- ("hook",0,3,1330,"Korang! Kulit kering?<br>Jeragat makin nampak? 😩",""),
- ("step1a",3,2,240,"Hydrate dulu kulit tu! 💧",""),
- ("step1b",5,2,230,"Hydrate dulu kulit tu! 💧","Pakai Hydrating Essence ni"),
- ("step2a",7,2.5,230,"Jeragat?<br>Takde masalah! ✨","Pakai Hydra Tinted ni"),
- ("step2b",9.5,2.5,230,"Siapa cakap tinted ringan tak power? 😍","Glow + SPF50+ PA++++"),
- ("cta",12,3,230,"Mesti nak cuba combo ni kan?","Tekan beg kuning 👇"),
+ ("hook",0,3,1330,"Kulit kering, jeragat<br>pula makin jelas?",""),
+ ("combo",3,2,230,"Haa, cuba combo ni!",""),
+ ("essence",5,3.5,230,"Mula-mula,<br>sapu Essence dulu","Nano Hyaluronic Acid<br>bantu kulit rasa lembap"),
+ ("tinted",8.5,3.5,230,"Lepas tu,<br>sapu Hydra Tinted","Warna kulit nampak sekata<br>Ada Aloe Vera, Vitamin E<br>dan SPF50+ PA++++"),
+ ("cta",12,3,230,"Kulit nampak<br>lembap &amp; sekata","Cuba tengok<br>beg kuning sekarang 👇"),
 ]
 v = "\n".join(f'      <video id="v-{n}" class="clip" src="assets/{n}.mp4" data-start="{s}" data-duration="{d}" data-track-index="0" muted playsinline></video>' for n,s,d in clips)
 t = "\n".join(f'      <div id="t-{i}" class="clip text" style="top:{y}px" data-start="{s}" data-duration="{d}" data-track-index="1"><div class="in"><p class="big">{a}</p>' + (f'<p class="small">{b}</p>' if b else '') + '</div></div>' for i,s,d,y,a,b in texts)

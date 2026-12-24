@@ -18,26 +18,25 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
       <video id="v-muka" class="clip" src="assets/muka.mp4" data-start="0" data-duration="3" data-track-index="0" muted playsinline></video>
-      <video id="v-serap" class="clip" src="assets/serap.mp4" data-start="3" data-duration="2" data-track-index="0" muted playsinline></video>
-      <video id="v-essence" class="clip" src="assets/essence.mp4" data-start="5" data-duration="2" data-track-index="0" muted playsinline></video>
-      <video id="v-tinted" class="clip" src="assets/tinted.mp4" data-start="7" data-duration="2.5" data-track-index="0" muted playsinline></video>
-      <video id="v-jar" class="clip" src="assets/jar.mp4" data-start="9.5" data-duration="2.5" data-track-index="0" muted playsinline></video>
+      <video id="v-duo1" class="clip" src="assets/duo1.mp4" data-start="3" data-duration="2" data-track-index="0" muted playsinline></video>
+      <video id="v-serap" class="clip" src="assets/serap.mp4" data-start="5" data-duration="1.5" data-track-index="0" muted playsinline></video>
+      <video id="v-essence" class="clip" src="assets/essence.mp4" data-start="6.5" data-duration="2" data-track-index="0" muted playsinline></video>
+      <video id="v-tinted" class="clip" src="assets/tinted.mp4" data-start="8.5" data-duration="1.5" data-track-index="0" muted playsinline></video>
+      <video id="v-jar" class="clip" src="assets/jar.mp4" data-start="10" data-duration="2" data-track-index="0" muted playsinline></video>
       <video id="v-duo" class="clip" src="assets/duo.mp4" data-start="12" data-duration="3" data-track-index="0" muted playsinline></video>
-      <div id="t-hook" class="clip text" style="top:1330px" data-start="0" data-duration="3" data-track-index="1"><div class="in"><p class="big">Korang! Kulit kering?<br>Jeragat makin nampak? 😩</p></div></div>
-      <div id="t-step1a" class="clip text" style="top:240px" data-start="3" data-duration="2" data-track-index="1"><div class="in"><p class="big">Hydrate dulu kulit tu! 💧</p></div></div>
-      <div id="t-step1b" class="clip text" style="top:230px" data-start="5" data-duration="2" data-track-index="1"><div class="in"><p class="big">Hydrate dulu kulit tu! 💧</p><p class="small">Pakai Hydrating Essence ni</p></div></div>
-      <div id="t-step2a" class="clip text" style="top:230px" data-start="7" data-duration="2.5" data-track-index="1"><div class="in"><p class="big">Jeragat?<br>Takde masalah! ✨</p><p class="small">Pakai Hydra Tinted ni</p></div></div>
-      <div id="t-step2b" class="clip text" style="top:230px" data-start="9.5" data-duration="2.5" data-track-index="1"><div class="in"><p class="big">Siapa cakap tinted ringan tak power? 😍</p><p class="small">Glow + SPF50+ PA++++</p></div></div>
-      <div id="t-cta" class="clip text" style="top:230px" data-start="12" data-duration="3" data-track-index="1"><div class="in"><p class="big">Mesti nak cuba combo ni kan?</p><p class="small">Tekan beg kuning 👇</p></div></div>
+      <div id="t-hook" class="clip text" style="top:1330px" data-start="0" data-duration="3" data-track-index="1"><div class="in"><p class="big">Kulit kering, jeragat<br>pula makin jelas?</p></div></div>
+      <div id="t-combo" class="clip text" style="top:230px" data-start="3" data-duration="2" data-track-index="1"><div class="in"><p class="big">Haa, cuba combo ni!</p></div></div>
+      <div id="t-essence" class="clip text" style="top:230px" data-start="5" data-duration="3.5" data-track-index="1"><div class="in"><p class="big">Mula-mula,<br>sapu Essence dulu</p><p class="small">Nano Hyaluronic Acid<br>bantu kulit rasa lembap</p></div></div>
+      <div id="t-tinted" class="clip text" style="top:230px" data-start="8.5" data-duration="3.5" data-track-index="1"><div class="in"><p class="big">Lepas tu,<br>sapu Hydra Tinted</p><p class="small">Warna kulit nampak sekata<br>Ada Aloe Vera, Vitamin E<br>dan SPF50+ PA++++</p></div></div>
+      <div id="t-cta" class="clip text" style="top:230px" data-start="12" data-duration="3" data-track-index="1"><div class="in"><p class="big">Kulit nampak<br>lembap &amp; sekata</p><p class="small">Cuba tengok<br>beg kuning sekarang 👇</p></div></div>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused:true });
       tl.fromTo("#t-hook .in", {opacity:0, y:40, scale:0.92}, {opacity:1, y:0, scale:1, duration:0.3, ease:"back.out(1.6)"}, 0);
-      tl.fromTo("#t-step1a .in", {opacity:0, y:40, scale:0.92}, {opacity:1, y:0, scale:1, duration:0.3, ease:"back.out(1.6)"}, 3);
-      tl.fromTo("#t-step1b .in", {opacity:0, y:40, scale:0.92}, {opacity:1, y:0, scale:1, duration:0.3, ease:"back.out(1.6)"}, 5);
-      tl.fromTo("#t-step2a .in", {opacity:0, y:40, scale:0.92}, {opacity:1, y:0, scale:1, duration:0.3, ease:"back.out(1.6)"}, 7);
-      tl.fromTo("#t-step2b .in", {opacity:0, y:40, scale:0.92}, {opacity:1, y:0, scale:1, duration:0.3, ease:"back.out(1.6)"}, 9.5);
+      tl.fromTo("#t-combo .in", {opacity:0, y:40, scale:0.92}, {opacity:1, y:0, scale:1, duration:0.3, ease:"back.out(1.6)"}, 3);
+      tl.fromTo("#t-essence .in", {opacity:0, y:40, scale:0.92}, {opacity:1, y:0, scale:1, duration:0.3, ease:"back.out(1.6)"}, 5);
+      tl.fromTo("#t-tinted .in", {opacity:0, y:40, scale:0.92}, {opacity:1, y:0, scale:1, duration:0.3, ease:"back.out(1.6)"}, 8.5);
       tl.fromTo("#t-cta .in", {opacity:0, y:40, scale:0.92}, {opacity:1, y:0, scale:1, duration:0.3, ease:"back.out(1.6)"}, 12);
       window.__timelines["main"] = tl;
     </script>
