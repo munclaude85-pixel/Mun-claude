@@ -28,7 +28,7 @@ VIDEOS = {
     },
     "skrip-3-makmak": {
         "style": "mak", "shots": [("a", 4.4, 0, 3, 220), ("a", 1, 3, 4, 220), ("b", 7, 7, 4, 220), ("c", 8, 11, 4, 220)],
-        "text": [("MAK-MAK SIBUK, MUKA NAMPAK KUSAM?", "Yang ni untuk awak"),
+        "text": [("MAK-MAK SIBUK, NAK NAMPAK SERI JUGA?", "Yang ni memang untuk awak"),
                  ("Tak payah layer macam-macam!", "Multifungsi: lembap, tint &amp; SPF50+ PA++++"),
                  ("Muka nampak sekata", "Kulit rasa lembap")],
         "ask": "MAK PUN NAK NAMPAK SERI, KAN?",
