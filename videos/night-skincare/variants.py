@@ -54,7 +54,7 @@ B["b-tekstur"]=(6.5,3.3,scene("b-tekstur",3.3,"",
   clip("p3",3.3,"top:1150px;width:760px",tag("Lembut &amp; senang sapu",40,"dark"),1.0),
   'pop("#p1 > div",.05);pop("#p3 > div",1.0);'))
 B["b-review"]=(9.8,2.7,scene("b-review",2.7,"#bg2{position:absolute;inset:0;background:linear-gradient(#3a2c22,#1d1712)}",
-  '<div id="bg2"></div>'+top("r1",2.7,tag("Review sebenar pembeli",50,"tag gold"))+
+  '<div id="bg2"></div>'+top("r1",2.7,tag("Review pembeli sebenar",50,"tag gold"))+
   clip("r2",2.7,"top:540px;left:130px;width:820px",'<div id="card" style="background:#fff;border-radius:24px;padding:16px"><img src="assets/review-real.jpg" alt="" style="width:100%;display:block"></div>')+
   clip("r3",2.7,"top:860px",'<div style="font-size:28px;line-height:1.3">*Pengalaman pengguna.<br>Hasil berbeza ikut individu.</div>'),
   'pop("#r1 > div",0);pop("#card",.2);'))
