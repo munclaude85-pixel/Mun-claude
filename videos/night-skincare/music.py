@@ -29,10 +29,12 @@ while at<D:
 m*=np.minimum(1,(D-t)/1.2)
 save('assets/music.wav',m)
 s=np.zeros(n)
-def whoosh(at):
-    L=int(0.4*sr); x=np.arange(L)/L
-    nz=np.convolve(rng.standard_normal(L),np.ones(12)/12,'same')
-    put(s,at-0.2,0.35*nz*np.sin(np.pi*x)**3)
-for c in (3.2,6.8,11.4,16.0): whoosh(c)
+def tap(at,g=1.0):
+    # short fingernail tap on a jar: click of noise plus two damped resonances
+    x=np.arange(int(0.07*sr))/sr
+    click=np.diff(rng.standard_normal(len(x)+1))*np.exp(-x*900)
+    body=np.sin(2*np.pi*1150*x)*np.exp(-x*95)+0.6*np.sin(2*np.pi*2700*x)*np.exp(-x*140)
+    put(s,at,g*(0.32*body+0.14*click))
+for c in (3.2,6.8,11.4,16.0): tap(c-0.1); tap(c+0.04,0.8)
 for c in (7.7,8.7,9.7,11.7,13.0,14.3): put(s,c,0.14*tone(880,0.3,dec=14)+0.07*tone(1320,0.3,dec=14))
 save('assets/sfx.wav',s)
