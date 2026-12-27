@@ -1,4 +1,4 @@
-# Blur the background of the footage and lightly smooth skin on the hand.
+# Blur the background of the footage.
 import sys, subprocess, numpy as np, cv2
 from rembg import new_session, remove
 from PIL import Image
@@ -52,10 +52,6 @@ for k, b in enumerate(frames):
     ff = f.astype(np.float32)
     num = cv2.GaussianBlur(ff*w[...,None], (0,0), 14); den = cv2.GaussianBlur(w, (0,0), 14)[...,None]
     bg = np.where(den > 0.02, num/np.maximum(den,1e-3), cv2.GaussianBlur(ff,(0,0),14))
-    # smoothing follows the steadied mask, so it cannot switch on and off between frames
-    ycc = cv2.cvtColor(f, cv2.COLOR_BGR2YCrCb).astype(np.float32)
-    skin = np.clip((ycc[...,1]-134)/10,0,1)*np.clip((ycc[...,2]-78)/10,0,1)*np.clip((140-ycc[...,2])/10,0,1)
-    skin = (cv2.GaussianBlur(skin,(0,0),8)*a[...,0]*0.55)[...,None]
-    fg = f*(1-skin) + cv2.bilateralFilter(f, 9, 30, 7)*skin
+    fg = f   # the hand is left untouched; only the background is blurred
     wr.stdin.write(np.clip(fg*a + bg*(1-a), 0, 255).astype(np.uint8).tobytes())
 wr.stdin.close(); wr.wait()
