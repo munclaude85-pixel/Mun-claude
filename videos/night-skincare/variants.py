@@ -25,7 +25,7 @@ def cta(name,dur,headline):
     return scene(name,dur,"",body,'pop("#c-top > div",.05);pop("#c-bot > div",.2);')
 def build(folder, scenes, vids, tings, click_at):
     os.makedirs(folder+"/compositions",exist_ok=True); os.makedirs(folder+"/assets",exist_ok=True); os.makedirs(folder+"/renders",exist_ok=True)
-    for f in ("gsap.min.js","footage-blur.mp4","tekstur.mp4","review2.jpg"): shutil.copy("assets/"+f, folder+"/assets/"+f)
+    for f in ("gsap.min.js","footage-blur.mp4","tekstur.mp4","review-real.jpg"): shutil.copy("assets/"+f, folder+"/assets/"+f)
     for f in ("hyperframes.json","package.json",".gitignore"): shutil.copy(f, folder+"/"+f)
     sfx(folder+"/assets/sfx.wav", tings, click_at)
     for k,(a,d,h) in scenes.items(): open(f"{folder}/compositions/{k}.html","w").write(h)
@@ -54,8 +54,8 @@ B["b-tekstur"]=(6.5,3.3,scene("b-tekstur",3.3,"",
   clip("p3",3.3,"top:1150px;width:760px",tag("Lembut &amp; senang sapu",40,"dark"),1.0),
   'pop("#p1 > div",.05);pop("#p3 > div",1.0);'))
 B["b-review"]=(9.8,2.7,scene("b-review",2.7,"#bg2{position:absolute;inset:0;background:linear-gradient(#3a2c22,#1d1712)}",
-  '<div id="bg2"></div>'+top("r1",2.7,tag("Pengguna kata:",54,"tag gold"))+
-  clip("r2",2.7,"top:560px;left:150px;width:750px",'<div id="card" style="background:#fff;border-radius:24px;padding:16px"><img src="assets/review2.jpg" alt="" style="width:100%;display:block"></div>')+
+  '<div id="bg2"></div>'+top("r1",2.7,tag("Review sebenar pembeli",50,"tag gold"))+
+  clip("r2",2.7,"top:540px;left:130px;width:820px",'<div id="card" style="background:#fff;border-radius:24px;padding:16px"><img src="assets/review-real.jpg" alt="" style="width:100%;display:block"></div>')+
   clip("r3",2.7,"top:860px",'<div style="font-size:28px;line-height:1.3">*Pengalaman pengguna.<br>Hasil berbeza ikut individu.</div>'),
   'pop("#r1 > div",0);pop("#card",.2);'))
 B["b-cta"]=(12.5,2.5,cta("b-cta",2.5,"Malam ni<br>"+brown("jangan skip lagi")))

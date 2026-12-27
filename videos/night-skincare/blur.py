@@ -21,7 +21,25 @@ def rawmask(f):
     hand = cv2.morphologyEx(hand, cv2.MORPH_CLOSE, np.ones((31,31),np.uint8))
     cnt, _ = cv2.findContours(hand, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     cv2.drawContours(hand, cnt, -1, 255, -1)
-    return np.maximum((m*255).astype(np.uint8), hand)
+    base = np.maximum((m*255).astype(np.uint8), hand)
+    return refine(f, base)
+
+def refine(f, base):
+    # follow the real edges of the fingers (shaded sides were being left to the blur)
+    sm = cv2.resize(f, (W//2, H//2)); b = cv2.resize(base, (W//2, H//2)) > 127
+    k = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+    u = b.astype(np.uint8)
+    g = np.full(u.shape, cv2.GC_BGD, np.uint8)
+    g[cv2.dilate(u, k(61)) > 0] = cv2.GC_PR_BGD
+    g[b] = cv2.GC_PR_FGD
+    g[cv2.erode(u, k(17)) > 0] = cv2.GC_FGD
+    cv2.setRNGSeed(1)
+    cv2.grabCut(sm, g, None, np.zeros((1,65)), np.zeros((1,65)), 4, cv2.GC_INIT_WITH_MASK)
+    cut = ((g == cv2.GC_FGD) | (g == cv2.GC_PR_FGD)).astype(np.uint8)
+    cut = cv2.morphologyEx(cut, cv2.MORPH_CLOSE, k(9))
+    # never smaller than before, and a few pixels of margin so no edge is eaten
+    out = cv2.dilate(cut | u, k(7))
+    return cv2.resize(out*255, (W, H), interpolation=cv2.INTER_LINEAR)
 
 # pass 1: a mask for every frame the edit plays
 RANGES = [(58,172),(238,382)]
