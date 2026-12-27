@@ -53,7 +53,7 @@ S["cta"]=(16.0,4.0,scene("cta",4.0,"",
  'pop("#cta-top > div",.05);\npop("#cta-bot > div",.5);\ntl.fromTo("#cta-btn",{scale:.9},{scale:1.06,duration:.4,yoyo:true,repeat:3,ease:"sine.inOut"},1.2);'))
 for k,(a,d,h) in S.items(): open(f"compositions/{k}.html","w").write(h)
 vids=[("v1",0,3.2,8.0),("v2",3.2,3.6,2.0),("v3",16.0,4.0,8.6)]
-v="".join(f'<video id="{i}" class="clip" src="assets/footage.mp4" muted playsinline data-start="{a}" data-duration="{d}" data-media-start="{m}" data-track-index="0"></video>\n' for i,a,d,m in vids)
+v="".join(f'<video id="{i}" class="clip" src="assets/footage-blur.mp4" muted playsinline data-start="{a}" data-duration="{d}" data-media-start="{m}" data-track-index="0"></video>\n' for i,a,d,m in vids)
 hosts="".join(f'<div id="{k}" data-composition-id="{k}" data-composition-src="compositions/{k}.html" data-start="{a}" data-duration="{d}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>\n' for k,(a,d,_) in S.items())
 open("index.html","w").write(f'''<!doctype html>
 <html lang="ms">
