@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ms">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="assets/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#1d1712}#root{position:relative;width:1080px;height:1920px}video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}#root>div{position:absolute;inset:0;z-index:5}</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20.0" data-width="1080" data-height="1920">
+<video id="v1" class="clip" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="3.2" data-media-start="8.0" data-track-index="0"></video>
+<video id="v2" class="clip" src="assets/footage.mp4" muted playsinline data-start="3.2" data-duration="3.6" data-media-start="2.0" data-track-index="0"></video>
+<video id="v3" class="clip" src="assets/footage.mp4" muted playsinline data-start="16.0" data-duration="4.0" data-media-start="8.6" data-track-index="0"></video>
+<div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="kenapa" data-composition-id="kenapa" data-composition-src="compositions/kenapa.html" data-start="3.2" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="bahan" data-composition-id="bahan" data-composition-src="compositions/bahan.html" data-start="6.8" data-duration="4.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="review" data-composition-id="review" data-composition-src="compositions/review.html" data-start="11.4" data-duration="4.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="16.0" data-duration="4.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<audio id="music" src="assets/music.wav" data-start="0" data-duration="20.0" data-track-index="2" data-volume="1"></audio>
+<audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="20.0" data-track-index="3" data-volume="1"></audio>
+</div>
+<script>window.__timelines=window.__timelines||{};window.__timelines["main"]=gsap.timeline({paused:true});</script>
+</body></html>

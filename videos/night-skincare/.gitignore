@@ -1,0 +1,6 @@
+# media and outputs stay out of git (public repo: customer reviews, raw footage)
+assets/
+renders/
+snapshots/
+.hyperframes/
+node_modules/
