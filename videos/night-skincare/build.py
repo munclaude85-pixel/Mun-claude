@@ -62,7 +62,7 @@ open("index.html","w").write(f'''<!doctype html>
 <style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:1080px;height:1920px;overflow:hidden;background:#1d1712}}#root{{position:relative;width:1080px;height:1920px}}video{{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}}#root>div{{position:absolute;inset:0;z-index:5}}</style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1080" data-height="1920">
-{v}{hosts}<audio id="music" src="assets/music.wav" data-start="0" data-duration="{D}" data-track-index="2" data-volume="1"></audio>
+
 <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="{D}" data-track-index="3" data-volume="1"></audio>
 </div>
 <script>window.__timelines=window.__timelines||{{}};window.__timelines["main"]=gsap.timeline({{paused:true}});</script>
