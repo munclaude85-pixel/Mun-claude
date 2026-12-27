@@ -25,11 +25,11 @@ def cta(name,dur,headline):
     return scene(name,dur,"",body,'pop("#c-top > div",.05);pop("#c-bot > div",.2);')
 def build(folder, scenes, vids, tings, click_at):
     os.makedirs(folder+"/compositions",exist_ok=True); os.makedirs(folder+"/assets",exist_ok=True); os.makedirs(folder+"/renders",exist_ok=True)
-    for f in ("gsap.min.js","footage-blur.mp4","produk.jpg","review2.jpg"): shutil.copy("assets/"+f, folder+"/assets/"+f)
+    for f in ("gsap.min.js","footage-blur.mp4","tekstur.mp4","review2.jpg"): shutil.copy("assets/"+f, folder+"/assets/"+f)
     for f in ("hyperframes.json","package.json",".gitignore"): shutil.copy(f, folder+"/"+f)
     sfx(folder+"/assets/sfx.wav", tings, click_at)
     for k,(a,d,h) in scenes.items(): open(f"{folder}/compositions/{k}.html","w").write(h)
-    v="".join(f'<video id="v{i}" class="clip" src="assets/footage-blur.mp4" muted playsinline data-start="{a}" data-duration="{d}" data-media-start="{m}" data-track-index="0"></video>\n' for i,(a,d,m) in enumerate(vids,1))
+    v="".join(f'<video id="v{i}" class="clip" src="assets/{(x[0] if x else "footage-blur.mp4")}" muted playsinline data-start="{a}" data-duration="{d}" data-media-start="{m}" data-track-index="0"></video>\n' for i,(a,d,m,*x) in enumerate(vids,1))
     hosts="".join(f'<div id="{k}" data-composition-id="{k}" data-composition-src="compositions/{k}.html" data-start="{a}" data-duration="{d}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>\n' for k,(a,d,_) in scenes.items())
     page=open("index.html").read(); head=page[:page.index('<div id="root"')]
     open(folder+"/index.html","w").write(head+f'''<div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1080" data-height="1920">
@@ -49,18 +49,17 @@ B["b-sebab"]=(3.2,3.3,scene("b-sebab",3.3,"",
   top("s1",3.3,tag("Mungkin malam tadi<br>awak "+brown("skip skincare"),52))+
   low("s2",3.3,tag("Masa tidur, kulit perlukan<br>"+gold("kelembapan"),42,"dark"),1.2),
   'pop("#s1 > div",.05);pop("#s2 > div",1.2);'))
-B["b-produk"]=(6.5,3.3,scene("b-produk",3.3,"#bg{position:absolute;inset:0;background:#f3e9dc}#ph{width:720px;border-radius:32px;display:block;margin:0 auto;box-shadow:0 20px 60px rgba(60,40,20,.25)}",
-  '<div id="bg"></div>'+top("p1",3.3,tag("Cuba night cream ni",52,"tag gold"))+
-  clip("p2",3.3,"top:410px",'<img id="ph" src="assets/produk.jpg" alt="">')+
-  clip("p3",3.3,"top:1080px",tag("Ringan &amp; tak melekit",40,"dark"),1.0),
-  'pop("#p1 > div",.05);tl.fromTo("#ph",{scale:.93},{scale:1,duration:3.2,ease:"none"},0);pop("#p3 > div",1.0);'))
+B["b-tekstur"]=(6.5,3.3,scene("b-tekstur",3.3,"",
+  top("p1",3.3,tag("Tengok tekstur dia",54,"tag gold"))+
+  clip("p3",3.3,"top:1150px;width:760px",tag("Lembut &amp; senang sapu",40,"dark"),1.0),
+  'pop("#p1 > div",.05);pop("#p3 > div",1.0);'))
 B["b-review"]=(9.8,2.7,scene("b-review",2.7,"#bg2{position:absolute;inset:0;background:linear-gradient(#3a2c22,#1d1712)}",
   '<div id="bg2"></div>'+top("r1",2.7,tag("Pengguna kata:",54,"tag gold"))+
   clip("r2",2.7,"top:560px;left:150px;width:750px",'<div id="card" style="background:#fff;border-radius:24px;padding:16px"><img src="assets/review2.jpg" alt="" style="width:100%;display:block"></div>')+
   clip("r3",2.7,"top:860px",'<div style="font-size:28px;line-height:1.3">*Pengalaman pengguna.<br>Hasil berbeza ikut individu.</div>'),
   'pop("#r1 > div",0);pop("#card",.2);'))
 B["b-cta"]=(12.5,2.5,cta("b-cta",2.5,"Malam ni<br>"+brown("jangan skip lagi")))
-build("../night-skincare-b", B, [(0,3.2,8.0),(3.2,3.3,2.0),(12.5,2.5,9.8)], (0.05,1.0,3.2,4.4,6.5,7.5,9.8,10.0,12.5), 13.0)
+build("../night-skincare-b", B, [(0,3.2,8.0),(3.2,3.3,2.0),(6.5,3.3,0,"tekstur.mp4"),(12.5,2.5,9.8)], (0.05,1.0,3.2,4.4,6.5,7.5,9.8,10.0,12.5), 13.0)
 
 # C: three reasons
 C={}
