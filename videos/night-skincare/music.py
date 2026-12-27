@@ -31,4 +31,11 @@ save('assets/music.wav',m)
 s=np.zeros(n)
 # one ding for every scene change and every line of text, the same sound as the ingredient lines
 for c in (3.2,6.8,7.7,8.7,9.7,11.4,11.7,13.0,14.3,16.0): put(s,c,0.14*tone(880,0.3,dec=14)+0.07*tone(1320,0.3,dec=14))
+# hook: ting on the headline and again on "awet muda"
+for c in (0.05,0.85): put(s,c,0.14*tone(880,0.3,dec=14)+0.07*tone(1320,0.3,dec=14))
+# button click (press + release) when "Tekan beg kuning" appears
+def click(at,g,f):
+    x=np.arange(int(0.03*sr))/sr
+    put(s,at,g*(0.3*np.diff(rng.standard_normal(len(x)+1))*np.exp(-x*500)+0.45*np.sin(2*np.pi*f*x)*np.exp(-x*260)))
+click(16.55,1.0,1800); click(16.63,0.7,2400)
 save('assets/sfx.wav',s)
