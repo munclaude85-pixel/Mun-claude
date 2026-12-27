@@ -49,7 +49,7 @@ S["review"]=(11.4,4.6,scene("review",4.6,"#bg2{position:absolute;inset:0;backgro
  'pop("#rv-title > div",0);\npop("#rv1",.3);pop("#rv2",1.6);pop("#rv3",2.9);'))
 S["cta"]=(16.0,4.0,scene("cta",4.0,"",
  clip("cta-top",4,"top:295px",'<div class="tag" style="font-size:56px">Mula night routine<br><span style="color:#b5651d">MALAM NI</span></div>')+
- clip("cta-bot",4,"top:520px",'<div class="dark" style="font-size:36px">CHARMS Advance Night Spa</div><br><div id="cta-btn" class="tag gold" style="font-size:52px;margin-top:18px">Tekan beg kuning</div>',0.5),
+ clip("cta-bot",4,"top:520px",'<div class="dark" style="font-size:36px">CHARMS Advance Night Spa</div><br><div id="cta-btn" class="tag gold" style="font-size:52px;margin-top:18px">Tekan beg kuning<br>SEKARANG</div>',0.5),
  'pop("#cta-top > div",.05);\npop("#cta-bot > div",.5);\ntl.fromTo("#cta-btn",{scale:.9},{scale:1.06,duration:.4,yoyo:true,repeat:3,ease:"sine.inOut"},1.2);'))
 for k,(a,d,h) in S.items(): open(f"compositions/{k}.html","w").write(h)
 vids=[("v1",0,3.2,8.0),("v2",3.2,3.6,2.0),("v3",16.0,4.0,8.6)]
@@ -62,8 +62,7 @@ open("index.html","w").write(f'''<!doctype html>
 <style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:1080px;height:1920px;overflow:hidden;background:#1d1712}}#root{{position:relative;width:1080px;height:1920px}}video{{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}}#root>div{{position:absolute;inset:0;z-index:5}}</style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1080" data-height="1920">
-
-<audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="{D}" data-track-index="3" data-volume="1"></audio>
+{v}{hosts}<audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="{D}" data-track-index="3" data-volume="1"></audio>
 </div>
 <script>window.__timelines=window.__timelines||{{}};window.__timelines["main"]=gsap.timeline({{paused:true}});</script>
 </body></html>
