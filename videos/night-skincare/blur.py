@@ -24,6 +24,37 @@ def rawmask(f):
     base = np.maximum((m*255).astype(np.uint8), hand)
     return refine(f, base)
 
+# the Advance Night Spa box stays sharp: find it in every frame by matching its print
+# against frame 300, then move the outline drawn on that frame along with it
+BOX = np.float32([(60,633),(455,685),(534,740),(515,1020),(43,1010),(40,920),(55,695)])
+_ref = subprocess.run(["ffmpeg","-v","error","-i",src,"-vf","select=eq(n\\,300)","-frames:v","1",
+    "-f","rawvideo","-pix_fmt","gray","-"], capture_output=True).stdout
+_ref = np.frombuffer(_ref, np.uint8).reshape(H, W)
+_sift = cv2.SIFT_create(contrastThreshold=0.02)
+_roi = np.zeros((H,W), np.uint8); cv2.fillPoly(_roi, [BOX.astype(np.int32)], 255)
+_kr, _dr = _sift.detectAndCompute(_ref, _roi)
+
+def sliver(f):
+    # only a corner of the box showing at the left edge: take its yellow directly
+    out = np.zeros((H,W), np.uint8)
+    hsv = cv2.cvtColor(f[800:1300, :160], cv2.COLOR_BGR2HSV)
+    y = cv2.morphologyEx(cv2.inRange(hsv, (17,70,110), (38,255,255)), cv2.MORPH_CLOSE, np.ones((15,15),np.uint8))
+    out[800:1300, :160] = cv2.dilate(y, np.ones((9,9),np.uint8))
+    return out
+
+def boxmove(f):
+    # how the box sits in this frame compared with frame 300, or None if it cannot be found
+    g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+    where = np.zeros((H,W), np.uint8); where[350:1500, :750] = 255
+    k, d = _sift.detectAndCompute(g, where)
+    if d is None or len(k) < 2: return None
+    good = [m for m,n in cv2.BFMatcher().knnMatch(_dr, d, k=2) if m.distance < 0.82*n.distance]
+    if len(good) < 5: return None
+    M, inl = cv2.estimateAffinePartial2D(np.float32([_kr[m.queryIdx].pt for m in good]),
+        np.float32([k[m.trainIdx].pt for m in good]), ransacReprojThreshold=4)
+    if M is None or inl.sum() < 5 or not 0.6 < np.hypot(M[0,0], M[1,0]) < 1.6: return None
+    return M
+
 def refine(f, base):
     # follow the real edges of the fingers (shaded sides were being left to the blur)
     sm = cv2.resize(f, (W//2, H//2)); b = cv2.resize(base, (W//2, H//2)) > 127
@@ -50,6 +81,19 @@ while True:
     frames.append(b)
     if any(a <= i < z for a,z in RANGES): masks[i] = rawmask(np.frombuffer(b,np.uint8).reshape(H,W,3))
     i += 1
+
+# the box: sharp in every frame; where the match fails, borrow from the nearest frame that has one
+moves = {k: boxmove(np.frombuffer(frames[k],np.uint8).reshape(H,W,3)) for k in masks if k >= 238}
+found = [k for k,M in moves.items() if M is not None]
+print('box found in', len(found), 'of', len(moves), 'frames')
+for k in masks:
+    if k < 238:
+        box = sliver(np.frombuffer(frames[k],np.uint8).reshape(H,W,3))
+    else:
+        j = min(found, key=lambda j: abs(j-k))
+        box = np.zeros((H,W), np.uint8)
+        cv2.fillPoly(box, [cv2.transform(BOX[None], moves[j])[0].astype(np.int32)], 255)
+    masks[k] = np.maximum(masks[k], box)
 
 # pass 2: steady each mask with its neighbours, moved along with the picture
 dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
