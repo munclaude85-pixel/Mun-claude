@@ -1,5 +1,5 @@
 # Blur the background of the footage.
-import sys, subprocess, numpy as np, cv2
+import os, sys, subprocess, numpy as np, cv2
 from rembg import new_session, remove
 from PIL import Image
 src, out = sys.argv[1], sys.argv[2]
@@ -52,7 +52,7 @@ def boxmove(f):
     if len(good) < 5: return None
     M, inl = cv2.estimateAffinePartial2D(np.float32([_kr[m.queryIdx].pt for m in good]),
         np.float32([k[m.trainIdx].pt for m in good]), ransacReprojThreshold=4)
-    if M is None or inl.sum() < 5 or not 0.6 < np.hypot(M[0,0], M[1,0]) < 1.6: return None
+    if M is None or inl.sum() < 10 or not 0.6 < np.hypot(M[0,0], M[1,0]) < 1.6: return None
     return M
 
 def refine(f, base):
@@ -79,18 +79,42 @@ while True:
     b = rd.stdout.read(W*H*3)
     if len(b) < W*H*3: break
     frames.append(b)
-    if any(a <= i < z for a,z in RANGES): masks[i] = rawmask(np.frombuffer(b,np.uint8).reshape(H,W,3))
     i += 1
+
+cache = 'assets/masks.npz'
+if os.path.exists(cache):
+    masks = {int(k): v for k, v in np.load(cache).items()}
+else:
+    masks = {k: rawmask(np.frombuffer(b,np.uint8).reshape(H,W,3)) for k, b in enumerate(frames) if any(a <= k < z for a,z in RANGES)}
+    np.savez_compressed(cache, **{str(k): v for k, v in masks.items()})
 
 # the box: sharp in every frame; where the match fails, borrow from the nearest frame that has one
 moves = {k: boxmove(np.frombuffer(frames[k],np.uint8).reshape(H,W,3)) for k in masks if k >= 238}
 found = [k for k,M in moves.items() if M is not None]
 print('box found in', len(found), 'of', len(moves), 'frames')
+
+def gray1(k): return cv2.cvtColor(np.frombuffer(frames[k],np.uint8).reshape(H,W,3), cv2.COLOR_BGR2GRAY)
+def follow(j, k):
+    # carry the box from frame j to the next frame k using what moves around it (not the hand or jar)
+    a, b = gray1(j), gray1(k)
+    where = np.where(masks[j] > 127, 0, 255).astype(np.uint8)
+    where[:250] = 0; where[1500:] = 0; where[:, 700:] = 0
+    cv2.fillPoly(where, [cv2.transform(BOX[None], moves[j])[0].astype(np.int32)], 255)
+    where[masks[j] > 127] = 0
+    p = cv2.goodFeaturesToTrack(a, 400, 0.005, 7, mask=where)
+    q, ok, _ = cv2.calcOpticalFlowPyrLK(a, b, p, None, winSize=(31,31), maxLevel=4)
+    T, _ = cv2.estimateAffinePartial2D(p[ok[:,0]==1], q[ok[:,0]==1], ransacReprojThreshold=3)
+    return (np.vstack([T,[0,0,1]]) @ np.vstack([moves[j],[0,0,1]]))[:2]
+
+keys = sorted(moves)
+for order in (keys, keys[::-1]):
+    for j, k in zip(order, order[1:]):
+        if moves[k] is None and moves[j] is not None and abs(j-k) == 1: moves[k] = follow(j, k)
 for k in masks:
     if k < 238:
         box = sliver(np.frombuffer(frames[k],np.uint8).reshape(H,W,3))
     else:
-        j = min(found, key=lambda j: abs(j-k))
+        j = k
         box = np.zeros((H,W), np.uint8)
         cv2.fillPoly(box, [cv2.transform(BOX[None], moves[j])[0].astype(np.int32)], 255)
     masks[k] = np.maximum(masks[k], box)
