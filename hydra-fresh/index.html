@@ -18,12 +18,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .bgc{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:1}
 .bgc .in{width:100%;height:100%;background:linear-gradient(150deg,#ffe9a8 0%,#ffc9a3 28%,#ffadc2 52%,#d6bcff 75%,#b5e3f7 100%)}
 .card{position:absolute;left:100px;top:560px;width:880px;z-index:2}
-.card img{display:block;width:100%;border-radius:36px;border:8px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+.card img{display:block;width:100%;border-radius:30px;border:10px solid #fff;outline:8px solid #d9a93a;box-shadow:0 0 0 22px #fff,0 0 0 27px #d9a93a,0 30px 70px 20px rgba(0,0,0,.25)}
+.frame{position:absolute;left:26px;top:26px;width:1028px;height:1868px;border:9px solid #ffd666;border-radius:44px;z-index:5;pointer-events:none;box-shadow:0 0 0 2px rgba(31,22,8,.35),0 0 18px rgba(0,0,0,.25)}
+.frame div{position:absolute;left:10px;top:10px;right:10px;bottom:10px;border:3px solid rgba(255,255,255,.95);border-radius:26px}
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="21.288" data-width="1080" data-height="1920">
 <video id="v" class="clip" src="assets/video.mp4" data-start="0" data-duration="21.288" data-track-index="0" data-has-audio="true" playsinline></video>
+<div id="frame" class="clip frame" data-start="0" data-duration="21.288" data-track-index="5"><div></div></div>
 <div id="h1" class="clip head" data-start="0.15" data-duration="3.85" data-track-index="1"><div class="in"><div class="y">SATU PRODUK, MULTIFUNGSI</div><div class="w">Hydra Fresh Tinted Moisturiser</div><div class="tag" id="m1"><i>&#10003;</i>Moisturiser</div><div class="tag" id="m2"><i>&#10003;</i>Sunscreen SPF50+ PA++++</div><div class="tag" id="m3"><i>&#10003;</i>Tinted</div></div></div>
 <div id="bgc" class="clip bgc" data-start="4.0" data-duration="1.44" data-track-index="4"><div class="in"></div></div>
 <div id="h2" class="clip head" data-start="4.0" data-duration="1.44" data-track-index="1"><div class="in"><div class="y">3 DALAM 1</div><div class="w">Moisturiser &bull; Sunscreen &bull; Tinted</div></div></div>
