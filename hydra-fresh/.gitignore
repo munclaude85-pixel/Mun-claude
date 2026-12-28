@@ -1,0 +1,6 @@
+assets/*.mp4
+assets/*.jpg
+renders/
+.hyperframes/
+snapshots/
+node_modules/
