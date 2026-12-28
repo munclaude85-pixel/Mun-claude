@@ -19,10 +19,6 @@ em{font-style:normal;color:#ffd978}
 .low{position:absolute;left:110px;top:985px;width:800px;height:260px;z-index:3}
 .low .in{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .row{display:flex;gap:24px;align-items:center;justify-content:center}
-.bag{width:196px;height:196px;border-radius:34px;background:#ffd978;color:#3a0a10;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px solid #fff}
-.bag span{font-size:44px;font-weight:700;line-height:1}
-.bag b{font-size:104px;font-weight:900;line-height:1.1}
-.dot{display:block;width:142px;height:142px;border-radius:50%;border:9px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .tone{display:flex;flex-direction:column;align-items:center;gap:18px;width:380px}
 .tone span{font-size:38px;font-weight:900;background:rgba(40,8,12,.9);padding:8px 24px;border-radius:40px;white-space:nowrap}
 .pill{font-size:44px;font-weight:900;background:#ffd978;color:#3a0a10;padding:30px 46px;border-radius:80px;border:7px solid #fff;white-space:nowrap}
@@ -35,13 +31,9 @@ em{font-style:normal;color:#ffd978}
 <div id="h2" class="clip head" data-start="1.28" data-duration="4.16" data-track-index="1"><div class="in"><div class="small">+ SUNSCREEN</div><div class="big">SPF50+ <em>PA++++</em></div></div></div>
 <div id="c1" class="clip card" data-start="2.4" data-duration="3.04" data-track-index="3"><div class="in"><img src="assets/glow.jpg" alt=""></div></div>
 <div id="h3" class="clip head" data-start="5.44" data-duration="2.08" data-track-index="1"><div class="in"><div class="small">Dengan harga dia</div><div class="big">MEMANG <em>BERBALOI!</em></div></div></div>
-<div id="c2" class="clip card" data-start="5.44" data-duration="2.08" data-track-index="3"><div class="in"><img src="assets/sale.jpg" alt=""></div></div>
-<div id="h4" class="clip head" data-start="7.52" data-duration="3.04" data-track-index="1"><div class="in"><div class="small">Kita ada</div><div class="big"><em>3</em> SAIZ</div></div></div>
-<div id="l4" class="clip low" data-start="8.74" data-duration="3.1" data-track-index="2"><div class="in"><div class="row"><div class="bag" id="bag1"><span>BEG</span><b>1</b></div><div class="bag" id="bag2"><span>BEG</span><b>2</b></div><div class="bag" id="bag3"><span>BEG</span><b>3</b></div></div></div></div>
 <div id="h5" class="clip head" data-start="10.56" data-duration="3.18" data-track-index="1"><div class="in"><div class="small">Satu color sesuai</div><div class="big">SEMUA <em>TONE KULIT</em></div></div></div>
-<div id="l5" class="clip low" data-start="11.9" data-duration="1.84" data-track-index="2"><div class="in"><div class="row"><i class="dot" style="background:#f1cfae"></i><i class="dot" style="background:#e2b48a"></i><i class="dot" style="background:#c99367"></i><i class="dot" style="background:#a9724a"></i><i class="dot" style="background:#8a5636"></i></div></div></div>
 <div id="h6" class="clip head" data-start="13.74" data-duration="3.86" data-track-index="1"><div class="in"><div class="small">Tak kisahlah</div><div class="big">KULIT <em>APA PUN</em></div></div></div>
-<div id="l6" class="clip low" data-start="15.36" data-duration="2.24" data-track-index="2"><div class="in"><div class="row"><div class="tone" id="t1"><i class="dot" style="background:#9a6440"></i><span>HITAM MANIS</span></div><div class="tone" id="t2"><i class="dot" style="background:#e6b783"></i><span>KUNING LANGSAT</span></div></div></div></div>
+<div id="l6" class="clip low" data-start="15.36" data-duration="2.24" data-track-index="2"><div class="in"><div class="row"><div class="tone" id="t1"><span>HITAM MANIS</span></div><div class="tone" id="t2"><span>KUNING LANGSAT</span></div></div></div></div>
 <div id="h7" class="clip head" data-start="17.6" data-duration="3.688" data-track-index="1"><div class="in"><div class="small">Dia memang</div><div class="big">BERESAP <em>ELOK</em></div></div></div>
 <div id="l7" class="clip low" data-start="19.25" data-duration="2.038" data-track-index="2"><div class="in"><div class="pill">&#10003; RINGAN DEKAT KULIT</div></div></div>
 </div>
@@ -53,8 +45,6 @@ document.querySelectorAll(".head,.low,.card").forEach(el=>{
   pop(i,s);
   if(e<21)tl.to(i,{opacity:0,duration:.12},e-.13);
 });
-pop("#bag1",8.74);pop("#bag2",9.92);pop("#bag3",10.2);
-tl.fromTo("#l5 .dot",{opacity:0,y:40},{opacity:1,y:0,duration:.25,stagger:.12},11.9);
 pop("#t1",15.36);pop("#t2",16.46);
 window.__timelines=window.__timelines||{};
 window.__timelines["main"]=tl;
